@@ -5,7 +5,10 @@ const blobStorageDomain = process.env.VERCEL_BLOB_STORAGE_DOMAIN;
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: blobStorageDomain === undefined ? [] : [{ hostname: blobStorageDomain }],
+    remotePatterns: [
+      { hostname: 'i.ytimg.com' },
+      ...(blobStorageDomain === undefined ? [] : [{ hostname: blobStorageDomain }]),
+    ],
   },
   turbopack: {
     rules: {
