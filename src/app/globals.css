@@ -32,7 +32,6 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-fade-in: fade-in 0.4s ease-out both;
   --animate-pop-in: pop-in 0.3s cubic-bezier(0.2, 0, 0, 1);
   /* Custom Variables */
   --header-height: calc(var(--spacing) * 14);
@@ -43,22 +42,9 @@
   --press-scale: 0.97;
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
 @keyframes header-border {
   to {
     border-bottom-color: color-mix(in srgb, var(--border) 60%, transparent);
-  }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
   }
 }
 
@@ -214,15 +200,5 @@ code[data-theme*=" "] span {
     animation: header-border linear both;
     animation-timeline: scroll();
     animation-range: 0 16px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal-on-scroll {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
   }
 }

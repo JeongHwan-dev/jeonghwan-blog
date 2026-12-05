@@ -124,10 +124,10 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               alt={article.title}
               priority
               sizes="(max-width: 768px) 100vw, 720px"
-              className="motion-safe:animate-fade-in mb-8 rounded-xl"
+              className="mb-8 rounded-xl"
             />
           )}
-          <div className="motion-safe:animate-fade-in mb-10 flex flex-col gap-5">
+          <div className="mb-10 flex flex-col gap-5">
             <h1 className="text-4xl leading-tight font-bold tracking-tight break-keep md:text-5xl">
               {article.title}
             </h1>

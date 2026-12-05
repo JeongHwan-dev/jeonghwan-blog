@@ -86,7 +86,7 @@ export default async function TalkDetailPage({ params }: TalkDetailPageProps) {
 
   return (
     <div className="flex flex-col">
-      <header className="max-w-article motion-safe:animate-fade-in mx-auto mb-8 flex w-full flex-col gap-4 md:mb-10">
+      <header className="max-w-article mx-auto mb-8 flex w-full flex-col gap-4 md:mb-10">
         <Badge variant="secondary">{event}</Badge>
         <h1 className="text-3xl leading-tight font-bold tracking-tight break-keep md:text-5xl">
           {title}
@@ -100,7 +100,7 @@ export default async function TalkDetailPage({ params }: TalkDetailPageProps) {
       </header>
 
       {videoId === undefined ? (
-        <div className="motion-safe:animate-fade-in max-w-article relative mx-auto w-full overflow-hidden rounded-2xl">
+        <div className="max-w-article relative mx-auto w-full overflow-hidden rounded-2xl">
           <ArticleThumbnail
             src={getTalkThumbnailUrl(talk)}
             alt={title}
@@ -116,7 +116,7 @@ export default async function TalkDetailPage({ params }: TalkDetailPageProps) {
       ) : (
         <YouTubePlayer
           videoId={videoId}
-          className="motion-safe:animate-fade-in max-w-article mx-auto my-0 w-full rounded-2xl shadow-lg"
+          className="max-w-article mx-auto my-0 w-full rounded-2xl shadow-lg"
         />
       )}
 
