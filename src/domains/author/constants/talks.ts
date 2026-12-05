@@ -32,7 +32,7 @@ export const TALK_LIST: Talk[] = [
     description:
       'AI를 두려움이 아닌 동료로 받아들이고, 함께 일하며 달라진 개발 워크플로를 이야기해요.',
     event: 'SSAFYnale 2025',
-    retrospectiveSlug: 'ssafynale-2025',
+    retrospectiveSlug: '2025-ssafynale',
     slug: 'ssafynale-2025',
     thumbnailImageUrl:
       'https://accmalvr84px344o.public.blob.vercel-storage.com/articles/2025-ssafynale/img-2025-ssafynale-thumbnail.png',
@@ -43,7 +43,7 @@ export const TALK_LIST: Talk[] = [
     description:
       '주니어 개발자로서 디자인 시스템을 처음 개발하며 겪은 시행착오와 배운 점을 나눠요.',
     event: 'SSAFYnale 2024',
-    retrospectiveSlug: 'ssafynale-2024',
+    retrospectiveSlug: '2024-ssafynale',
     slug: 'ssafynale-2024',
     thumbnailImageUrl:
       'https://accmalvr84px344o.public.blob.vercel-storage.com/articles/2nd-ssafynale/img-2nd-ssafynale-thumbnail.jpg',
