@@ -1,11 +1,15 @@
+import { unstable_cache } from 'next/cache';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
+import { imageSize } from 'image-size';
 import { type MDXComponents, MDXRemote, type MDXRemoteProps } from 'next-mdx-remote-client/rsc';
 import { rehypePrettyCode } from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
+import { OPTIMIZABLE_IMAGE_HOSTNAMES } from '@/shared/constants';
 import { cn, isInternalLink } from '@/shared/utils';
 import { CodeCopyButton } from './code-copy-button';
 import { YouTubePlayer } from './youtube-player';
@@ -49,9 +53,45 @@ function CustomFigure({ children, className, ...rest }: ComponentProps<'figure'>
   );
 }
 
-function CustomImage({ alt, className, ...rest }: ComponentProps<'img'>) {
-  // oxlint-disable-next-line nextjs/no-img-element -- next/image is not supported in the server component
-  return <img alt={alt} className={cn('rounded-lg', className)} {...rest} />;
+const isOptimizableImageUrl = (src: string) =>
+  src.startsWith('/') || OPTIMIZABLE_IMAGE_HOSTNAMES.includes(URL.parse(src)?.hostname ?? '');
+
+const getImageSize = unstable_cache(
+  async (src: string) => {
+    const response = await fetch(src);
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch image: ${response.status} ${src}`);
+    }
+
+    const { height, orientation, width } = imageSize(new Uint8Array(await response.arrayBuffer()));
+    const isRotated = orientation !== undefined && orientation >= 5;
+
+    return isRotated ? { height: width, width: height } : { height, width };
+  },
+  ['image-size'],
+);
+
+async function CustomImage({ alt = '', className, src, title }: ComponentProps<'img'>) {
+  if (typeof src !== 'string') {
+    return null;
+  }
+
+  const size = await getImageSize(src).catch(() => null);
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      title={title}
+      width={size?.width ?? 0}
+      height={size?.height ?? 0}
+      sizes="(max-width: 768px) 100vw, 720px"
+      quality={85}
+      unoptimized={!isOptimizableImageUrl(src)}
+      className={cn('h-auto max-w-full rounded-lg', size === null && 'w-full', className)}
+    />
+  );
 }
 
 const customComponents: MDXComponents = {

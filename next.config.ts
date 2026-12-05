@@ -1,14 +1,13 @@
 import withBundleAnalyzer from '@next/bundle-analyzer';
 import type { NextConfig } from 'next';
 
-const blobStorageDomain = process.env.VERCEL_BLOB_STORAGE_DOMAIN;
+import { OPTIMIZABLE_IMAGE_HOSTNAMES } from './src/shared/constants/image';
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      { hostname: 'i.ytimg.com' },
-      ...(blobStorageDomain === undefined ? [] : [{ hostname: blobStorageDomain }]),
-    ],
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75, 85],
+    remotePatterns: OPTIMIZABLE_IMAGE_HOSTNAMES.map((hostname) => ({ hostname })),
   },
   turbopack: {
     rules: {
