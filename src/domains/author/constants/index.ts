@@ -1,1 +1,1 @@
-export { TALK_LIST } from './talks';
+export { getTalkThumbnailUrl, TALK_LIST } from './talks';
