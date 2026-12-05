@@ -36,7 +36,7 @@ async function FeaturedArticle({ articlePromise }: FeaturedArticleProps) {
           />
         }
       >
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           <Badge>NEW</Badge>
           {tagList?.map((tag) => (
             <ArticleTagBadge key={tag} tag={tag} />

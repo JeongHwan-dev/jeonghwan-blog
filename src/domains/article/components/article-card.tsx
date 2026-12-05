@@ -39,7 +39,7 @@ function ArticleCard({
       {...rest}
     >
       {tagList.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {tagList.map((tag) => (
             <ArticleTagBadge key={tag} tag={tag} />
           ))}
