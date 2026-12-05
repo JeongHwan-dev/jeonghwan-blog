@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.1
+
+### Patch Changes
+
+- [#222](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/222) [`0d40952`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/0d40952e40d3841a237a00c4272ac3c03df62867) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(author): SSAFYnale 발표 회고 링크를 바뀐 글 slug로 수정
+  
+  SSAFYnale 2024·2025 회고 글의 slug가 2024-ssafynale, 2025-ssafynale로 돌아가면서 발표 상세의 회고 링크가 없는 글을 가리켰어요.
+  retrospectiveSlug를 새 slug로 맞췄어요.
+
 ## 1.9.0
 
 ### Minor Changes
