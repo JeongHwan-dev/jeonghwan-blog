@@ -48,3 +48,7 @@ jobs:
         run: gh pr edit ${{ steps.changesets.outputs.pr-number }} --add-label '🚀 release'
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Deploy production
+        if: steps.changesets.outputs.published == 'true'
+        run: git push origin HEAD:refs/heads/release
