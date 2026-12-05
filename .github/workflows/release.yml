@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -36,6 +37,7 @@ jobs:
 
       - name: Create Version PR or tag release
         id: changesets
+        if: github.event_name == 'push'
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           version-script: pnpm changeset version
@@ -50,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Promote production deployment
-        if: steps.changesets.outputs.published == 'true'
+        if: steps.changesets.outputs.published == 'true' || github.event_name == 'workflow_dispatch'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -58,14 +60,21 @@ jobs:
         run: |
           npm install --global vercel@66.6.0
 
+          sha=$GITHUB_SHA
+          if [ "$GITHUB_EVENT_NAME" = 'workflow_dispatch' ]; then
+            tag=$(git tag --list 'v*' --sort=-v:refname | head -1)
+            sha=$(git rev-list -n 1 "$tag")
+            echo "Promoting $tag ($sha)"
+          fi
+
           for attempt in $(seq 1 30); do
-            url=$(vercel ls --environment production --meta githubCommitSha="$GITHUB_SHA" --json | jq -r '.deployments[0].url // empty')
+            url=$(vercel ls --environment production --meta githubCommitSha="$sha" --json | jq -r '.deployments[0].url // empty')
             [ -n "$url" ] && break
             sleep 10
           done
 
           if [ -z "$url" ]; then
-            echo "::error::No production deployment found for $GITHUB_SHA"
+            echo "::error::No production deployment found for $sha"
             exit 1
           fi
 
