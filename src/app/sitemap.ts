@@ -5,6 +5,8 @@ import { TALK_LIST } from '@/domains/author/constants';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL as string;
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     {
