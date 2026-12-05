@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.9.0
+
+### Minor Changes
+
+- [#211](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/211) [`a202496`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/a202496c41a95179a97a9b339f4ea73865ee5105) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(author): 발표 상세 페이지 추가
+  
+  발표마다 공유할 수 있는 상세 페이지(/talks/[slug])를 만들고 영상, 회고 링크, OG 미리보기를 넣었어요.
+  발표 목록은 바로 재생하는 대신 썸네일 카드로 상세 페이지에 이동하게 바꾸고 최신순으로 정렬했어요.
+  영상이 아직 공개되지 않은 SSAFYnale 2024, 2025 발표도 추가했어요.
+
+### Patch Changes
+
+- [#214](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/214) [`c99eef8`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/c99eef853f7d98770c1bc7a18a1a72f01e1df519) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(article): 글 본문 이미지를 next/image로 최적화
+  
+  본문 이미지를 next/image로 렌더링해 AVIF·WebP 변환과 화면 크기별 srcset을 적용했어요.
+  서버에서 이미지 크기를 읽어 width/height를 지정해 로딩 중 레이아웃이 밀리지 않게 했어요.
+  스크린샷 가독성을 위해 본문 이미지 품질을 85로 올리고, 최적화 허용 호스트를 한 곳에서 관리하도록 했어요.
+
+- [#217](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/217) [`a539fcb`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/a539fcbfb02d4489d9d2507c2f84a7a65a9e9a97) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(shared): 뱃지 색상과 크기 조정
+  
+  뱃지 글자를 13px로 키우고 좌우 여백과 뱃지 사이 간격을 넓혀 태그가 더 잘 읽히게 했어요.
+  회색 뱃지는 글자색을 한 단계 연하게, 파란 뱃지는 전용 연한 배경색을 써서 본문과 구분되게 했어요.
+
+- [#213](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/213) [`28a7e32`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/28a7e32f871cf673bfd343e2fe356016d0e0d968) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(shared): 페이지 진입·스크롤 fade 애니메이션 제거
+  
+  글과 발표 페이지에 처음 들어올 때의 fade-in과 스크롤할 때 카드가 나타나는 효과를 없애 콘텐츠가 바로 보이게 했어요.
+  더 이상 쓰지 않는 fade-in, fade-up 키프레임과 reveal-on-scroll 스타일도 지웠어요.
+
+- [#215](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/215) [`661b67b`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/661b67b52fc400db89298c65db04222e0f8ea068) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(article): sitemap 새 글 미반영 및 글 상세 Notion 중복 조회 수정
+  
+  sitemap이 빌드 때 한 번만 생성돼 새 글이 다음 배포 전까지 빠지던 문제를 1시간 주기 재생성으로 고쳤어요.
+  글 상세의 generateMetadata와 페이지가 각각 Notion을 조회하던 것을 React cache로 한 번으로 줄였어요.
+
+- [#218](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/218) [`4395027`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/439502713a0f5aae08f916970ca1e45eb6bc370a) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(shared): 모바일에서 Tossface 이모지 미적용 수정
+  
+  Pretendard의 fallback 목록에 있던 system-ui가 Tossface보다 앞에 와서, 모바일과 Safari에서는 시스템 이모지로 표시되던 문제를 고쳤어요.
+
 ## 1.8.0
 
 ### Minor Changes
