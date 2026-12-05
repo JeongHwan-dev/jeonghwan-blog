@@ -85,7 +85,7 @@ function ArticleList({ articleListPromise, excludeFeatured }: ArticleListProps) 
             const shouldObserve = isLastItem && hasNextPage && !isFetchingNextPage;
 
             return (
-              <li key={id} ref={shouldObserve ? ref : undefined} className="reveal-on-scroll">
+              <li key={id} ref={shouldObserve ? ref : undefined}>
                 <Link
                   href={`/articles/${slug}`}
                   aria-label={`${title} 글 읽기`}

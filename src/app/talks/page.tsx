@@ -26,16 +26,11 @@ const TALK_CARD_LIST = TALK_LIST.map((talk) => ({
 export default function TalksPage() {
   return (
     <div>
-      <h1 className="motion-safe:animate-fade-in mb-10 text-3xl font-bold tracking-tight md:text-4xl">
-        발표
-      </h1>
+      <h1 className="mb-10 text-3xl font-bold tracking-tight md:text-4xl">발표</h1>
       <ul className="divide-y">
         {TALK_CARD_LIST.map(
           ({ date, description, slug, tagList, thumbnailImageUrl, title }, index) => (
-            <li
-              key={slug}
-              className={index === 0 ? 'motion-safe:animate-fade-in' : 'reveal-on-scroll'}
-            >
+            <li key={slug}>
               <Link
                 href={`/talks/${slug}`}
                 aria-label={`${title} 발표 보기`}
