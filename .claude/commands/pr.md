@@ -129,7 +129,7 @@ EOF
 ```
 
 - `--draft` 추가하지 않음
-- `--assignee`, `--label`, `--reviewer` 자동 지정하지 않음 (이 프로젝트의 labeler GitHub Action이 자동으로 라벨을 붙임)
+- `--assignee`, `--label`, `--reviewer` 자동 지정하지 않음
 - 성공하면 반환된 PR URL을 사용자에게 보여주고:
   ```
   ✅ PR이 생성되었어요: <URL>
