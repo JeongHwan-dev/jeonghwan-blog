@@ -48,3 +48,26 @@ jobs:
         run: gh pr edit ${{ steps.changesets.outputs.pr-number }} --add-label '🚀 release'
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Promote production deployment
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          npm install --global vercel@66.6.0
+
+          for attempt in $(seq 1 30); do
+            url=$(vercel ls --environment production --meta githubCommitSha="$GITHUB_SHA" --json | jq -r '.deployments[0].url // empty')
+            [ -n "$url" ] && break
+            sleep 10
+          done
+
+          if [ -z "$url" ]; then
+            echo "::error::No production deployment found for $GITHUB_SHA"
+            exit 1
+          fi
+
+          vercel inspect "$url" --wait --timeout 10m
+          vercel promote "$url" --yes
