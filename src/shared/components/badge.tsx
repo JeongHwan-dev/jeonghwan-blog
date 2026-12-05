@@ -6,15 +6,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/shared/utils';
 
 const badgeVariants = cva(
-  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm px-2 py-0.5 text-xs font-semibold whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3',
+  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm px-2.5 py-0.5 text-[13px] leading-[1.6] font-semibold whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3',
   {
     defaultVariants: {
       variant: 'default',
     },
     variants: {
       variant: {
-        default: 'bg-primary/10 text-primary',
-        secondary: 'bg-muted text-secondary-foreground',
+        default: 'bg-primary-subtle text-primary',
+        secondary: 'bg-muted text-muted-foreground',
       },
     },
   },
