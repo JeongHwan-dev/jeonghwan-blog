@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 
 import { Client, type PageObjectResponse, type RichTextItemResponse } from '@notionhq/client';
 import { NotionToMarkdown } from 'notion-to-md';
@@ -140,7 +141,7 @@ export type ArticleWithMarkdown = {
   markdown: string;
 };
 
-export const getArticleBySlug = async (slug: string): Promise<ArticleWithMarkdown> => {
+export const getArticleBySlug = cache(async (slug: string): Promise<ArticleWithMarkdown> => {
   const { results } = await notion.databases.query({
     database_id: process.env.NOTION_DATABASE_ID!,
     filter: {
@@ -170,7 +171,7 @@ export const getArticleBySlug = async (slug: string): Promise<ArticleWithMarkdow
     article: getArticleMetadata(results[0] as PageObjectResponse),
     markdown: parent,
   };
-};
+});
 
 export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]> => {
   const { articleList } = await getPublishedArticleList({
