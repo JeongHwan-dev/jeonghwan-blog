@@ -68,7 +68,7 @@ jobs:
           fi
 
           for attempt in $(seq 1 30); do
-            url=$(vercel ls --environment production --meta githubCommitSha="$sha" --json | jq -r '.deployments[0].url // empty')
+            url=$(vercel ls --scope "$VERCEL_ORG_ID" --environment production --meta githubCommitSha="$sha" --json | jq -r '.deployments[0].url // empty')
             [ -n "$url" ] && break
             sleep 10
           done
@@ -78,5 +78,5 @@ jobs:
             exit 1
           fi
 
-          vercel inspect "$url" --wait --timeout 10m
-          vercel promote "$url" --yes
+          vercel inspect "$url" --scope "$VERCEL_ORG_ID" --wait --timeout 10m
+          vercel promote "$url" --scope "$VERCEL_ORG_ID" --yes
