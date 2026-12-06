@@ -25,7 +25,9 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: `pnpm build && pnpm exec next start -p ${PORT}`,
+    command: isCI
+      ? `pnpm exec next start -p ${PORT}`
+      : `pnpm build && pnpm exec next start -p ${PORT}`,
     reuseExistingServer: !isCI,
     timeout: 180_000,
     url: BASE_URL,
