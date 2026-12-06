@@ -11,6 +11,7 @@ pnpm check                # oxlint + oxfmt --check (check:fix로 수정)
 pnpm exec tsc --noEmit    # 타입 검사
 pnpm knip                 # 쓰지 않는 파일·의존성
 pnpm test                 # vitest run (test:watch로 감시 모드)
+pnpm test:e2e             # playwright test (빌드 후 3100 포트로 띄워 검사, Notion 환경 변수 필요)
 pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추가
 ```
 
@@ -19,6 +20,8 @@ pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추�
 변경을 마치면 `pnpm check`, `pnpm exec tsc --noEmit`, `pnpm knip`, `pnpm test`를 통과시켜요.
 
 테스트는 Vitest와 Testing Library로 쓰고, 대상 파일 옆에 `<name>.test.ts(x)`로 둬요. 서버 전용 코드는 파일 맨 위에 `// @vitest-environment node`를 붙여요. 로직이나 컴포넌트 동작을 바꾸면 테스트도 같이 고쳐요.
+
+화면 흐름(라우팅, 서랍, 무한스크롤, 리다이렉트)을 바꾸면 `pnpm test:e2e`도 돌려요. E2E는 `e2e/*.spec.ts`에 두고 실제 노션 글로 검사하므로, 글 제목이나 개수에 기대지 않고 화면에서 찾은 첫 항목을 따라가도록 써요. 처음 한 번은 `pnpm exec playwright install chromium`이 필요해요.
 
 ## Architecture
 

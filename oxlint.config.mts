@@ -26,4 +26,12 @@ export default defineConfig({
     'react-perf/jsx-no-new-object-as-prop': 'off',
     'react-perf/jsx-no-new-function-as-prop': 'off',
   },
+  overrides: [
+    {
+      files: ['e2e/**/*.ts'],
+      rules: {
+        'eslint/no-await-in-loop': 'off',
+      },
+    },
+  ],
 });
