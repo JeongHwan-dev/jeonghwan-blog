@@ -115,7 +115,10 @@ export default async function TalkDetailPage({ params }: TalkDetailPageProps) {
         </div>
       ) : (
         <YouTubePlayer
+          title={title}
           videoId={videoId}
+          priority
+          thumbnailUrl={getTalkThumbnailUrl(talk)}
           className="max-w-article mx-auto my-0 w-full rounded-2xl shadow-lg"
         />
       )}
