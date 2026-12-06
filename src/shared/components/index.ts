@@ -21,7 +21,6 @@ export {
 } from './drawer';
 export { Footer } from './footer';
 export { Header } from './header';
-export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
 export { Separator } from './separator';
 export { Skeleton, SkeletonText } from './skeleton';
 export { ThemeToggleButton } from './theme-toggle-button';

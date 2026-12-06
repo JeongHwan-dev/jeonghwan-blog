@@ -8,8 +8,6 @@ export interface Article {
   title: string;
 }
 
-export type ArticleSort = 'latest' | 'oldest';
-
 export interface ArticleTagFilterItem {
   count: number;
   id: string;
@@ -19,7 +17,6 @@ export interface ArticleTagFilterItem {
 export interface GetPublishedArticleListRequestParams {
   excludeFeatured?: boolean;
   pageSize?: number;
-  sort?: string;
   startCursor?: string;
   tag?: string;
 }

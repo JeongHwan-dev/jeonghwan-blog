@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { use } from 'react';
 
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -13,14 +12,15 @@ import { ArticleCardSkeleton } from './article-card-skeleton';
 
 interface ArticleListProps {
   articleListPromise: Promise<GetPublishedArticleListResponse>;
-  excludeFeatured: boolean;
+  excludeFeatured?: boolean;
+  tag?: string;
 }
 
 interface FetchArticleListProps {
   pageParam?: string;
 }
 
-function ArticleList({ articleListPromise, excludeFeatured }: ArticleListProps) {
+function ArticleList({ articleListPromise, excludeFeatured = false, tag }: ArticleListProps) {
   const initialData = use(articleListPromise);
   const { ref } = useInView({
     onChange: (inView) => {
@@ -30,20 +30,12 @@ function ArticleList({ articleListPromise, excludeFeatured }: ArticleListProps) 
     },
     threshold: 0.1,
   });
-  const searchParams = useSearchParams();
-
-  const tag = searchParams.get('tag');
-  const sort = searchParams.get('sort');
 
   const fetchArticleList = async ({ pageParam }: FetchArticleListProps) => {
     const params = new URLSearchParams();
 
-    if (tag !== null) {
+    if (tag !== undefined) {
       params.set('tag', tag);
-    }
-
-    if (sort !== null) {
-      params.set('sort', sort);
     }
 
     if (excludeFeatured) {
@@ -71,7 +63,7 @@ function ArticleList({ articleListPromise, excludeFeatured }: ArticleListProps) 
     },
     initialPageParam: undefined,
     queryFn: fetchArticleList,
-    queryKey: ['GET_ARTICLE_LIST', tag, sort, excludeFeatured],
+    queryKey: ['GET_ARTICLE_LIST', tag, excludeFeatured],
   });
 
   const articleList = data?.pages.flatMap((page) => page.articleList) ?? [];

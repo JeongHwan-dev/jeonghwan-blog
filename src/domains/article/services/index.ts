@@ -7,7 +7,6 @@ export {
 } from './notion-services/notion-services';
 export type {
   Article,
-  ArticleSort,
   ArticleTagFilterItem,
   GetPublishedArticleListRequestParams,
   GetPublishedArticleListResponse,

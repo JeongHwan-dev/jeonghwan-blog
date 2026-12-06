@@ -114,7 +114,6 @@ export const getFeaturedArticle = async (): Promise<Article | undefined> => {
 export const getPublishedArticleList = async ({
   excludeFeatured = false,
   pageSize = 8,
-  sort = 'latest',
   startCursor,
   tag = ALL_TAG_NAME,
 }: GetPublishedArticleListRequestParams = {}): Promise<GetPublishedArticleListResponse> => {
@@ -124,16 +123,12 @@ export const getPublishedArticleList = async ({
     !tag || tag === ALL_TAG_NAME
       ? candidateArticleList
       : candidateArticleList.filter(({ tagList }) => tagList?.includes(tag));
-  const sortedArticleList =
-    sort === 'latest'
-      ? filteredArticleList
-      : filteredArticleList.toSorted((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
   const start = Number(startCursor) || 0;
   const end = start + pageSize;
 
   return {
-    articleList: sortedArticleList.slice(start, end),
-    nextCursor: end < sortedArticleList.length ? String(end) : null,
+    articleList: filteredArticleList.slice(start, end),
+    nextCursor: end < filteredArticleList.length ? String(end) : null,
   };
 };
 
