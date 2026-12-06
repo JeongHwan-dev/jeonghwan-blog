@@ -158,6 +158,12 @@ export const getArticleBySlug = cache(async (slug: string): Promise<ArticleWithM
   };
 });
 
+const getTagSlug = (name: string): string =>
+  name
+    .toLowerCase()
+    .replaceAll(/[^\p{L}\p{N}]+/gu, '-')
+    .replaceAll(/^-|-$/g, '');
+
 export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]> => {
   const { articleList } = await getPublishedArticleList({
     pageSize: 1000,
@@ -171,11 +177,13 @@ export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]>
     count: articleList.length,
     id: 'all',
     name: ALL_TAG_NAME,
+    slug: '',
   };
   const tagFilterList: ArticleTagFilterItem[] = Object.entries(tagCount).map(([name, count]) => ({
     count,
     id: name,
     name,
+    slug: getTagSlug(name),
   }));
   const sortedTagFilterList = tagFilterList.toSorted((a, b) => a.name.localeCompare(b.name));
 

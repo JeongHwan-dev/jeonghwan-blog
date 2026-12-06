@@ -12,6 +12,7 @@ export interface ArticleTagFilterItem {
   count: number;
   id: string;
   name: string;
+  slug: string;
 }
 
 export interface GetPublishedArticleListRequestParams {

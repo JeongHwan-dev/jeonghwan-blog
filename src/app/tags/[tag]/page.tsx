@@ -15,45 +15,58 @@ interface TagPageProps {
 
 export const revalidate = 3600;
 
+const findTagBySlug = async (slug: string) => {
+  const tagFilterList = await getArticleTagFilterList();
+
+  return tagFilterList.find((tag) => tag.id !== 'all' && tag.slug === slug);
+};
+
 export async function generateStaticParams(): Promise<{ tag: string }[]> {
   const tagFilterList = await getArticleTagFilterList();
 
-  return tagFilterList
-    .filter(({ name }) => name !== ALL_TAG_NAME)
-    .map(({ name }) => ({ tag: name }));
+  return tagFilterList.filter(({ id }) => id !== 'all').map(({ slug }) => ({ tag: slug }));
 }
 
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
-  const tag = decodeURIComponent((await params).tag);
+  const tag = await findTagBySlug(decodeURIComponent((await params).tag));
+
+  if (tag === undefined) {
+    return {
+      description: '페이지 주소가 정확한지 확인해 주세요',
+      title: '페이지를 찾지 못했어요',
+    };
+  }
 
   return {
     alternates: {
-      canonical: `/tags/${encodeURIComponent(tag)}`,
+      canonical: `/tags/${encodeURIComponent(tag.slug)}`,
     },
-    description: `${tag} 태그가 달린 글을 모았어요.`,
-    title: `${tag} 관련 글`,
+    description: `${tag.name} 태그가 달린 글을 모았어요.`,
+    title: `${tag.name} 관련 글`,
   };
 }
 
 export default async function TagPage({ params }: TagPageProps) {
-  const tag = decodeURIComponent((await params).tag);
+  const slug = decodeURIComponent((await params).tag);
 
-  if (tag === ALL_TAG_NAME) {
+  if (slug === ALL_TAG_NAME) {
     redirect('/');
   }
 
-  const tagFilterList = await getArticleTagFilterList();
+  const tag = await findTagBySlug(slug);
 
-  if (!tagFilterList.some(({ name }) => name === tag)) {
+  if (tag === undefined) {
     notFound();
   }
 
+  const { name } = tag;
+
   return (
     <div>
-      <h1 className="sr-only">{`${tag} 관련 글`}</h1>
-      <TagFilter selectedTag={tag} />
+      <h1 className="sr-only">{`${name} 관련 글`}</h1>
+      <TagFilter selectedTag={name} />
       <Suspense fallback={<ArticleListSkeleton />}>
-        <ArticleList articleListPromise={getPublishedArticleList({ tag })} tag={tag} />
+        <ArticleList articleListPromise={getPublishedArticleList({ tag: name })} tag={name} />
       </Suspense>
     </div>
   );
