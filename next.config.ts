@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       source: '/',
     },
   ],
+  staticPageGenerationTimeout: 600,
   turbopack: {
     rules: {
       '*.svg': {

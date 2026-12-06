@@ -5,7 +5,7 @@ import { Client, type PageObjectResponse, type RichTextItemResponse } from '@not
 import { countBy } from 'es-toolkit';
 import { NotionToMarkdown } from 'notion-to-md';
 
-import { fetchWithRetry } from './fetch-with-retry';
+import { fetchWithRetry, NOTION_REQUEST_TIMEOUT_MS } from './fetch-with-retry';
 import type {
   Article,
   ArticleTagFilterItem,
@@ -16,6 +16,7 @@ import type {
 const notion = new Client({
   auth: process.env.NOTION_TOKEN,
   fetch: fetchWithRetry,
+  timeoutMs: NOTION_REQUEST_TIMEOUT_MS,
 });
 
 const n2m = new NotionToMarkdown({ notionClient: notion });
@@ -138,33 +139,21 @@ export type ArticleWithMarkdown = {
 };
 
 export const getArticleBySlug = cache(async (slug: string): Promise<ArticleWithMarkdown> => {
-  const { results } = await notion.databases.query({
-    database_id: process.env.NOTION_DATABASE_ID!,
-    filter: {
-      and: [
-        {
-          property: 'Slug',
-          rich_text: {
-            equals: slug,
-          },
-        },
-        getArticleStatusFilter(),
-      ],
-    },
-  });
+  const allArticleList = await getAllPublishedArticleList();
+  const article = allArticleList.find((candidate) => candidate.slug === slug);
 
-  if (results.length === 0) {
+  if (article === undefined) {
     return {
       article: null,
       markdown: '',
     };
   }
 
-  const mdBlocks = await n2m.pageToMarkdown(results[0].id);
+  const mdBlocks = await n2m.pageToMarkdown(article.id);
   const { parent } = n2m.toMarkdownString(mdBlocks);
 
   return {
-    article: getArticleMetadata(results[0] as PageObjectResponse),
+    article,
     markdown: parent,
   };
 });

@@ -260,7 +260,10 @@ describe('notion-services', () => {
 
   describe('getArticleBySlug', () => {
     it('글이 있으면 글 정보와 마크다운을 돌려줘요', async () => {
-      queryMock.mockResolvedValue({ results: [createPage({ id: 'page-1', slug: 'hello' })] });
+      mockPublishedPageList([
+        createPage({ id: 'page-0', slug: 'other' }),
+        createPage({ id: 'page-1', slug: 'hello' }),
+      ]);
       pageToMarkdownMock.mockResolvedValue(['block']);
       toMarkdownStringMock.mockReturnValue({ parent: '# 본문' });
 
@@ -272,21 +275,32 @@ describe('notion-services', () => {
       expect(pageToMarkdownMock).toHaveBeenCalledWith('page-1');
     });
 
-    it('슬러그로 조회해요', async () => {
-      queryMock.mockResolvedValue({ results: [] });
+    it('글마다 노션을 따로 조회하지 않고 받아 둔 목록에서 찾아요', async () => {
+      mockPublishedPageList([createPage({ id: 'page-1', slug: 'hello' })]);
+      pageToMarkdownMock.mockResolvedValue([]);
+      toMarkdownStringMock.mockReturnValue({ parent: '' });
 
       const { getArticleBySlug } = await importServices();
 
       await getArticleBySlug('hello');
 
-      expect(queryMock.mock.calls[0][0].filter.and[0]).toEqual({
-        property: 'Slug',
-        rich_text: { equals: 'hello' },
-      });
+      expect(queryMock).toHaveBeenCalledOnce();
+      expect(queryMock.mock.calls[0][0].filter).not.toHaveProperty('and');
+    });
+
+    it('슬러그가 비어 있는 글은 id로 찾아요', async () => {
+      mockPublishedPageList([createPage({ id: 'page-1' })]);
+      pageToMarkdownMock.mockResolvedValue([]);
+      toMarkdownStringMock.mockReturnValue({ parent: '' });
+
+      const { getArticleBySlug } = await importServices();
+      const { article } = await getArticleBySlug('page-1');
+
+      expect(article?.id).toBe('page-1');
     });
 
     it('글이 없으면 article이 null이고 마크다운을 만들지 않아요', async () => {
-      queryMock.mockResolvedValue({ results: [] });
+      mockPublishedPageList([createPage({ id: 'page-1', slug: 'hello' })]);
 
       const { getArticleBySlug } = await importServices();
 
