@@ -10,16 +10,6 @@
     "name": "🐛 fix"
   },
   {
-    "color": "#FF4444",
-    "description": "긴급 수정",
-    "name": "🚑 hotfix"
-  },
-  {
-    "color": "#C40948",
-    "description": "호환성에 영향을 주는 변경",
-    "name": "💥 breaking"
-  },
-  {
     "color": "#FDB813",
     "description": "성능 개선",
     "name": "⚡ perf"
@@ -45,24 +35,19 @@
     "name": "💄 style"
   },
   {
+    "color": "#8B5A2B",
+    "description": "빌드 시스템, 번들러, 의존성 변경",
+    "name": "📦 build"
+  },
+  {
     "color": "#808080",
-    "description": "빌드, 패키지 업데이트 등 기능 변경 없는 작업",
+    "description": "src를 건드리지 않는 그 외 잡무",
     "name": "🔧 chore"
   },
   {
     "color": "#FF8C00",
     "description": "CI/CD 관련 설정 변경",
     "name": "👷 ci"
-  },
-  {
-    "color": "#FF7F50",
-    "description": "사용하지 않는 코드 혹은 파일 삭제",
-    "name": "🗑️ remove"
-  },
-  {
-    "color": "#9370DB",
-    "description": "이전 커밋을 되돌릴 때",
-    "name": "⏪ revert"
   },
   {
     "color": "#8DE08B",

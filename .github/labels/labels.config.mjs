@@ -4,6 +4,7 @@
  * 이 파일을 수정하면 다음 파일들이 자동으로 동기화돼요:
  * - .github/labels/labels.json (github-label-sync용)
  * - commitizen.config.mjs (커밋 타입 선택 목록)
+ * - commitlint.config.mjs (허용하는 커밋 타입)
  *
  * 자동 동기화: PR에서 이 파일이 변경되면 GitHub Actions가 자동으로 연관 파일들을 업데이트하고 커밋을 추가해요.
  */
@@ -22,20 +23,6 @@ export const LABELS = [
     emoji: '🐛',
     isCommitType: true,
     value: 'fix',
-  },
-  {
-    color: '#FF4444',
-    description: '긴급 수정',
-    emoji: '🚑',
-    isCommitType: true,
-    value: 'hotfix',
-  },
-  {
-    color: '#C40948',
-    description: '호환성에 영향을 주는 변경',
-    emoji: '💥',
-    isCommitType: true,
-    value: 'breaking',
   },
   {
     color: '#FDB813',
@@ -73,8 +60,15 @@ export const LABELS = [
     value: 'style',
   },
   {
+    color: '#8B5A2B',
+    description: '빌드 시스템, 번들러, 의존성 변경',
+    emoji: '📦',
+    isCommitType: true,
+    value: 'build',
+  },
+  {
     color: '#808080',
-    description: '빌드, 패키지 업데이트 등 기능 변경 없는 작업',
+    description: 'src를 건드리지 않는 그 외 잡무',
     emoji: '🔧',
     isCommitType: true,
     value: 'chore',
@@ -85,20 +79,6 @@ export const LABELS = [
     emoji: '👷',
     isCommitType: true,
     value: 'ci',
-  },
-  {
-    color: '#FF7F50',
-    description: '사용하지 않는 코드 혹은 파일 삭제',
-    emoji: '🗑️',
-    isCommitType: true,
-    value: 'remove',
-  },
-  {
-    color: '#9370DB',
-    description: '이전 커밋을 되돌릴 때',
-    emoji: '⏪',
-    isCommitType: true,
-    value: 'revert',
   },
   {
     color: '#8DE08B',
