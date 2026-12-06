@@ -3,9 +3,15 @@
 import dynamic from 'next/dynamic';
 import { type ReactNode, useState } from 'react';
 
+import { useControlledState, useRefEffect } from 'react-simplikit';
+
+import { requestIdle } from '@/shared/utils';
+
 const DrawerSheet = dynamic(() => import('./drawer').then((module) => module.DrawerSheet), {
   ssr: false,
 });
+
+const preloadDrawerSheet = () => void import('./drawer');
 
 interface LazyDrawerProps {
   children: ReactNode;
@@ -28,29 +34,38 @@ function LazyDrawer({
   triggerClassName,
   triggerLabel,
 }: LazyDrawerProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const [open, setOpen] = useControlledState({
+    defaultValue: false,
+    onChange: onOpenChange,
+    value: controlledOpen,
+  });
   const [hasOpened, setHasOpened] = useState(false);
-
-  const open = controlledOpen ?? uncontrolledOpen;
+  const triggerRef = useRefEffect<HTMLButtonElement>((element) => {
+    if (element.getClientRects().length > 0) {
+      return requestIdle(preloadDrawerSheet);
+    }
+  }, []);
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
       setHasOpened(true);
     }
 
-    setUncontrolledOpen(nextOpen);
-    onOpenChange?.(nextOpen);
+    setOpen(nextOpen);
   };
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={triggerLabel}
         className={triggerClassName}
         onClick={() => handleOpenChange(true)}
+        onFocus={preloadDrawerSheet}
+        onPointerEnter={preloadDrawerSheet}
       >
         {trigger}
       </button>
