@@ -30,11 +30,11 @@ function TagFilterList({ selectedTag, tagFilterList }: TagFilterListProps) {
 
   return (
     <ul className={cn(TAG_FILTER_RAIL_CLASS_NAME, '[scrollbar-width:none] overflow-x-auto')}>
-      {tagList.map(({ count, id, name }) => (
+      {tagList.map(({ count, id, name, slug }) => (
         <li key={id} className="shrink-0">
           <Link
             ref={selectedTag === name ? scrollIntoInlineView : undefined}
-            href={id === 'all' ? '/' : `/tags/${encodeURIComponent(name)}`}
+            href={id === 'all' ? '/' : `/tags/${encodeURIComponent(slug)}`}
             scroll={false}
             aria-current={selectedTag === name ? 'page' : undefined}
             aria-label={`${name} 태그 글 보기 (${count}개)`}

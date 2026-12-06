@@ -6,7 +6,9 @@ const getFirstTag = async (page: Parameters<typeof getTagLinkList>[0]) => {
   const tagLink = getTagLinkList(page).nth(1);
   const href = (await tagLink.getAttribute('href')) ?? '';
 
-  return { href, name: decodeURIComponent(href.replace('/tags/', '')), tagLink };
+  const name = (await tagLink.locator('span').first().textContent()) ?? '';
+
+  return { href, name, tagLink };
 };
 
 test.describe('태그', () => {
@@ -63,6 +65,20 @@ test.describe('태그', () => {
     await page.goto(`/?tag=${encodeURIComponent(name)}`);
 
     expect(new URL(page.url()).pathname).toBe(href);
+  });
+
+  test('태그 주소는 소문자와 하이픈으로만 써요', async ({ page }) => {
+    await page.goto('/');
+
+    const hrefList = await getTagLinkList(page).evaluateAll((linkList) =>
+      linkList.slice(1).map((link) => decodeURIComponent(link.getAttribute('href') ?? '')),
+    );
+
+    expect(hrefList.length).toBeGreaterThan(0);
+
+    for (const href of hrefList) {
+      expect(href).toMatch(/^\/tags\/[\p{Ll}\p{Lo}\p{N}-]+$/u);
+    }
   });
 
   test('/tags/전체 는 홈으로 보내요', async ({ page }) => {
