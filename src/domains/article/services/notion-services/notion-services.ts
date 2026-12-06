@@ -2,7 +2,7 @@ import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 
 import { Client, type PageObjectResponse, type RichTextItemResponse } from '@notionhq/client';
-import { countBy } from 'es-toolkit';
+import { countBy, trim } from 'es-toolkit';
 import { NotionToMarkdown } from 'notion-to-md';
 
 import { fetchWithRetry, NOTION_REQUEST_TIMEOUT_MS } from './fetch-with-retry';
@@ -158,6 +158,9 @@ export const getArticleBySlug = cache(async (slug: string): Promise<ArticleWithM
   };
 });
 
+const getTagSlug = (name: string): string =>
+  trim(name.toLowerCase().replaceAll(/[^\p{L}\p{N}]+/gu, '-'), '-');
+
 export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]> => {
   const { articleList } = await getPublishedArticleList({
     pageSize: 1000,
@@ -171,11 +174,13 @@ export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]>
     count: articleList.length,
     id: 'all',
     name: ALL_TAG_NAME,
+    slug: '',
   };
   const tagFilterList: ArticleTagFilterItem[] = Object.entries(tagCount).map(([name, count]) => ({
     count,
     id: name,
     name,
+    slug: getTagSlug(name),
   }));
   const sortedTagFilterList = tagFilterList.toSorted((a, b) => a.name.localeCompare(b.name));
 

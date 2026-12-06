@@ -237,10 +237,27 @@ describe('notion-services', () => {
       const { getArticleTagFilterList } = await importServices();
 
       expect(await getArticleTagFilterList()).toEqual([
-        { count: 3, id: 'all', name: '전체' },
-        { count: 1, id: 'CSS', name: 'CSS' },
-        { count: 2, id: 'React', name: 'React' },
+        { count: 3, id: 'all', name: '전체', slug: '' },
+        { count: 1, id: 'CSS', name: 'CSS', slug: 'css' },
+        { count: 2, id: 'React', name: 'React', slug: 'react' },
       ]);
+    });
+
+    it.each([
+      ['React', 'react'],
+      ['Code Review', 'code-review'],
+      ['shadcn/ui', 'shadcn-ui'],
+      ['Next.js', 'next-js'],
+      ['JavaScript', 'javascript'],
+      ['styled-components', 'styled-components'],
+      ['회고', '회고'],
+    ])('태그 "%s"의 주소용 이름은 "%s"예요', async (name, slug) => {
+      mockPublishedPageList([createPage({ id: 'a', tagList: [name] })]);
+
+      const { getArticleTagFilterList } = await importServices();
+      const [, tag] = await getArticleTagFilterList();
+
+      expect(tag.slug).toBe(slug);
     });
 
     it('글이 8개를 넘어도 전부 집계해요', async () => {

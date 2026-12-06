@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   redirects: async () => [
     {
-      destination: '/tags/:tag',
+      destination: '/tags',
       has: [{ key: 'tag', type: 'query', value: '(?<tag>.+)' }],
       permanent: true,
       source: '/',

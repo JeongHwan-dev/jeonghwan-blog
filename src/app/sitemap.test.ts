@@ -5,10 +5,15 @@ import { TALK_LIST } from '@/domains/author/constants';
 import sitemap from './sitemap';
 
 vi.mock('@/domains/article/services', () => ({
+  getArticleTagFilterList: vi.fn(async () => [
+    { count: 2, id: 'all', name: '전체', slug: '' },
+    { count: 1, id: 'Code Review', name: 'Code Review', slug: 'code-review' },
+    { count: 1, id: '회고', name: '회고', slug: '회고' },
+  ]),
   getPublishedArticleList: vi.fn(async () => ({
     articleList: [
-      { date: '2025-03-01', id: 'a', slug: 'first', tagList: ['React', '회고'], title: 'A' },
-      { id: 'b', slug: 'second', tagList: ['React'], title: 'B' },
+      { date: '2025-03-01', id: 'a', slug: 'first', title: 'A' },
+      { id: 'b', slug: 'second', title: 'B' },
     ],
     nextCursor: null,
   })),
@@ -40,11 +45,11 @@ describe('sitemap', () => {
     }
   });
 
-  it('글에 달린 태그마다 태그 페이지를 한 번씩 포함하고 주소를 인코딩해요', async () => {
+  it('"전체"를 뺀 태그마다 태그 페이지를 주소용 이름으로 포함해요', async () => {
     const urlList = (await sitemap()).map(({ url }) => url);
 
     expect(urlList.filter((url) => url.includes('/tags/'))).toEqual([
-      `${BASE_URL}/tags/React`,
+      `${BASE_URL}/tags/code-review`,
       `${BASE_URL}/tags/${encodeURIComponent('회고')}`,
     ]);
   });
