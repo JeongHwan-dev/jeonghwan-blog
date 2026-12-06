@@ -27,6 +27,10 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   const tag = decodeURIComponent((await params).tag);
 
   return {
+    alternates: {
+      canonical: `/tags/${encodeURIComponent(tag)}`,
+    },
+    description: `${tag} 태그가 달린 글을 모았어요.`,
     title: `${tag} 관련 글`,
   };
 }

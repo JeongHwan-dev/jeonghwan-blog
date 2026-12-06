@@ -29,6 +29,16 @@ test.describe('태그', () => {
     await expect(getTagLinkList(page).first()).not.toHaveAttribute('aria-current', 'page');
   });
 
+  test('태그 페이지의 canonical은 홈이 아니라 자기 주소예요', async ({ page }) => {
+    const { href } = await getFirstTag(page);
+
+    await page.goto(href);
+
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+
+    expect(new URL(canonical ?? '').pathname).toBe(href);
+  });
+
   test('태그 페이지에는 NEW 배지가 붙은 대표 글이 없어요', async ({ page }) => {
     const { href } = await getFirstTag(page);
 
