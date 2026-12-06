@@ -1,0 +1,33 @@
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
+
+const BLOCKED_HOST_PATTERN = /(youtube\.com|youtube-nocookie\.com|giscus\.app|cdn\.jsdelivr\.net)/;
+
+const test = base.extend<{ blockExternalRequests: void }>({
+  blockExternalRequests: [
+    async ({ page }, use) => {
+      await page.route(BLOCKED_HOST_PATTERN, (route) => route.abort());
+      await use();
+    },
+    { auto: true },
+  ],
+});
+
+const getArticleLinkList = (page: Page): Locator => page.getByRole('link', { name: /글 읽기$/ });
+
+const getArticleItemList = (page: Page): Locator =>
+  page.getByRole('listitem').filter({ has: getArticleLinkList(page) });
+
+const getTagLinkList = (page: Page): Locator =>
+  page.getByRole('navigation', { name: '태그 목록' }).getByRole('link');
+
+const getArticleHrefList = async (page: Page): Promise<string[]> => {
+  await page.goto('/');
+
+  const hrefList = await getArticleLinkList(page).evaluateAll((linkList) =>
+    linkList.map((link) => link.getAttribute('href') ?? ''),
+  );
+
+  return hrefList.filter(Boolean);
+};
+
+export { expect, getArticleHrefList, getArticleItemList, getArticleLinkList, getTagLinkList, test };
