@@ -7,8 +7,8 @@ import sitemap from './sitemap';
 vi.mock('@/domains/article/services', () => ({
   getPublishedArticleList: vi.fn(async () => ({
     articleList: [
-      { date: '2025-03-01', id: 'a', slug: 'first', title: 'A' },
-      { id: 'b', slug: 'second', title: 'B' },
+      { date: '2025-03-01', id: 'a', slug: 'first', tagList: ['React', '회고'], title: 'A' },
+      { id: 'b', slug: 'second', tagList: ['React'], title: 'B' },
     ],
     nextCursor: null,
   })),
@@ -38,6 +38,15 @@ describe('sitemap', () => {
     for (const { slug } of TALK_LIST) {
       expect(urlList).toContain(`${BASE_URL}/talks/${slug}`);
     }
+  });
+
+  it('글에 달린 태그마다 태그 페이지를 한 번씩 포함하고 주소를 인코딩해요', async () => {
+    const urlList = (await sitemap()).map(({ url }) => url);
+
+    expect(urlList.filter((url) => url.includes('/tags/'))).toEqual([
+      `${BASE_URL}/tags/React`,
+      `${BASE_URL}/tags/${encodeURIComponent('회고')}`,
+    ]);
   });
 
   it('주소가 겹치지 않아요', async () => {
