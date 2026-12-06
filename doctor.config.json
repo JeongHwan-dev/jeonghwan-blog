@@ -59,6 +59,7 @@
     "react-doctor/no-duplicate-static-id-reference": "error",
     "react-doctor/no-img-without-dimensions": "error",
     "react-doctor/js-tosorted-immutable": "error",
-    "react-doctor/no-usememo-simple-expression": "error"
+    "react-doctor/no-usememo-simple-expression": "error",
+    "react-doctor/only-export-components": "off"
   }
 }
