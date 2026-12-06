@@ -8,6 +8,12 @@ const BLOG = {
   title: `Jeonghwan's Blog`,
 } as const;
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? '';
+
+if (!URL.canParse(SITE_URL)) {
+  throw new Error(`NEXT_PUBLIC_SITE_URL이 올바른 URL이 아니에요: "${SITE_URL}"`);
+}
+
 export const metadata: Metadata = {
   alternates: {
     canonical: '/',
@@ -38,7 +44,7 @@ export const metadata: Metadata = {
     'Developer',
     'Web Development',
   ],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL as string),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     description: BLOG.description,
     images: [
