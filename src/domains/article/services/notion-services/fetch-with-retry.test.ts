@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { fetchWithRetry } from './fetch-with-retry';
+import { fetchWithRetry, NOTION_REQUEST_TIMEOUT_MS } from './fetch-with-retry';
 
 const createResponse = (status: number, retryAfter?: string) =>
   new Response(null, {
@@ -61,37 +61,14 @@ describe('fetchWithRetry', () => {
     expect((await responsePromise).status).toBe(200);
   });
 
-  it('다시 429면 기다리는 시간을 두 배씩 늘려요', async () => {
+  it('노션이 알려 준 시간보다 일찍 다시 요청하지 않아요', async () => {
     fetchMock
-      .mockResolvedValueOnce(createResponse(429, '2'))
-      .mockResolvedValueOnce(createResponse(429, '2'))
+      .mockResolvedValueOnce(createResponse(429, '15'))
       .mockResolvedValueOnce(createResponse(200));
 
     const responsePromise = fetchWithRetry('https://api.notion.com');
 
-    await vi.advanceTimersByTimeAsync(2000);
-
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-
-    await vi.advanceTimersByTimeAsync(3999);
-
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-
-    await vi.advanceTimersByTimeAsync(1);
-
-    expect((await responsePromise).status).toBe(200);
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-  });
-
-  it('동시에 재시도가 몰리지 않도록 기다리는 시간에 최대 1초를 무작위로 더해요', async () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0.5);
-    fetchMock
-      .mockResolvedValueOnce(createResponse(429, '2'))
-      .mockResolvedValueOnce(createResponse(200));
-
-    const responsePromise = fetchWithRetry('https://api.notion.com');
-
-    await vi.advanceTimersByTimeAsync(2499);
+    await vi.advanceTimersByTimeAsync(14_999);
 
     expect(fetchMock).toHaveBeenCalledOnce();
 
@@ -100,14 +77,31 @@ describe('fetchWithRetry', () => {
     expect((await responsePromise).status).toBe(200);
   });
 
-  it('한 번에 기다리는 시간은 10초를 넘지 않아요', async () => {
+  it('동시에 재시도가 몰리지 않도록 기다리는 시간을 최대 두 배까지 무작위로 늘려요', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
     fetchMock
-      .mockResolvedValueOnce(createResponse(429, '30'))
+      .mockResolvedValueOnce(createResponse(429, '2'))
       .mockResolvedValueOnce(createResponse(200));
 
     const responsePromise = fetchWithRetry('https://api.notion.com');
 
-    await vi.advanceTimersByTimeAsync(9999);
+    await vi.advanceTimersByTimeAsync(2999);
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect((await responsePromise).status).toBe(200);
+  });
+
+  it('retry-after가 30초보다 길면 30초만 기다려요', async () => {
+    fetchMock
+      .mockResolvedValueOnce(createResponse(429, '600'))
+      .mockResolvedValueOnce(createResponse(200));
+
+    const responsePromise = fetchWithRetry('https://api.notion.com');
+
+    await vi.advanceTimersByTimeAsync(29_999);
 
     expect(fetchMock).toHaveBeenCalledOnce();
 
@@ -121,15 +115,15 @@ describe('fetchWithRetry', () => {
 
     const responsePromise = fetchWithRetry('https://api.notion.com');
 
-    await vi.advanceTimersByTimeAsync(15_000);
+    await vi.advanceTimersByTimeAsync(4000);
 
     expect((await responsePromise).status).toBe(429);
     expect(fetchMock).toHaveBeenCalledTimes(5);
   });
 
-  it('계속 429여도 노션 클라이언트의 요청 타임아웃(60초) 안에 포기해요', async () => {
+  it('계속 429여도 노션 클라이언트의 요청 타임아웃 안에 포기해요', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.999);
-    fetchMock.mockImplementation(async () => createResponse(429, '30'));
+    fetchMock.mockImplementation(async () => createResponse(429, '600'));
 
     let isSettled = false;
     const responsePromise = fetchWithRetry('https://api.notion.com').then((response) => {
@@ -138,7 +132,7 @@ describe('fetchWithRetry', () => {
       return response;
     });
 
-    await vi.advanceTimersByTimeAsync(45_000);
+    await vi.advanceTimersByTimeAsync(NOTION_REQUEST_TIMEOUT_MS - 1);
 
     expect(isSettled).toBe(true);
     expect((await responsePromise).status).toBe(429);
