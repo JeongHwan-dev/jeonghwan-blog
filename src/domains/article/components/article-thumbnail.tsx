@@ -24,7 +24,8 @@ function ArticleThumbnail({
           src={src}
           alt={alt}
           fill
-          priority={priority}
+          fetchPriority={priority ? 'high' : undefined}
+          loading={priority ? 'eager' : undefined}
           sizes={sizes}
           className="object-cover transition-transform duration-400 ease-[ease] motion-safe:group-hover:scale-[1.15]"
         />

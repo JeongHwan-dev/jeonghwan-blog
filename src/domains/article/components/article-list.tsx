@@ -96,7 +96,7 @@ function ArticleList({ articleListPromise, excludeFeatured }: ArticleListProps) 
                     date={date}
                     description={description}
                     tagList={tagList}
-                    thumbnailImagePriority={index < 4}
+                    thumbnailImagePriority={!excludeFeatured && index === 0}
                     thumbnailImageUrl={thumbnailImageUrl}
                   />
                 </Link>
