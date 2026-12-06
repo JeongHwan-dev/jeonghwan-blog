@@ -22,7 +22,7 @@ jeonghwan-blog의 변경을 리뷰해요. 파일은 절대 고치지 않아요. 
 4. **React 성능**: `vercel-react-best-practices` 규칙 중 이 변경에 해당하는 것. 측정했거나 명백한 문제만 보고해요
 5. **접근성과 UI**: 대화형 요소의 접근 가능한 이름, `next/image` 사용, 모바일 기준 스타일
 6. **정확성**: 바뀐 코드 경로를 따라가며 빈 목록, 누락된 Notion 속성, 잘못된 slug 같은 경계 사례에서 틀린 결과가 나는지
-7. **changeset**: `src/`, `public/`, `package.json`, lockfile, 설정 파일이 바뀌었는데 `.changeset/*.md`가 없는지
+7. **changeset**: `src/`, `public/`, `package.json`, lockfile, 설정 파일이 바뀌었는데 `.changeset/*.md`가 없는지, 배포 결과물이 바뀌지 않는 변경인데 버전을 올리는 changeset을 넣었는지
 
 ## 보고 형식
 
