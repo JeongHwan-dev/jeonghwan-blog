@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { use } from 'react';
 
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { useInView } from 'react-intersection-observer';
+import { useIntersectionObserver } from 'react-simplikit';
 
 import type { GetPublishedArticleListResponse } from '@/domains/article/services';
 import { ArticleCard } from './article-card';
@@ -22,14 +22,6 @@ interface FetchArticleListProps {
 
 function ArticleList({ articleListPromise, excludeFeatured = false, tag }: ArticleListProps) {
   const initialData = use(articleListPromise);
-  const { ref } = useInView({
-    onChange: (inView) => {
-      if (inView && hasNextPage && !isFetchingNextPage) {
-        void fetchNextPage();
-      }
-    },
-    threshold: 0.1,
-  });
 
   const fetchArticleList = async ({ pageParam }: FetchArticleListProps) => {
     const params = new URLSearchParams();
@@ -66,6 +58,15 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
     queryKey: ['GET_ARTICLE_LIST', tag, excludeFeatured],
   });
 
+  const lastItemRef = useIntersectionObserver<HTMLLIElement>(
+    ({ isIntersecting }) => {
+      if (isIntersecting && hasNextPage && !isFetchingNextPage) {
+        void fetchNextPage();
+      }
+    },
+    { threshold: 0.1 },
+  );
+
   const articleList = data?.pages.flatMap((page) => page.articleList) ?? [];
 
   return (
@@ -77,7 +78,7 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
             const shouldObserve = isLastItem && hasNextPage && !isFetchingNextPage;
 
             return (
-              <li key={id} ref={shouldObserve ? ref : undefined}>
+              <li key={id} ref={shouldObserve ? lastItemRef : undefined}>
                 <Link
                   href={`/articles/${slug}`}
                   aria-label={`${title} 글 읽기`}

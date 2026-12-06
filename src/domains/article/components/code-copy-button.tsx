@@ -1,8 +1,9 @@
 'use client';
 
-import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useState } from 'react';
 
 import { Check, Clipboard } from 'lucide-react';
+import { useDebounce } from 'react-simplikit';
 
 import { Button } from '@/shared/components';
 
@@ -10,9 +11,7 @@ const COPIED_DURATION = 1500;
 
 function CodeCopyButton() {
   const [isCopied, setIsCopied] = useState(false);
-  const timeoutRef = useRef<number>(undefined);
-
-  useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
+  const resetIsCopied = useDebounce(() => setIsCopied(false), COPIED_DURATION);
 
   const handleClick = async ({ currentTarget }: MouseEvent<HTMLButtonElement>) => {
     const code = currentTarget.closest('figure')?.querySelector('code')?.textContent ?? '';
@@ -24,8 +23,7 @@ function CodeCopyButton() {
     }
 
     setIsCopied(true);
-    window.clearTimeout(timeoutRef.current);
-    timeoutRef.current = window.setTimeout(() => setIsCopied(false), COPIED_DURATION);
+    resetIsCopied();
   };
 
   return (
