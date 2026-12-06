@@ -2,6 +2,7 @@ import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 
 import { Client, type PageObjectResponse, type RichTextItemResponse } from '@notionhq/client';
+import { countBy } from 'es-toolkit';
 import { NotionToMarkdown } from 'notion-to-md';
 
 import { fetchWithRetry } from './fetch-with-retry';
@@ -178,15 +179,9 @@ export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]>
     pageSize: 1000,
   });
 
-  const tagCount = articleList.reduce(
-    (acc, post) => {
-      post.tagList?.forEach((tag) => {
-        acc[tag] = (acc[tag] || 0) + 1;
-      });
-
-      return acc;
-    },
-    {} as Record<string, number>,
+  const tagCount = countBy(
+    articleList.flatMap(({ tagList }) => tagList ?? []),
+    (tag) => tag,
   );
   const allTagFilterItem: ArticleTagFilterItem = {
     count: articleList.length,
