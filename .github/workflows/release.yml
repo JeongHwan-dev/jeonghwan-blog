@@ -51,6 +51,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+      - name: Install Vercel CLI
+        if: steps.changesets.outputs.published == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm install --global vercel@66.6.0
+
       - name: Promote production deployment
         if: steps.changesets.outputs.published == 'true' || github.event_name == 'workflow_dispatch'
         env:
@@ -58,8 +62,6 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
-          npm install --global vercel@66.6.0
-
           sha=$GITHUB_SHA
           if [ "$GITHUB_EVENT_NAME" = 'workflow_dispatch' ]; then
             tag=$(git tag --list 'v*' --sort=-v:refname | head -1)

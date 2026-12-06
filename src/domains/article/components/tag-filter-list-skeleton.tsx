@@ -21,6 +21,7 @@ function TagFilterListSkeleton() {
   return (
     <ul className={cn(TAG_FILTER_RAIL_CLASS_NAME, 'overflow-hidden')}>
       {Array.from(CHIP_WIDTH_LIST, (width, index) => (
+        // react-doctor-disable-next-line react-doctor/no-array-index-as-key
         <li key={index} className="shrink-0">
           <Skeleton className={cn('h-9 rounded-full', width)} />
         </li>
