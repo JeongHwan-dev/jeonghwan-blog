@@ -10,12 +10,15 @@ pnpm build                # next build (Notion 환경 변수 필요)
 pnpm check                # oxlint + oxfmt --check (check:fix로 수정)
 pnpm exec tsc --noEmit    # 타입 검사
 pnpm knip                 # 쓰지 않는 파일·의존성
+pnpm test                 # vitest run (test:watch로 감시 모드)
 pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추가
 ```
 
 ## 완료 기준
 
-변경을 마치면 `pnpm check`, `pnpm exec tsc --noEmit`, `pnpm knip`을 통과시켜요. 테스트 러너는 없어요.
+변경을 마치면 `pnpm check`, `pnpm exec tsc --noEmit`, `pnpm knip`, `pnpm test`를 통과시켜요.
+
+테스트는 Vitest와 Testing Library로 쓰고, 대상 파일 옆에 `<name>.test.ts(x)`로 둬요. 서버 전용 코드는 파일 맨 위에 `// @vitest-environment node`를 붙여요. 로직이나 컴포넌트 동작을 바꾸면 테스트도 같이 고쳐요.
 
 ## Architecture
 
