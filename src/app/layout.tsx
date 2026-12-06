@@ -2,23 +2,17 @@ import type { ReactNode } from 'react';
 
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import localFont from 'next/font/local';
 
 import { Footer, Header } from '@/shared/components';
 import { metadata } from '@/shared/constants';
 import { Providers } from './providers';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
+import './tossface.css';
 
 interface RootLayoutProps {
   children: ReactNode;
 }
-
-const pretendard = localFont({
-  display: 'swap',
-  src: '../../public/fonts/pretendard-variable.woff2',
-  variable: '--font-pretendard',
-  weight: '45 920',
-});
 
 export { metadata };
 
@@ -27,13 +21,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html lang="ko" suppressHydrationWarning>
       <head>
         <link href="https://cdn.jsdelivr.net" rel="preconnect" crossOrigin="anonymous" />
-        <link
-          href="https://cdn.jsdelivr.net/gh/toss/tossface/dist/tossface.css"
-          rel="stylesheet"
-          type="text/css"
-        />
       </head>
-      <body className={`${pretendard.className} ${pretendard.variable} antialiased`}>
+      <body className="font-sans antialiased">
         <Providers>
           <Header />
           <main className="container flex min-h-[calc(100vh-var(--header-height)-var(--footer-height))] flex-col py-7 md:py-8">

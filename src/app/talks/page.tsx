@@ -41,7 +41,7 @@ export default function TalksPage() {
                   date={date}
                   description={description}
                   tagList={tagList}
-                  thumbnailImagePriority={index < 4}
+                  thumbnailImagePriority={index === 0}
                   thumbnailImageUrl={thumbnailImageUrl}
                   className={cn(index === 0 && 'pt-0 md:pt-0')}
                 />

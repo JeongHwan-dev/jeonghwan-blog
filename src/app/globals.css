@@ -8,7 +8,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-pretendard);
+  --font-sans:
+    "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
   --color-link: var(--link);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -117,7 +119,7 @@
 }
 
 .tossface {
-  font-family: var(--font-pretendard), Tossface, sans-serif;
+  font-family: "Pretendard Variable", Tossface, sans-serif;
 }
 
 .h-main-full {
