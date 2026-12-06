@@ -3,8 +3,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
+import withToc, { type Toc } from '@stefanprobst/rehype-extract-toc';
 import { imageSize } from 'image-size';
-import { type MDXComponents, MDXRemote, type MDXRemoteProps } from 'next-mdx-remote-client/rsc';
+import { evaluate, type MDXComponents } from 'next-mdx-remote-client/rsc';
 import { rehypePrettyCode } from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
@@ -13,8 +14,6 @@ import { OPTIMIZABLE_IMAGE_HOSTNAMES } from '@/shared/constants';
 import { cn, isInternalLink } from '@/shared/utils';
 import { CodeCopyButton } from './code-copy-button';
 import { YouTubePlayer } from './youtube-player';
-
-type CustomMDXProps = MDXRemoteProps;
 
 function CustomLink({ className, href, ...rest }: ComponentProps<'a'>) {
   if (href === null || href === undefined) {
@@ -103,38 +102,45 @@ const customComponents: MDXComponents = {
   YouTubePlayer: YouTubePlayer,
 } as const;
 
-function CustomMDX({ components, options, ...rest }: CustomMDXProps) {
-  return (
-    <MDXRemote
-      components={{
-        ...customComponents,
-        ...components,
-      }}
-      options={{
-        mdxOptions: {
-          rehypePlugins: [
-            rehypeSlug,
-            [
-              rehypePrettyCode,
-              {
-                defaultLang: {
-                  block: 'plaintext',
-                },
-                keepBackground: false,
-                theme: {
-                  dark: 'github-dark-dimmed',
-                  light: 'github-light',
-                },
+/**
+ * 글 본문 MDX를 한 번 컴파일해 렌더링할 요소와 목차를 함께 만들어요
+ * @param source 글 본문 MDX 문자열
+ * @returns 렌더링할 본문 요소와 목차. 제목이 없으면 목차는 undefined
+ */
+async function renderArticleMDX(source: string) {
+  const { content, error, scope } = await evaluate<Record<string, unknown>, { toc?: Toc }>({
+    components: customComponents,
+    options: {
+      mdxOptions: {
+        rehypePlugins: [
+          rehypeSlug,
+          withToc,
+          [
+            rehypePrettyCode,
+            {
+              defaultLang: {
+                block: 'plaintext',
               },
-            ],
+              keepBackground: false,
+              theme: {
+                dark: 'github-dark-dimmed',
+                light: 'github-light',
+              },
+            },
           ],
-          remarkPlugins: [remarkGfm],
-        },
-        ...options,
-      }}
-      {...rest}
-    />
-  );
+        ],
+        remarkPlugins: [remarkGfm],
+      },
+      vfileDataIntoScope: 'toc',
+    },
+    source,
+  });
+
+  if (error !== undefined) {
+    throw error;
+  }
+
+  return { content, toc: scope.toc };
 }
 
-export { CustomMDX };
+export { renderArticleMDX };

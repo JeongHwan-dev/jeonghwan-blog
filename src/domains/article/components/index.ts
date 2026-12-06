@@ -4,7 +4,7 @@ export { ArticleList } from './article-list';
 export { ArticleListSkeleton } from './article-list-skeleton';
 export { ArticleTagBadge } from './article-tag-badge';
 export { ArticleThumbnail } from './article-thumbnail';
-export { CustomMDX } from './custom-mdx';
+export { renderArticleMDX } from './custom-mdx';
 export { FeaturedArticle } from './featured-article';
 export { FeaturedArticleSkeleton } from './featured-article-skeleton';
 export { GiscusComments } from './giscus-comments';
