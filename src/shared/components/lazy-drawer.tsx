@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 const DrawerSheet = dynamic(() => import('./drawer').then((module) => module.DrawerSheet), {
   ssr: false,
@@ -32,6 +32,25 @@ function LazyDrawer({
 }: LazyDrawerProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const isTriggerVisible = (triggerRef.current?.getClientRects().length ?? 0) > 0;
+
+    if (!isTriggerVisible) {
+      return;
+    }
+
+    if (typeof requestIdleCallback === 'undefined') {
+      const timeout = setTimeout(preloadDrawerSheet, 2000);
+
+      return () => clearTimeout(timeout);
+    }
+
+    const idleCallback = requestIdleCallback(preloadDrawerSheet);
+
+    return () => cancelIdleCallback(idleCallback);
+  }, []);
 
   const open = controlledOpen ?? uncontrolledOpen;
 
@@ -47,6 +66,7 @@ function LazyDrawer({
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         aria-expanded={open}
         aria-haspopup="dialog"
