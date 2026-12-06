@@ -1,16 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { compile } from '@mdx-js/mdx';
-import withToc from '@stefanprobst/rehype-extract-toc';
-import withTocExport from '@stefanprobst/rehype-extract-toc/mdx';
-import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
-import rehypeSlug from 'rehype-slug';
-
 import {
   ArticleThumbnail,
-  CustomMDX,
   GiscusComments,
+  renderArticleMDX,
   TableOfContents,
 } from '@/domains/article/components';
 import { getArticleBySlug, getPublishedArticleList } from '@/domains/article/services';
@@ -95,24 +89,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
     notFound();
   }
 
-  const { data } = await compile(markdown, {
-    rehypePlugins: [
-      rehypeSlug,
-      withToc,
-      withTocExport,
-      [
-        rehypeSanitize,
-        {
-          ...defaultSchema,
-          tagNames: [...(defaultSchema.tagNames || []), 'YouTubePlayer'],
-          attributes: {
-            ...defaultSchema.attributes,
-            YouTubePlayer: ['videoId'],
-          },
-        },
-      ],
-    ],
-  });
+  const { content, toc } = await renderArticleMDX(markdown);
 
   return (
     <div className="tossface">
@@ -138,7 +115,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             </div>
           </div>
           <div className="prose prose-headings:scroll-mt-[var(--header-height)] prose-headings:font-bold prose-headings:tracking-tight max-w-none">
-            <CustomMDX source={markdown} />
+            {content}
           </div>
         </article>
 
@@ -148,7 +125,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         <GiscusComments />
       </div>
 
-      {data?.toc !== undefined && <TableOfContents itemList={data.toc} />}
+      {toc !== undefined && <TableOfContents itemList={toc} />}
     </div>
   );
 }
