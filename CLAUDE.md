@@ -1,0 +1,46 @@
+# jeonghwan-blog
+
+Notion을 CMS로 쓰는 개인 테크 블로그예요. Next.js App Router로 만들고 Vercel에 배포해요.
+
+## Commands
+
+```bash
+pnpm dev                  # next dev
+pnpm build                # next build (Notion 환경 변수 필요)
+pnpm check                # oxlint + oxfmt --check (check:fix로 수정)
+pnpm exec tsc --noEmit    # 타입 검사
+pnpm knip                 # 쓰지 않는 파일·의존성
+pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추가
+```
+
+## 완료 기준
+
+변경을 마치면 `pnpm check`, `pnpm exec tsc --noEmit`, `pnpm knip`을 통과시켜요. 테스트 러너는 없어요.
+
+## Architecture
+
+- Next.js 16(App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui(Radix), TanStack Query, es-toolkit
+- 글은 Notion 데이터베이스에서 가져와 MDX로 렌더링해요. Notion 연동은 `src/domains/article/services`에 있어요.
+- `src/app`: 라우트(`/`, `/articles/[slug]`, `/talks`, `/talks/[slug]`, `/api/articles`)
+- `src/domains/<domain>`: 도메인별 `components`, `services`, `constants` (`article`, `author`)
+- `src/shared`: 도메인과 무관한 `components`(shadcn/ui 포함), `constants`, `providers`, `types`, `utils`
+
+## Conventions
+
+- Next.js 16은 학습 데이터와 다른 부분이 있어요. Next.js API를 쓰기 전에 `node_modules/next/dist/docs/`의 해당 가이드를 읽어요.
+- 의존 방향은 `app → domains → shared`예요. `shared`는 `domains`를, 도메인은 다른 도메인을 import하지 않아요.
+- `src`는 `@/`, `public`은 `#/` 별칭으로 import해요. 폴더 밖에서는 `index.ts`를 통해 가져와요.
+- 파일 이름은 kebab-case예요. `src/app`의 라우트 파일만 default export를 쓰고, 나머지는 named export예요.
+- 서버 컴포넌트가 기본이에요. `'use client'`는 상태·이벤트·브라우저 API가 필요한 컴포넌트에만 붙여요.
+- 유틸은 직접 만들기 전에 es-toolkit에 있는지 먼저 확인해요.
+- `src/`, `public/`, `package.json`, lockfile, Next·TS·PostCSS 설정을 바꾸면 CI가 changeset을 요구해요. `.changeset/*.md`를 같은 PR에 넣어요.
+- 커밋은 `type(scope): 한글 설명` 형식이고 scope는 필수예요. 브랜치는 `type/short-topic`, PR은 `main` 대상이에요.
+
+경로별 세부 규칙은 `.claude/rules/`에 있어요.
+
+## Agents & Skills
+
+- `.claude/skills/commit`, `branch`, `pr`: 이 저장소의 git 워크플로예요. 실행 전에 초안을 보여 주고 승인을 기다려요.
+- `.claude/agents/code-reviewer`: 현재 브랜치를 위 규칙에 비춰 리뷰해요. 파일은 고치지 않아요.
+- `.claude/agents/doc-writer`: 코드는 건드리지 않고 JSDoc만 쓰고 고쳐요.
+- `.claude/skills/vercel-react-best-practices`, `web-design-guidelines`: React·Next.js 성능과 UI 점검용이에요.
