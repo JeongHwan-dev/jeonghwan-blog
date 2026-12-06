@@ -88,14 +88,15 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
 
+      # .next/node_modules의 심볼릭 링크가 artifact에서 풀리지 않도록 tar로 묶어요.
+      - name: Pack build output
+        run: tar -cf next-build.tar --exclude=.next/cache/turbopack .next
+
       - name: Upload build output
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: next-build
-          path: |
-            .next
-            !.next/cache/turbopack
-          include-hidden-files: true
+          path: next-build.tar
           if-no-files-found: error
           retention-days: 1
 
@@ -162,7 +163,9 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: next-build
-          path: .next
+
+      - name: Unpack build output
+        run: tar -xf next-build.tar
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
