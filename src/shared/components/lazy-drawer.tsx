@@ -1,7 +1,11 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useState } from 'react';
+
+import { useControlledState, useRefEffect } from 'react-simplikit';
+
+import { requestIdle } from '@/shared/utils';
 
 const DrawerSheet = dynamic(() => import('./drawer').then((module) => module.DrawerSheet), {
   ssr: false,
@@ -30,37 +34,24 @@ function LazyDrawer({
   triggerClassName,
   triggerLabel,
 }: LazyDrawerProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const [open, setOpen] = useControlledState({
+    defaultValue: false,
+    onChange: onOpenChange,
+    value: controlledOpen,
+  });
   const [hasOpened, setHasOpened] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const isTriggerVisible = (triggerRef.current?.getClientRects().length ?? 0) > 0;
-
-    if (!isTriggerVisible) {
-      return;
+  const triggerRef = useRefEffect<HTMLButtonElement>((element) => {
+    if (element.getClientRects().length > 0) {
+      return requestIdle(preloadDrawerSheet);
     }
-
-    if (typeof requestIdleCallback === 'undefined') {
-      const timeout = setTimeout(preloadDrawerSheet, 2000);
-
-      return () => clearTimeout(timeout);
-    }
-
-    const idleCallback = requestIdleCallback(preloadDrawerSheet);
-
-    return () => cancelIdleCallback(idleCallback);
   }, []);
-
-  const open = controlledOpen ?? uncontrolledOpen;
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
       setHasOpened(true);
     }
 
-    setUncontrolledOpen(nextOpen);
-    onOpenChange?.(nextOpen);
+    setOpen(nextOpen);
   };
 
   return (
