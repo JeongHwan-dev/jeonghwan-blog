@@ -10,6 +10,7 @@ pnpm build                # next build (Notion 환경 변수 필요)
 pnpm check                # oxlint + oxfmt --check (check:fix로 수정)
 pnpm exec tsc --noEmit    # 타입 검사
 pnpm knip                 # 쓰지 않는 파일·의존성
+pnpm run doctor           # react-doctor로 React 안티패턴 진단 (pnpm 내장 doctor와 구분하려고 run을 붙여요)
 pnpm test                 # vitest run (test:watch로 감시 모드)
 pnpm test:e2e             # playwright test (빌드 후 3100 포트로 띄워 검사, Notion 환경 변수 필요)
 pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추가
