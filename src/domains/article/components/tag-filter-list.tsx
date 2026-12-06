@@ -34,12 +34,7 @@ function TagFilterList({ selectedTag, tagFilterList }: TagFilterListProps) {
         <li key={id} className="shrink-0">
           <Link
             ref={selectedTag === name ? scrollIntoInlineView : undefined}
-            href={{
-              pathname: '/',
-              query: {
-                tag: name,
-              },
-            }}
+            href={id === 'all' ? '/' : `/tags/${encodeURIComponent(name)}`}
             scroll={false}
             aria-current={selectedTag === name ? 'page' : undefined}
             aria-label={`${name} 태그 글 보기 (${count}개)`}

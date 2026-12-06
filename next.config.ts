@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
     qualities: [75, 85],
     remotePatterns: OPTIMIZABLE_IMAGE_HOSTNAMES.map((hostname) => ({ hostname })),
   },
+  redirects: async () => [
+    {
+      destination: '/tags/:tag',
+      has: [{ key: 'tag', type: 'query', value: '(?<tag>.+)' }],
+      permanent: true,
+      source: '/',
+    },
+  ],
   turbopack: {
     rules: {
       '*.svg': {
