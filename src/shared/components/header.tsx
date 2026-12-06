@@ -8,7 +8,7 @@ import LinkedinIcon from '#/svgs/icon-linkedin.svg';
 import { PROFILE } from '@/shared/constants';
 import { AuthorAvatar } from './author-avatar';
 import { Button, buttonVariants } from './button';
-import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from './drawer';
+import { LazyDrawer } from './lazy-drawer';
 import { ThemeToggleButton } from './theme-toggle-button';
 
 interface SocialLink {
@@ -70,42 +70,42 @@ function Header() {
             </div>
           </div>
 
-          <Drawer>
-            <DrawerTrigger
-              aria-label="메뉴 열기"
-              className={buttonVariants({ className: 'md:hidden', size: 'icon', variant: 'ghost' })}
-            >
-              <Menu />
-            </DrawerTrigger>
-            <DrawerContent>
-              <DrawerTitle className="sr-only">메뉴</DrawerTitle>
-              <div className="mx-auto flex w-full flex-col gap-2 p-6">
-                {PAGE_LINK_LIST.map(({ href, label }) => (
-                  <DrawerClose key={href} asChild>
-                    <Link
-                      href={href}
-                      className="text-foreground/80 hover:bg-accent hover:text-foreground/100 active:bg-accent active:text-foreground/100 flex items-center justify-center rounded-sm py-2 transition"
-                    >
-                      {label}
-                    </Link>
-                  </DrawerClose>
-                ))}
-                {SOCIAL_LINK_LIST.map(({ href, icon: Icon, label }) => (
-                  <Link
-                    key={label}
-                    href={href}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    aria-label={`${label} 프로필 보기`}
-                    className="text-foreground/80 hover:bg-accent hover:text-foreground/100 active:bg-accent active:text-foreground/100 flex items-center justify-center gap-1 rounded-sm py-2 transition"
-                  >
-                    <Icon width={20} height={20} />
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </DrawerContent>
-          </Drawer>
+          <LazyDrawer
+            title="메뉴"
+            titleClassName="sr-only"
+            trigger={<Menu />}
+            triggerClassName={buttonVariants({
+              className: 'md:hidden',
+              size: 'icon',
+              variant: 'ghost',
+            })}
+            triggerLabel="메뉴 열기"
+          >
+            <div className="mx-auto flex w-full flex-col gap-2 p-6">
+              {PAGE_LINK_LIST.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="text-foreground/80 hover:bg-accent hover:text-foreground/100 active:bg-accent active:text-foreground/100 flex items-center justify-center rounded-sm py-2 transition"
+                >
+                  {label}
+                </Link>
+              ))}
+              {SOCIAL_LINK_LIST.map(({ href, icon: Icon, label }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  aria-label={`${label} 프로필 보기`}
+                  className="text-foreground/80 hover:bg-accent hover:text-foreground/100 active:bg-accent active:text-foreground/100 flex items-center justify-center gap-1 rounded-sm py-2 transition"
+                >
+                  <Icon width={20} height={20} />
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </LazyDrawer>
         </div>
       </div>
     </header>

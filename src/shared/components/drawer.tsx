@@ -94,6 +94,32 @@ function DrawerPortal({ ...props }: React.ComponentProps<typeof DrawerPrimitive.
   return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />;
 }
 
+function DrawerSheet({
+  children,
+  onOpenChange,
+  title,
+  titleClassName,
+  ...props
+}: React.ComponentProps<typeof DrawerPrimitive.Root> & {
+  title: React.ReactNode;
+  titleClassName?: string;
+}) {
+  return (
+    <Drawer onOpenChange={onOpenChange} {...props}>
+      <DrawerContent
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest('a') !== null) {
+            onOpenChange?.(false);
+          }
+        }}
+      >
+        <DrawerTitle className={titleClassName}>{title}</DrawerTitle>
+        {children}
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
 function DrawerTitle({ className, ...props }: React.ComponentProps<typeof DrawerPrimitive.Title>) {
   return (
     <DrawerPrimitive.Title
@@ -117,6 +143,7 @@ export {
   DrawerHeader,
   DrawerOverlay,
   DrawerPortal,
+  DrawerSheet,
   DrawerTitle,
   DrawerTrigger,
 };

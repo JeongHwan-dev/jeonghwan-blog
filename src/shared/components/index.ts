@@ -7,20 +7,9 @@ export {
   ButtonGroupText,
   buttonGroupVariants,
 } from './button-group';
-export {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerOverlay,
-  DrawerPortal,
-  DrawerTitle,
-  DrawerTrigger,
-} from './drawer';
 export { Footer } from './footer';
 export { Header } from './header';
+export { LazyDrawer } from './lazy-drawer';
 export { Separator } from './separator';
 export { Skeleton, SkeletonText } from './skeleton';
 export { ThemeToggleButton } from './theme-toggle-button';

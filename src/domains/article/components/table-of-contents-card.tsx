@@ -6,13 +6,7 @@ import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
 import type { Toc } from '@stefanprobst/rehype-extract-toc';
 import { TextAlignStart } from 'lucide-react';
 
-import {
-  buttonVariants,
-  Drawer,
-  DrawerContent,
-  DrawerTitle,
-  DrawerTrigger,
-} from '@/shared/components';
+import { buttonVariants, LazyDrawer } from '@/shared/components';
 import { cn } from '@/shared/utils';
 import {
   getDotDistance,
@@ -158,34 +152,31 @@ function TableOfContents({ itemList: toc }: TableOfContentsProps) {
           <TableOfContentsNav activeRange={activeRange} itemList={itemList} />
         </div>
       </aside>
-      <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-        <DrawerTrigger
-          aria-label="목차 열기"
-          className={buttonVariants({
-            className: 'fixed right-5 bottom-5 z-20 size-11 rounded-full shadow-md lg:hidden',
-            size: 'icon',
-            variant: 'outline',
-          })}
-        >
-          <TextAlignStart aria-hidden="true" />
-        </DrawerTrigger>
-        <DrawerContent>
-          <div className="overflow-y-auto px-5 pt-4 pb-6">
-            <DrawerTitle className="text-muted-foreground mb-2 flex items-center gap-2 text-sm font-normal">
-              <TableOfContentsLabel />
-            </DrawerTitle>
-            <TableOfContentsNav
-              activeRange={activeRange}
-              itemList={itemList}
-              onItemClick={(event, id) => {
-                event.preventDefault();
-                pendingHashRef.current = id;
-                setIsDrawerOpen(false);
-              }}
-            />
-          </div>
-        </DrawerContent>
-      </Drawer>
+      <LazyDrawer
+        open={isDrawerOpen}
+        title={<TableOfContentsLabel />}
+        titleClassName="text-muted-foreground mb-2 flex items-center gap-2 px-5 pt-4 text-sm font-normal"
+        trigger={<TextAlignStart aria-hidden="true" />}
+        triggerClassName={buttonVariants({
+          className: 'fixed right-5 bottom-5 z-20 size-11 rounded-full shadow-md lg:hidden',
+          size: 'icon',
+          variant: 'outline',
+        })}
+        triggerLabel="목차 열기"
+        onOpenChange={setIsDrawerOpen}
+      >
+        <div className="overflow-y-auto px-5 pb-6">
+          <TableOfContentsNav
+            activeRange={activeRange}
+            itemList={itemList}
+            onItemClick={(event, id) => {
+              event.preventDefault();
+              pendingHashRef.current = id;
+              setIsDrawerOpen(false);
+            }}
+          />
+        </div>
+      </LazyDrawer>
     </>
   );
 }
