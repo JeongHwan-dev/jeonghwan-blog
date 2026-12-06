@@ -88,7 +88,6 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
 
-      # .next/node_modules의 심볼릭 링크가 artifact에서 풀리지 않도록 tar로 묶어요.
       - name: Pack build output
         run: tar -cf next-build.tar --exclude=.next/cache/turbopack .next
 
