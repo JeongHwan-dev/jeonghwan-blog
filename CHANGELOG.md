@@ -1,5 +1,103 @@
 # Changelog
 
+## 1.10.0
+
+### Minor Changes
+
+- [#229](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/229) [`8844def`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/8844def24bcdec44fddecf7edbc17afc1004222f) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(article): 홈 정적 렌더링 전환과 태그 경로 분리
+  
+  홈이 태그·정렬 쿼리를 서버에서 읽어 요청마다 렌더링됐어요.
+  
+  - 홈은 쿼리를 읽지 않고 1시간 주기로 재생성
+  - 태그 필터를 /tags/[tag] 경로로 옮기고 태그별 페이지를 미리 생성
+  - 기존 /?tag= 링크는 /tags/[tag]로 리다이렉트
+  - 정렬 기능과 쓰는 곳이 없어진 Select 컴포넌트, @radix-ui/react-select 제거
+
+### Patch Changes
+
+- [#233](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/233) [`d848e3c`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/d848e3c68a1a79d2e1981a37212185bec7f2db8b) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(shared): 서랍 트리거에 호버·터치·포커스 시 vaul 미리 받기 추가
+  
+  서랍을 처음 열 때 vaul 청크를 받는 동안 열림이 늦었어요.
+  트리거에 포인터가 닿거나 포커스가 가면 청크를 미리 받아요.
+
+- [#230](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/230) [`f981616`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/f9816167b57b9abf087e4efc98930b8db191a513) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(shared,article): 서랍을 열 때만 vaul을 불러오도록 지연 로드 적용
+  
+  헤더 모바일 메뉴와 목차 서랍에만 쓰는 vaul이 데스크톱을 포함한 모든 페이지의 첫 로드 JS에 실렸어요.
+  
+  - 처음 열 때 vaul 청크를 받는 LazyDrawer 추가
+  - 헤더 메뉴와 목차 서랍을 LazyDrawer로 전환
+  - vaul이 첫 로드에 다시 실리지 않도록 Drawer export를 shared index에서 제외
+  - 첫 로드 JS가 gzip 194.0KB에서 178.1KB로 감소
+
+- [#238](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/238) [`daa1408`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/daa1408fd209ff319c1d8ce95720a4bcd2a87a74) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(article): 노션 요청 제한 시 재시도를 지수 백오프로 강화
+  
+  여러 빌드가 동시에 노션을 호출하면 429가 이어졌고, 같은 간격으로 세 번만 재시도해 빌드가 실패했어요.
+  
+  - 재시도 횟수를 3회에서 4회로 늘림
+  - 기다리는 시간을 재시도마다 두 배로 늘리되 한 번에 최대 10초로 제한해, 노션 클라이언트의 요청 타임아웃(60초) 안에 끝나게 함
+  - 최대 1초의 무작위 값을 더해 재시도가 한꺼번에 몰리지 않게 함
+
+- [#243](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/243) [`abab948`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/abab9482e3c068985f313bff806d0023ed9f8d8e) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(article): 노션 요청 제한으로 빌드가 실패하는 원인 해소
+  
+  빌드가 겹치면 노션이 429와 함께 15초 뒤에 다시 요청하라고 답했는데, 재시도 대기를 10초로 제한해 둔 탓에 그보다 일찍 다시 요청해 계속 실패했어요.
+  
+  - 글 상세가 글마다 노션 데이터베이스를 조회하지 않고, 받아 둔 글 목록에서 찾도록 변경
+  - 재시도가 노션이 알려 준 시간(최대 30초)만큼은 기다리고, 그 두 배까지 무작위로 늘려 한꺼번에 몰리지 않게 함
+  - 재시도를 기다릴 수 있도록 노션 클라이언트의 요청 타임아웃을 270초로, 페이지 생성 타임아웃을 600초로 늘림
+
+- [#241](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/241) [`bf9df79`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/bf9df79e2d15e6cbead77bea1334748851731220) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(shared): React Doctor 경고 정리
+  
+  React Doctor 전체 검사에서 경고 9건이 나왔어요.
+  
+  - 테마 토글 아이콘의 transition-all을 실제로 바뀌는 transform만 전환하도록 변경
+  - NEXT_PUBLIC_SITE_URL이 없거나 잘못되면 원인을 알려 주는 에러로 실패하도록 검사 추가
+  - shadcn 관례상 컴포넌트와 variants를 함께 내보내므로 only-export-components 규칙 끄기
+
+- [#234](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/234) [`bb5a436`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/bb5a436db4441db75484675c04e154542a242018) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(article): 무한스크롤과 코드 복사 버튼에 react-simplikit 훅 적용
+  
+  이미 쓰고 있는 react-simplikit으로 대체할 수 있는 코드와 의존성이 남아 있었어요.
+  
+  - 무한스크롤 감지를 useIntersectionObserver로 바꾸고 react-intersection-observer 제거
+  - 코드 복사 버튼의 직접 관리하던 타이머를 useDebounce로 대체
+
+- [#232](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/232) [`92ae5ae`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/92ae5aef73f82473640aa0b8b7a174e6af8f0c2f) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(article): 글 본문과 목차를 한 번의 MDX 컴파일로 생성
+  
+  글 상세가 목차를 뽑으려고 본문 MDX를 한 번 더 컴파일했어요.
+  
+  - 본문 요소와 목차를 함께 돌려주는 renderArticleMDX로 CustomMDX 대체
+  - 목차 추출용 compile 호출 제거
+  - 목차용 컴파일에만 걸려 화면 결과에 영향이 없던 rehype-sanitize 제거
+
+- [#244](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/244) [`49cff5b`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/49cff5b3464accf9ece9d7dbda1986bb62c7ff88) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(article): sitemap에 태그 페이지 추가
+  
+  태그별 글 목록을 `/tags/[tag]` 페이지로 옮겼지만 sitemap에는 빠져 있어 검색 엔진이 찾기 어려웠어요.
+  
+  fix(article): 태그 페이지의 canonical을 자기 주소로 수정
+  
+  태그 페이지가 루트 메타데이터의 canonical(`/`)을 그대로 물려받아, 검색 엔진에 홈의 중복 페이지로 알리고 있었어요.
+
+- [#245](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/245) [`b7dc465`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/b7dc4655b43edfb2deccf74a3bf564b9d6ea359d) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(article): 태그 주소를 소문자·하이픈으로 변경
+  
+  노션 태그 이름을 그대로 주소에 써서 `/tags/Code%20Review`, `/tags/shadcn%2Fui`처럼 대문자와 인코딩된 문자가 보였어요. `/tags/code-review`, `/tags/shadcn-ui`처럼 바꾸고, 예전 `/?tag=` 주소는 새 주소로 옮겨 줘요.
+
+- [#227](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/227) [`14465e8`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/14465e83781f08c00d3ec120beac87f4fd9e844f) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(core): 렌더 차단 CSS 제거와 폰트·이미지 로딩 최적화
+  
+  모든 페이지가 외부 이모지 폰트 CSS와 2MB Pretendard 폰트를 기다린 뒤에야 첫 화면을 그렸어요.
+  
+  - 외부 이모지 폰트 stylesheet를 지우고 @font-face를 로컬 CSS로 옮겨 font-display: swap 적용
+  - Pretendard를 unicode-range로 나뉜 dynamic subset으로 교체하고 preload 제거
+  - 우선 로드하는 썸네일을 LCP 후보 한 장으로 줄이고 priority 대신 fetchPriority 사용
+  - 본문 이미지 크기를 못 구하면 16:9로 높이를 예약
+  - /api/articles 응답에 CDN 캐시 헤더 추가
+
+- [#231](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/231) [`c7d3feb`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/c7d3febe3b1e37eef441ffbdaf08fafe82062819) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(article,author): YouTube 영상을 재생 버튼 클릭 시 로드하도록 변경
+  
+  Talk 상세는 첫 화면에 iframe이 있어 페이지를 열자마자 YouTube 플레이어가 로드됐어요.
+  
+  - 썸네일과 재생 버튼을 먼저 보여 주고, 누르면 자동 재생 iframe으로 교체
+  - Talk 상세는 기존 썸네일을 우선 로드 이미지로 사용
+  - 글 본문 영상은 항상 존재하는 hqdefault 썸네일 사용
+
 ## 1.9.2
 
 ### Patch Changes
