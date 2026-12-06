@@ -7,6 +7,8 @@ const DrawerSheet = dynamic(() => import('./drawer').then((module) => module.Dra
   ssr: false,
 });
 
+const preloadDrawerSheet = () => void import('./drawer');
+
 interface LazyDrawerProps {
   children: ReactNode;
   onOpenChange?: (open: boolean) => void;
@@ -51,6 +53,8 @@ function LazyDrawer({
         aria-label={triggerLabel}
         className={triggerClassName}
         onClick={() => handleOpenChange(true)}
+        onFocus={preloadDrawerSheet}
+        onPointerEnter={preloadDrawerSheet}
       >
         {trigger}
       </button>
