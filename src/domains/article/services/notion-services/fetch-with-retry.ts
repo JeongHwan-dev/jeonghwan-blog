@@ -1,8 +1,10 @@
 import { delay } from 'es-toolkit';
 
-const MAX_RETRY_COUNT = 5;
+const MAX_RETRY_COUNT = 4;
 
 const DEFAULT_RETRY_AFTER_SECONDS = 1;
+
+const MAX_BACKOFF_MS = 10_000;
 
 const MAX_JITTER_MS = 1000;
 
@@ -17,6 +19,8 @@ export const fetchWithRetry: typeof fetch = async (input, init) => {
     const retryAfterSeconds =
       Number(response.headers.get('retry-after')) || DEFAULT_RETRY_AFTER_SECONDS;
 
-    await delay(retryAfterSeconds * 1000 * 2 ** attempt + Math.random() * MAX_JITTER_MS);
+    const backoffMs = Math.min(retryAfterSeconds * 1000 * 2 ** attempt, MAX_BACKOFF_MS);
+
+    await delay(backoffMs + Math.random() * MAX_JITTER_MS);
   }
 };
