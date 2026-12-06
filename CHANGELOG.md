@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.2
+
+### Patch Changes
+
+- [#224](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/224) [`556f49f`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/556f49f417e4af856f03c6a663e6e37c7765fa9d) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(article): 태그 집계와 재시도 대기에 es-toolkit 적용
+  
+  태그 개수를 셀 때 reduce 안에서 누적 객체를 직접 바꾸던 코드를 es-toolkit의 countBy로 바꿨어요.
+  fetchWithRetry의 직접 만든 sleep 함수도 es-toolkit의 delay로 바꿨어요.
+
 ## 1.9.1
 
 ### Patch Changes
