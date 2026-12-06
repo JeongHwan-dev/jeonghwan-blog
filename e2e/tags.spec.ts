@@ -69,6 +69,7 @@ test.describe('태그', () => {
 
   test('태그 주소는 소문자와 하이픈으로만 써요', async ({ page }) => {
     await page.goto('/');
+    await expect(getTagLinkList(page).nth(1)).toBeVisible();
 
     const hrefList = await getTagLinkList(page).evaluateAll((linkList) =>
       linkList.slice(1).map((link) => decodeURIComponent(link.getAttribute('href') ?? '')),
