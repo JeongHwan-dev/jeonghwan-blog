@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { TALK_LIST } from '@/domains/author/constants';
 import sitemap from './sitemap';

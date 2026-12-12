@@ -1,0 +1,118 @@
+import { spawnSync } from 'node:child_process';
+
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite-plus';
+
+const isCI = process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true';
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    tsconfigPaths: true,
+  },
+  test: {
+    env: {
+      NEXT_PUBLIC_SITE_URL: 'https://blog.example.com',
+    },
+    environment: 'jsdom',
+    include: ['src/**/*.test.{ts,tsx}'],
+    setupFiles: ['./vitest.setup.ts'],
+  },
+  lint: {
+    plugins: [
+      'typescript',
+      'react',
+      'react-perf',
+      'unicorn',
+      'import',
+      'jsx-a11y',
+      'nextjs',
+      'promise',
+      'node',
+      'oxc',
+    ],
+    jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    categories: {
+      correctness: 'error',
+      suspicious: 'warn',
+      perf: 'warn',
+    },
+    rules: {
+      'eslint/no-underscore-dangle': 'off',
+      'import/no-unassigned-import': 'off',
+      'react/react-in-jsx-scope': 'off',
+      'react-perf/jsx-no-jsx-as-prop': 'off',
+      'react-perf/jsx-no-new-object-as-prop': 'off',
+      'react-perf/jsx-no-new-function-as-prop': 'off',
+      'vite-plus/prefer-vite-plus-imports': 'error',
+    },
+    overrides: [
+      {
+        files: ['e2e/**/*.ts'],
+        rules: {
+          'eslint/no-await-in-loop': 'off',
+        },
+      },
+    ],
+  },
+  fmt: {
+    printWidth: 100,
+    singleQuote: true,
+    sortPackageJson: false,
+    ignorePatterns: ['**/*.md'],
+    sortImports: {
+      groups: [
+        'builtin',
+        'framework',
+        'external',
+        ['internal', 'subpath'],
+        { newlinesBetween: false },
+        ['parent', 'sibling', 'index', 'style', 'side_effect', 'side_effect_style', 'unknown'],
+      ],
+      customGroups: [
+        {
+          groupName: 'framework',
+          elementNamePattern: ['react', 'react-dom', 'next', 'next/*', '@next/**'],
+        },
+      ],
+      internalPattern: ['@/', '#/'],
+      newlinesBetween: true,
+    },
+    sortTailwindcss: {
+      attributes: ['classList'],
+      functions: ['clsx', 'cn', 'cva', 'tv'],
+    },
+    overrides: [
+      {
+        files: ['**/*.css'],
+        options: {
+          singleQuote: false,
+        },
+      },
+    ],
+  },
+  staged: {
+    '*': [
+      () => {
+        if (isCI) {
+          return [];
+        }
+
+        const { error, status } = spawnSync('gitleaks', ['version'], { stdio: 'ignore' });
+
+        if (error || status !== 0) {
+          console.error('\n❌ gitleaks가 설치되어 있지 않습니다. 계속하려면 설치해 주세요:\n');
+          console.error('  macOS: brew install gitleaks');
+          console.error('  Linux: https://github.com/gitleaks/gitleaks#installation 참조');
+          console.error('  Windows: choco install gitleaks\n');
+
+          throw error || new Error('gitleaks가 설치되어 있지 않습니다.');
+        }
+
+        return 'gitleaks protect --staged --redact';
+      },
+    ],
+    '*.{js,jsx,mjs,ts,tsx,mts}': ['vp lint --fix', 'vp fmt'],
+    '*.{json,css}': ['vp fmt'],
+  },
+});
