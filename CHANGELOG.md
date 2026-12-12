@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.1
+
+### Patch Changes
+
+- [#247](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/247) [`1df3064`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/1df3064e1bbe78f725365e56cbbad11d01e0b934) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(shared): 프로필 직함을 Frontend Engineer로 변경
+  
+  프로필 카드에 표시되는 직함을 Frontend Developer에서 Frontend Engineer로 바꿔요.
+
 ## 1.10.0
 
 ### Minor Changes
