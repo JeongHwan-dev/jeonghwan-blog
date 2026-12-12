@@ -24,10 +24,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Lint
-            command: pnpm lint
-          - name: Format
-            command: pnpm format
+          - name: Check
+            command: pnpm check
           - name: Type Check
             command: pnpm exec tsc --noEmit
           - name: Knip

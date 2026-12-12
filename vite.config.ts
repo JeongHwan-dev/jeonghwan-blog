@@ -112,7 +112,6 @@ export default defineConfig({
         return 'gitleaks protect --staged --redact';
       },
     ],
-    '*.{js,jsx,mjs,ts,tsx,mts}': ['vp lint --fix', 'vp fmt'],
-    '*.{json,css}': ['vp fmt'],
+    '*.{js,jsx,mjs,ts,tsx,mts,json,css}': 'vp check --fix',
   },
 });
