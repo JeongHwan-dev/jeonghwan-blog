@@ -23,6 +23,8 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "editor.tabSize": 2,
+  "oxc.disableNestedConfig": true,
+  "oxc.fmt.disableNestedConfig": true,
   "cSpell.userWords": [
     "jeonghwan",
     "pretendard",

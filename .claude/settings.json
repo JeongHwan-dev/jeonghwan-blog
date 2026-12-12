@@ -1,10 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Bash(pnpm lint)",
-      "Bash(pnpm lint:fix)",
-      "Bash(pnpm format)",
-      "Bash(pnpm format:fix)",
       "Bash(pnpm check)",
       "Bash(pnpm check:fix)",
       "Bash(pnpm knip)",
