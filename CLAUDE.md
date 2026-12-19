@@ -28,7 +28,7 @@ pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추�
 
 - Next.js 16(App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui(Radix), TanStack Query, es-toolkit
 - 글은 Notion 데이터베이스에서 가져와 MDX로 렌더링해요. Notion 연동은 `src/domains/article/services`에 있어요.
-- `src/app`: 라우트(`/`, `/articles/[slug]`, `/talks`, `/talks/[slug]`, `/api/articles`)
+- `src/app`: 라우트(`/`, `/articles/[slug]`, `/talks`, `/talks/[slug]`, `/offline`, `/api/articles`)
 - `src/domains/<domain>`: 도메인별 `components`, `services`, `constants` (`article`, `author`)
 - `src/shared`: 도메인과 무관한 `components`(shadcn/ui 포함), `constants`, `providers`, `types`, `utils`
 

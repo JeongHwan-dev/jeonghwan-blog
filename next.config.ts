@@ -4,6 +4,15 @@ import type { NextConfig } from 'next';
 import { OPTIMIZABLE_IMAGE_HOSTNAMES } from './src/shared/constants/image';
 
 const nextConfig: NextConfig = {
+  headers: async () => [
+    {
+      headers: [
+        { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+        { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+      ],
+      source: '/sw.js',
+    },
+  ],
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 85],

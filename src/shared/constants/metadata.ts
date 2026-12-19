@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 import { PROFILE } from './profile';
 
-const BLOG = {
+export const BLOG = {
   description:
     '웹 개발 지식과 실무 경험을 나누는 기술 블로그입니다. 개발 과정에서 얻은 인사이트와 최신 웹 기술 트렌드 등을 공유합니다.',
   title: `Jeonghwan's Blog`,
@@ -17,6 +17,11 @@ if (!URL.canParse(SITE_URL)) {
 export const metadata: Metadata = {
   alternates: {
     canonical: '/',
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: BLOG.title,
   },
   authors: [
     {
@@ -65,4 +70,11 @@ export const metadata: Metadata = {
     default: BLOG.title,
     template: `%s | ${BLOG.title}`,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { color: '#ffffff', media: '(prefers-color-scheme: light)' },
+    { color: '#17171c', media: '(prefers-color-scheme: dark)' },
+  ],
 };
