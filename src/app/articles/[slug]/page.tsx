@@ -34,6 +34,9 @@ export async function generateMetadata({ params }: ArticleDetailPageProps): Prom
   return {
     alternates: {
       canonical: url,
+      types: {
+        'application/rss+xml': '/feed.xml',
+      },
     },
     authors: [
       {
