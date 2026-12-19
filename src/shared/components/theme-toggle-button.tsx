@@ -10,10 +10,10 @@ import { Button } from './button';
 type ThemeToggleButtonProps = PropsWithChildren;
 
 function ThemeToggleButton(props: ThemeToggleButtonProps) {
-  const { setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   const handleThemeToggleButtonClick = () => {
-    setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
+    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
   };
 
   return (
