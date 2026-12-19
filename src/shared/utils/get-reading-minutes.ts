@@ -7,6 +7,5 @@ export function getReadingMinutes(markdown: string): number {
     .replaceAll(/\]\([^)]*\)/g, ']')
     .replaceAll(/\s/g, '');
 
-  // ponytail: 한국어 분당 500자 고정, 영문 위주 글이 늘면 단어 수 기반으로
   return Math.max(1, Math.ceil(text.length / CHARACTERS_PER_MINUTE));
 }
