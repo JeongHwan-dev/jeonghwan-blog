@@ -21,7 +21,9 @@ test.describe('글 검색', () => {
 
     await expect(drawer).toBeVisible();
 
-    await drawer.getByRole('searchbox', { name: '검색어' }).fill(title);
+    await expect(drawer.getByRole('searchbox', { name: '검색어' })).toBeFocused();
+
+    await page.keyboard.type(title);
     await drawer.getByRole('list', { name: '검색 결과' }).getByRole('link').first().click();
 
     await expect(page).toHaveURL(href);

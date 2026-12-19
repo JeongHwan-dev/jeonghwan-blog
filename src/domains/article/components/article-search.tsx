@@ -25,6 +25,7 @@ function ArticleSearch() {
 
   return (
     <LazyDrawer
+      autoFocus
       open={open}
       title="글 검색"
       titleClassName="sr-only"
