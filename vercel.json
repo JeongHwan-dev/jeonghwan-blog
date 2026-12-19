@@ -3,8 +3,15 @@
   "routes": [
     {
       "src": "/(.*)",
-      "has": [{ "type": "header", "key": "next-action" }],
-      "mitigate": { "action": "deny" }
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
     }
   ]
 }
