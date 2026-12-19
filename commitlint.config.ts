@@ -1,8 +1,10 @@
+import type { UserConfig } from '@commitlint/types';
+
 import { LABELS } from './.github/labels/labels.config.mjs';
 
 const COMMIT_TYPES = LABELS.filter(({ isCommitType }) => isCommitType).map(({ value }) => value);
 
-export default {
+const config: UserConfig = {
   extends: ['@commitlint/config-conventional'],
   plugins: [
     {
@@ -24,3 +26,5 @@ export default {
     'footer-max-line-length': [0],
   },
 };
+
+export default config;

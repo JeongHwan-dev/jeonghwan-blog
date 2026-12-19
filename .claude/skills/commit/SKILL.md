@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
 
 type과 scope는 영문 소문자, 설명은 한글로 써요. **scope는 필수예요.** `ci: ...`처럼 생략하지 않아요.
 
-`commit-msg` 훅의 commitlint가 type, scope, 설명의 끝맺음을 검사해요(`commitlint.config.mjs`).
+`commit-msg` 훅의 commitlint가 type, scope, 설명의 끝맺음을 검사해요(`commitlint.config.ts`).
 
 ## Type
 
@@ -31,7 +31,7 @@ type과 scope는 영문 소문자, 설명은 한글로 써요. **scope는 필수
 | `perf` | 성능 개선 |
 | `test` | 테스트 추가·수정 |
 
-목록의 기준은 `.github/labels/labels.config.mjs`예요. commitizen, commitlint, GitHub 라벨이 모두 이 파일을 읽어요. type을 바꾸려면 이 파일을 고치고 `pnpm generate:labels`를 실행해요.
+목록의 기준은 `.github/labels/labels.config.mjs`예요. commitlint와 GitHub 라벨이 모두 이 파일을 읽어요. type을 바꾸려면 이 파일을 고치고 `pnpm generate:labels`를 실행해요.
 
 ## Scope
 
