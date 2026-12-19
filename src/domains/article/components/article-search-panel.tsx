@@ -71,7 +71,7 @@ function ArticleSearchPanel() {
   };
 
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-col gap-3 p-4 md:p-6">
+    <div className="mx-auto flex h-[70vh] min-h-0 w-full max-w-2xl flex-col gap-3 p-4 md:p-6">
       <input
         type="search"
         value={keyword}
