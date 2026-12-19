@@ -36,6 +36,7 @@ jobs:
       - name: Compare compressed size
         uses: preactjs/compressed-size-action@f322c295dde06a1cb7ccaef105732dd8a726d1d9 # 2.10.0
         with:
+          build-script: build --experimental-build-mode=compile
           # Next.js 클라이언트 번들만 추적해요. (서버 청크는 사용자에게 전송되지 않아요)
           pattern: '.next/static/**/*.{js,css}'
           # 빌드마다 바뀌는 buildId 디렉터리 안의 매니페스트는 매번 추가/삭제로 잡혀서 제외해요.
@@ -46,5 +47,3 @@ jobs:
           strip-hash: '[-.]?([0-9a-f]{16})\.(?:js|css)$'
         env:
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
