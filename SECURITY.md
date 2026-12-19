@@ -1,5 +1,3 @@
 # Security Policy
 
-보안 취약점은 공개 이슈로 올리지 말고 [GitHub Security Advisories](https://github.com/JeongHwan-dev/jeonghwan-blog/security/advisories/new)로 비공개 제보해 주세요.
-
-며칠 안에 답변드릴게요.
+보안 취약점을 발견하셨다면 공개 이슈 대신 [GitHub Security Advisories](https://github.com/JeongHwan-dev/jeonghwan-blog/security/advisories/new)를 통해 비공개로 알려 주시면 감사하겠습니다.
