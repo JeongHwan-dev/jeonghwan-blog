@@ -53,17 +53,21 @@ export async function generateMetadata({ params }: ArticleDetailPageProps): Prom
     openGraph: {
       authors: PROFILE.koreanName,
       description,
-      images:
+      images: [
         thumbnailImageUrl === undefined
-          ? undefined
-          : [
-              {
-                alt: title,
-                height: 675,
-                url: thumbnailImageUrl,
-                width: 1200,
-              },
-            ],
+          ? {
+              alt: title,
+              height: 630,
+              url: `${url}/og`,
+              width: 1200,
+            }
+          : {
+              alt: title,
+              height: 675,
+              url: thumbnailImageUrl,
+              width: 1200,
+            },
+      ],
       publishedTime: date,
       tags: tagList,
       title,
@@ -74,7 +78,7 @@ export async function generateMetadata({ params }: ArticleDetailPageProps): Prom
     title,
     twitter: {
       card: 'summary_large_image',
-      images: thumbnailImageUrl === undefined ? undefined : [thumbnailImageUrl],
+      images: [thumbnailImageUrl ?? `${url}/og`],
     },
   };
 }

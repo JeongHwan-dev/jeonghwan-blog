@@ -54,6 +54,12 @@ export default defineConfig({
           'eslint/no-await-in-loop': 'off',
         },
       },
+      {
+        files: ['src/app/**/og/route.tsx'],
+        rules: {
+          'nextjs/no-img-element': 'off',
+        },
+      },
     ],
   },
   fmt: {
