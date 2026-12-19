@@ -8,7 +8,7 @@ export const BLOG = {
   title: `Jeonghwan's Blog`,
 } as const;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? '';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? '';
 
 if (!URL.canParse(SITE_URL)) {
   throw new Error(`NEXT_PUBLIC_SITE_URL이 올바른 URL이 아니에요: "${SITE_URL}"`);
@@ -17,6 +17,9 @@ if (!URL.canParse(SITE_URL)) {
 export const metadata: Metadata = {
   alternates: {
     canonical: '/',
+    types: {
+      'application/rss+xml': '/feed.xml',
+    },
   },
   appleWebApp: {
     capable: true,
