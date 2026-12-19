@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.10.2
+
+### Patch Changes
+
+- [#251](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/251) [`5a7e509`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/5a7e509b9e201fa7b684662e1024228d153dedd6) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(article): 노션 글 제목·설명·슬러그 잘림과 빈 썸네일 값 수정
+  
+  - 서식이 섞여 rich text가 여러 조각으로 나뉘면 첫 조각만 읽던 것을 모두 이어 붙이도록 수정
+  - 썸네일이 없는 글의 thumbnailImageUrl을 빈 문자열 대신 undefined로 통일
+
+- [#252](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/252) [`054f21d`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/054f21d080e12ae7cd8a5f39adea3b1694739b46) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(article): 글이 100개를 넘으면 사이트맵에서 빠지는 문제 수정
+  
+  사이트맵이 글 목록을 100개까지만 읽어서 그 뒤의 글이 빠졌어요.
+  상한을 없애고, 태그 집계의 1000개 상한도 같은 방식으로 맞췄어요.
+
+- [#250](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/250) [`40abd2e`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/40abd2e85336a18a8bdfb49e1818b2e6eebefdb9) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(shared): 시스템 다크 모드에서 테마 버튼이 첫 클릭에 반응하지 않는 문제 수정
+  
+  저장된 테마 값(system)을 기준으로 전환해서, OS가 다크 모드면 첫 클릭이 system → dark로 바뀌어 화면이 그대로였어요.
+  실제 적용된 테마(resolvedTheme)를 기준으로 전환하도록 바꿨어요.
+
 ## 1.10.1
 
 ### Patch Changes
