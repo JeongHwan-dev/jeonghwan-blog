@@ -29,7 +29,7 @@ async function FeaturedArticle({ articlePromise }: FeaturedArticleProps) {
       <FeaturedArticleLayout
         thumbnail={
           <ArticleThumbnail
-            src={thumbnailImageUrl || undefined}
+            src={thumbnailImageUrl}
             priority
             sizes="(max-width: 768px) 100vw, 380px"
             className="rounded-xl"

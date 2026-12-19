@@ -44,7 +44,8 @@ const getArticleStatusFilter = () => {
   };
 };
 
-const getTextContent = (items?: RichTextItemResponse[]): string => items?.[0]?.plain_text ?? '';
+const getTextContent = (items?: RichTextItemResponse[]): string =>
+  items?.map(({ plain_text }) => plain_text).join('') ?? '';
 
 const getArticleMetadata = ({ id, properties }: PageObjectResponse): Article => {
   const title = properties.Title.type === 'title' ? getTextContent(properties.Title.title) : '';
@@ -60,7 +61,9 @@ const getArticleMetadata = ({ id, properties }: PageObjectResponse): Article => 
   const slug =
     properties.Slug.type === 'rich_text' ? getTextContent(properties.Slug.rich_text) || id : id;
   const thumbnailImageUrl =
-    properties.ThumbnailImageUrl.type === 'url' ? (properties.ThumbnailImageUrl.url ?? '') : '';
+    properties.ThumbnailImageUrl.type === 'url'
+      ? properties.ThumbnailImageUrl.url || undefined
+      : undefined;
 
   return {
     date,
