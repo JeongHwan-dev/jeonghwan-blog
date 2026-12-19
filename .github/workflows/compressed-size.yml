@@ -4,6 +4,13 @@ on:
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - '**/*.md'
+      - '.claude/**'
+      - '.vscode/**'
+      - 'e2e/**'
+      - '**/*.test.ts'
+      - '**/*.test.tsx'
 
 permissions:
   contents: read
