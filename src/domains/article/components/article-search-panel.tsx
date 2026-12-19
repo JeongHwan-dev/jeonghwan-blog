@@ -1,11 +1,23 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { type KeyboardEvent, type ReactNode, useId, useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
+import { escapeRegExp } from 'es-toolkit';
+import { Search } from 'lucide-react';
 
 import type { Article, GetPublishedArticleListResponse } from '@/domains/article/services';
+
+interface ArticleSearchPanelProps {
+  onClose: () => void;
+}
+
+interface HighlightedTextProps {
+  keyword: string;
+  text: string;
+}
 
 const fetchArticleSearchList = async (): Promise<Article[]> => {
   const response = await fetch('/api/articles?pageSize=1000');
@@ -22,8 +34,28 @@ const fetchArticleSearchList = async (): Promise<Article[]> => {
 const matchesKeyword = ({ description = '', tagList = [], title }: Article, keyword: string) =>
   [title, description, ...tagList].some((text) => text.toLowerCase().includes(keyword));
 
-function ArticleSearchPanel() {
+function HighlightedText({ keyword, text }: HighlightedTextProps) {
+  const nodeList: ReactNode[] = [];
+  let cursor = 0;
+
+  for (const match of text.matchAll(new RegExp(escapeRegExp(keyword), 'gi'))) {
+    nodeList.push(
+      text.slice(cursor, match.index),
+      <mark key={match.index} className="text-link bg-transparent underline underline-offset-2">
+        {match[0]}
+      </mark>,
+    );
+    cursor = match.index + match[0].length;
+  }
+
+  return [...nodeList, text.slice(cursor)];
+}
+
+function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
+  const router = useRouter();
+  const resultIdPrefix = useId();
   const [keyword, setKeyword] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
   const {
     data: articleList = [],
     isError,
@@ -33,8 +65,41 @@ function ArticleSearchPanel() {
     queryKey: ['GET_ARTICLE_SEARCH_LIST'],
   });
 
-  const normalizedKeyword = keyword.trim().toLowerCase();
-  const resultList = articleList.filter((article) => matchesKeyword(article, normalizedKeyword));
+  const trimmedKeyword = keyword.trim();
+  const resultList =
+    trimmedKeyword === ''
+      ? []
+      : articleList.filter((article) => matchesKeyword(article, trimmedKeyword.toLowerCase()));
+  const getResultId = (index: number) => `${resultIdPrefix}-${index}`;
+
+  const moveActiveIndex = (nextIndex: number) => {
+    setActiveIndex(nextIndex);
+    document.getElementById(getResultId(nextIndex))?.scrollIntoView({ block: 'nearest' });
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || resultList.length === 0) {
+      return;
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      moveActiveIndex(Math.min(activeIndex + 1, resultList.length - 1));
+    }
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      moveActiveIndex(Math.max(activeIndex - 1, 0));
+    }
+
+    const activeArticle = resultList[activeIndex];
+
+    if (event.key === 'Enter' && activeArticle !== undefined) {
+      event.preventDefault();
+      router.push(`/articles/${activeArticle.slug}`);
+      onClose();
+    }
+  };
 
   const renderResult = () => {
     if (isPending) {
@@ -47,21 +112,34 @@ function ArticleSearchPanel() {
 
     if (resultList.length === 0) {
       return (
-        <p className="text-muted-foreground py-6 text-center">{`'${keyword.trim()}'에 맞는 글이 없어요`}</p>
+        <p className="text-muted-foreground py-6 text-center">{`'${trimmedKeyword}'에 맞는 글이 없어요`}</p>
       );
     }
 
     return (
-      <ul aria-label="검색 결과" className="divide-y">
-        {resultList.map(({ description, id, slug, title }) => (
+      <ul aria-label="검색 결과">
+        {resultList.map(({ description, id, slug, tagList = [], title }, index) => (
           <li key={id}>
             <Link
               href={`/articles/${slug}`}
-              className="hover:bg-accent focus-visible:bg-accent flex flex-col gap-1 rounded-sm px-2 py-3 transition-colors"
+              id={getResultId(index)}
+              data-active={index === activeIndex}
+              className="data-[active=true]:bg-accent data-[active=true]:text-accent-foreground flex flex-col gap-0.5 rounded-lg px-2.5 py-2"
+              onClick={onClose}
+              onPointerMove={() => setActiveIndex(index)}
             >
-              <span className="font-semibold break-keep">{title}</span>
+              {tagList.length > 0 && (
+                <span className="text-muted-foreground text-xs">
+                  <HighlightedText keyword={trimmedKeyword} text={tagList.join(' · ')} />
+                </span>
+              )}
+              <span className="font-medium break-keep">
+                <HighlightedText keyword={trimmedKeyword} text={title} />
+              </span>
               {description && (
-                <span className="text-muted-foreground line-clamp-1 text-sm">{description}</span>
+                <span className="text-muted-foreground line-clamp-2">
+                  <HighlightedText keyword={trimmedKeyword} text={description} />
+                </span>
               )}
             </Link>
           </li>
@@ -71,17 +149,40 @@ function ArticleSearchPanel() {
   };
 
   return (
-    <div className="mx-auto flex h-[70vh] min-h-0 w-full max-w-2xl flex-col gap-3 p-4 md:p-6">
-      <input
-        type="search"
-        value={keyword}
-        aria-label="검색어"
-        placeholder="제목, 설명, 태그로 검색"
-        className="bg-muted focus-visible:ring-ring h-11 w-full rounded-md px-3 outline-none focus-visible:ring-2"
-        onChange={(event) => setKeyword(event.target.value)}
-      />
-      <div className="min-h-0 overflow-y-auto">{renderResult()}</div>
-    </div>
+    <>
+      <div className="flex items-center gap-2 p-3">
+        <Search aria-hidden="true" className="text-muted-foreground size-5 shrink-0" />
+        <input
+          type="text"
+          value={keyword}
+          aria-label="검색어"
+          autoComplete="off"
+          enterKeyHint="go"
+          inputMode="search"
+          placeholder="제목, 설명, 태그로 검색"
+          spellCheck={false}
+          className="placeholder:text-muted-foreground w-0 flex-1 bg-transparent text-lg outline-none"
+          onChange={(event) => {
+            setKeyword(event.target.value);
+            setActiveIndex(0);
+          }}
+          onKeyDown={handleKeyDown}
+        />
+        <button
+          type="button"
+          aria-label="검색 닫기"
+          className="text-muted-foreground hover:bg-accent focus-visible:ring-ring/50 cursor-pointer rounded-md border px-1.5 py-1 font-mono text-xs outline-none focus-visible:ring-[3px]"
+          onClick={onClose}
+        >
+          ESC
+        </button>
+      </div>
+      {trimmedKeyword !== '' && (
+        <div className="max-h-[45dvh] overflow-y-auto border-t p-1 text-sm md:max-h-[min(460px,60dvh)]">
+          {renderResult()}
+        </div>
+      )}
+    </>
   );
 }
 
