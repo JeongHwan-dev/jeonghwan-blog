@@ -27,11 +27,9 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
     .map(({ slug }) => ({ slug }));
 }
 
-const PRETENDARD_DIR = join(process.cwd(), 'node_modules/pretendard/dist/public/static');
-
 const assetListPromise = Promise.all([
-  readFile(join(PRETENDARD_DIR, 'Pretendard-Bold.otf')),
-  readFile(join(PRETENDARD_DIR, 'Pretendard-Medium.otf')),
+  readFile(join(process.cwd(), 'node_modules/pretendard/dist/public/static/Pretendard-Bold.otf')),
+  readFile(join(process.cwd(), 'node_modules/pretendard/dist/public/static/Pretendard-Medium.otf')),
   readFile(join(process.cwd(), 'public/svgs/img-jeonghwan-avatar.svg')),
 ]);
 
