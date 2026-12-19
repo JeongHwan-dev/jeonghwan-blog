@@ -56,9 +56,9 @@ export const metadata: Metadata = {
     images: [
       {
         alt: BLOG.title,
-        height: 1024,
+        height: 630,
         url: '/images/img-default-og.png',
-        width: 1536,
+        width: 1200,
       },
     ],
     title: BLOG.title,
