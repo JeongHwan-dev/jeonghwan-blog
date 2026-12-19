@@ -34,7 +34,6 @@ function ArticleSearchPanel() {
   });
 
   const normalizedKeyword = keyword.trim().toLowerCase();
-  // ponytail: 클라이언트 전체 목록 필터, 글이 수백 개를 넘거나 본문 검색이 필요하면 서버 인덱스로
   const resultList = articleList.filter((article) => matchesKeyword(article, normalizedKeyword));
 
   const renderResult = () => {
