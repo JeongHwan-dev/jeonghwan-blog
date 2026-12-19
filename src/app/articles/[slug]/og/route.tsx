@@ -29,22 +29,25 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 
 const PRETENDARD_DIR = join(process.cwd(), 'node_modules/pretendard/dist/public/static');
 
+const assetListPromise = Promise.all([
+  readFile(join(PRETENDARD_DIR, 'Pretendard-Bold.otf')),
+  readFile(join(PRETENDARD_DIR, 'Pretendard-Medium.otf')),
+  readFile(join(process.cwd(), 'public/svgs/img-jeonghwan-avatar.svg')),
+]);
+
 export async function GET(_request: Request, { params }: ArticleOpenGraphImageContext) {
-  const { slug } = await params;
-  const { articleList } = await getPublishedArticleList({
-    pageSize: Number.POSITIVE_INFINITY,
-  });
+  const [{ slug }, { articleList }, [boldFont, mediumFont, avatarSvg]] = await Promise.all([
+    params,
+    getPublishedArticleList({
+      pageSize: Number.POSITIVE_INFINITY,
+    }),
+    assetListPromise,
+  ]);
   const article = articleList.find((candidate) => candidate.slug === slug);
 
   if (article === undefined) {
     return new Response(null, { status: 404 });
   }
-
-  const [boldFont, mediumFont, avatarSvg] = await Promise.all([
-    readFile(join(PRETENDARD_DIR, 'Pretendard-Bold.otf')),
-    readFile(join(PRETENDARD_DIR, 'Pretendard-Medium.otf')),
-    readFile(join(process.cwd(), 'public/svgs/img-jeonghwan-avatar.svg')),
-  ]);
 
   return new ImageResponse(
     <div
