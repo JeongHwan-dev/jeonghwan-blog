@@ -10,8 +10,8 @@ import {
 import { getArticleBySlug, getPublishedArticleList } from '@/domains/article/services';
 import { ProfileCard } from '@/domains/author/components';
 import { AuthorAvatar } from '@/shared/components';
-import { PROFILE } from '@/shared/constants';
-import { formatDate } from '@/shared/utils';
+import { PROFILE, SITE_URL } from '@/shared/constants';
+import { formatDate, getReadingMinutes } from '@/shared/utils';
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -34,6 +34,9 @@ export async function generateMetadata({ params }: ArticleDetailPageProps): Prom
   return {
     alternates: {
       canonical: url,
+      types: {
+        'application/rss+xml': '/feed.xml',
+      },
     },
     authors: [
       {
@@ -90,11 +93,31 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
   }
 
   const { content, toc } = await renderArticleMDX(markdown);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    author: {
+      '@type': 'Person',
+      name: PROFILE.koreanName,
+      url: PROFILE.linkedInUrl,
+    },
+    datePublished: article.date,
+    description: article.description,
+    headline: article.title,
+    image: article.thumbnailImageUrl,
+    url: new URL(`/articles/${slug}`, SITE_URL).href,
+  };
 
   return (
     <div className="tossface">
       <div className="max-w-article mx-auto w-full">
         <article>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(jsonLd).replaceAll('<', '\\u003c'),
+            }}
+          />
           {article.thumbnailImageUrl && (
             <ArticleThumbnail
               src={article.thumbnailImageUrl}
@@ -112,6 +135,8 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               <AuthorAvatar size="sm" aria-hidden="true" className="bg-muted rounded-full" />
               <span className="text-foreground font-medium">{PROFILE.koreanName}</span>
               <time dateTime={article.date}>{formatDate(article.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{getReadingMinutes(markdown)}분</span>
             </div>
           </div>
           <div className="prose prose-headings:scroll-mt-[var(--header-height)] prose-headings:font-bold prose-headings:tracking-tight max-w-none">
