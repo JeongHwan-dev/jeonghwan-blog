@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ] as const;
 
   const { articleList } = await getPublishedArticleList({
-    pageSize: 100,
+    pageSize: Number.POSITIVE_INFINITY,
   });
 
   const blogPosts = articleList.map(({ date, slug }) => ({

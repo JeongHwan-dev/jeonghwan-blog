@@ -163,7 +163,7 @@ const getTagSlug = (name: string): string =>
 
 export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]> => {
   const { articleList } = await getPublishedArticleList({
-    pageSize: 1000,
+    pageSize: Number.POSITIVE_INFINITY,
   });
 
   const tagCount = countBy(
