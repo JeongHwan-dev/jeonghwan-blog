@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-import { Footer, Header } from '@/shared/components';
-import { metadata } from '@/shared/constants';
+import { Footer, Header, ServiceWorkerRegister } from '@/shared/components';
+import { metadata, viewport } from '@/shared/constants';
 import { Providers } from './providers';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
@@ -14,7 +14,7 @@ interface RootLayoutProps {
   children: ReactNode;
 }
 
-export { metadata };
+export { metadata, viewport };
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
@@ -32,6 +32,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         </Providers>
         <Analytics />
         <SpeedInsights />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
