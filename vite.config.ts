@@ -40,7 +40,6 @@ export default defineConfig({
     rules: {
       'eslint/no-underscore-dangle': 'off',
       'import/no-unassigned-import': 'off',
-      'jsx-a11y/no-autofocus': ['error', { ignoreNonDOM: true }],
       'react/react-in-jsx-scope': 'off',
       'react-perf/jsx-no-jsx-as-prop': 'off',
       'react-perf/jsx-no-new-object-as-prop': 'off',

@@ -14,7 +14,6 @@ const DrawerSheet = dynamic(() => import('./drawer').then((module) => module.Dra
 const preloadDrawerSheet = () => void import('./drawer');
 
 interface LazyDrawerProps {
-  autoFocus?: boolean;
   children: ReactNode;
   onOpenChange?: (open: boolean) => void;
   open?: boolean;
@@ -26,7 +25,6 @@ interface LazyDrawerProps {
 }
 
 function LazyDrawer({
-  autoFocus,
   children,
   onOpenChange,
   open: controlledOpen,
@@ -70,7 +68,6 @@ function LazyDrawer({
       </button>
       {hasOpened && (
         <DrawerSheet
-          autoFocus={autoFocus}
           open={open}
           title={title}
           titleClassName={titleClassName}
