@@ -1,34 +1,53 @@
 # Jeonghwan's Blog
 
-웹 개발 지식과 실무 경험을 나누는 테크 블로그입니다. 개발 과정에서 얻은 인사이트와 최신 웹 기술 트렌드 등을 공유합니다.
+웹 개발 지식과 실무 경험을 나누는 테크 블로그예요. Notion을 CMS로 쓰고, Next.js App Router로 만들어 Vercel에 배포해요.
 
-## 🛠️ 사용하는 기술
+## 시작하기
 
-### Frontend
+Node.js 24 이상과 pnpm이 필요해요.
 
-- **프레임워크**: Next.js
-- **언어**: TypeScript
-- **상태 관리**: TanStack Query
-- **스타일링**: Tailwind CSS
-- **패키지 매니저**: pnpm
+```bash
+pnpm install
+pnpm dev
+```
 
-## 🗂️ 디렉토리 구조
+## 명령어
+
+```bash
+pnpm dev                  # 개발 서버
+pnpm build                # 프로덕션 빌드
+pnpm build:analyze        # 번들 분석과 함께 빌드
+pnpm check                # oxfmt + oxlint (check:fix로 수정)
+pnpm exec tsc --noEmit    # 타입 검사
+pnpm knip                 # 쓰지 않는 파일·의존성 검사
+pnpm run doctor           # react-doctor로 React 안티패턴 진단
+pnpm test                 # 단위 테스트 (test:watch로 감시 모드)
+pnpm test:e2e             # Playwright E2E (처음엔 pnpm exec playwright install chromium)
+pnpm changeset            # changeset 추가
+```
+
+## 디렉토리 구조
 
 ```
 📁 src/
-├── 📁 app/                  # Next.js App Router 페이지
-│   ├── 📁 _components/      # 페이지별 컴포넌트
-│   ├── 📁 api/              # API 라우트
-│   └── 📁 articles/         # 블로그 글 상세 페이지
-├── 📁 components/           # 재사용 가능한 컴포넌트
-│   ├── 📁 common/           # 공통 컴포넌트
-│   ├── 📁 layouts/          # 레이아웃 컴포넌트
-│   ├── 📁 features/         # 기능별 컴포넌트
-│   ├── 📁 layouts/          # 레이아웃 컴포넌트
-│   ├── 📁 themes/           # 테마 관련 컴포넌트
-│   └── 📁 ui/               # 기본 UI 컴포넌트 (shadcn/ui 기반)
-├── 📁 constants/            # 상수 정의
-├── 📁 services/             # 외부 서비스 연동
-├── 📁 types/                # 타입 정의
-└── 📁 utils/                # 유틸리티 함수
+├── 📁 app/                # 라우트
+│   ├── 📄 page.tsx        # /           글 목록
+│   ├── 📁 articles/       # /articles/[slug]
+│   ├── 📁 tags/           # /tags/[tag]
+│   ├── 📁 talks/          # /talks, /talks/[slug]
+│   ├── 📁 api/articles/   # 무한스크롤용 글 목록 API
+│   └── 📄 sitemap.ts, robots.ts
+├── 📁 domains/            # 도메인별 components, services, constants
+│   ├── 📁 article/        # 글 목록·상세, Notion 연동
+│   └── 📁 author/         # 작성자 정보
+└── 📁 shared/             # 도메인과 무관한 코드
+    ├── 📁 components/     # 공통 컴포넌트 (shadcn/ui 포함)
+    ├── 📁 constants/
+    ├── 📁 providers/
+    ├── 📁 types/
+    └── 📁 utils/
+📁 e2e/                    # Playwright E2E 테스트
 ```
+
+의존 방향은 `app → domains → shared`예요. `shared`는 `domains`를, 도메인은 다른 도메인을 import하지 않아요.
+
