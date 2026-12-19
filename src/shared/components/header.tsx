@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ElementType } from 'react';
+import type { ElementType, ReactNode } from 'react';
 
 import { Menu } from 'lucide-react';
 
@@ -30,12 +30,16 @@ const SOCIAL_LINK_LIST: SocialLink[] = [
   },
 ];
 
+interface HeaderProps {
+  search?: ReactNode;
+}
+
 const PAGE_LINK_LIST = [
   { href: '/', label: 'Posts' },
   { href: '/talks', label: 'Talks' },
 ] as const;
 
-function Header() {
+function Header({ search }: HeaderProps) {
   return (
     <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 header-border-on-scroll sticky top-0 z-50 h-[var(--header-height)] w-full border-b border-transparent backdrop-blur">
       <div className="container flex h-full items-center justify-between gap-2 md:gap-4">
@@ -65,7 +69,8 @@ function Header() {
                 </Button>
               ))}
             </nav>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-0.5 md:gap-2">
+              {search}
               <ThemeToggleButton />
             </div>
           </div>

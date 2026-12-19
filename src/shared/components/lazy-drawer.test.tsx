@@ -127,6 +127,18 @@ describe('LazyDrawer', () => {
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
 
+  it('트리거를 누르지 않아도 open이 true면 서랍을 그려요', async () => {
+    const { rerender } = renderLazyDrawer({ onOpenChange: vi.fn(), open: false });
+
+    rerender(
+      <LazyDrawer open title="메뉴" trigger="열기" triggerLabel="메뉴 열기" onOpenChange={vi.fn()}>
+        <a href="https://example.com/talks">Talks</a>
+      </LazyDrawer>,
+    );
+
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+  });
+
   it('트리거가 화면에 보이면 한가한 시점에 서랍 모듈을 미리 받도록 예약해요', () => {
     makeTriggerVisible();
 
