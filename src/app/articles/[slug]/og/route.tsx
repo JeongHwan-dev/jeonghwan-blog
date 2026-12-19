@@ -36,6 +36,10 @@ export async function GET(_request: Request, { params }: ArticleOpenGraphImageCo
   });
   const article = articleList.find((candidate) => candidate.slug === slug);
 
+  if (article === undefined) {
+    return new Response(null, { status: 404 });
+  }
+
   const [boldFont, mediumFont, avatarSvg] = await Promise.all([
     readFile(join(PRETENDARD_DIR, 'Pretendard-Bold.otf')),
     readFile(join(PRETENDARD_DIR, 'Pretendard-Medium.otf')),
@@ -72,7 +76,7 @@ export async function GET(_request: Request, { params }: ArticleOpenGraphImageCo
             wordBreak: 'keep-all',
           }}
         >
-          {article?.title ?? BLOG.title}
+          {article.title}
         </div>
         <div
           style={{
