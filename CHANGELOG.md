@@ -1,5 +1,60 @@
 # Changelog
 
+## 1.12.0
+
+### Minor Changes
+
+- [#271](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/271) [`1565b85`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/1565b8539f419abc13f4086dd5a921f3ebb0fc6a) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(article): 썸네일 없는 글에 제목 OG 카드 추가
+  
+  썸네일이 없는 글은 openGraph를 덮어써서 공유 미리보기에 이미지가 없었어요.
+  
+  - /articles/[slug]/og에서 기본 OG와 같은 팔레트·아바타로 글 제목 카드를 만들고, 썸네일 없는 글의 og:image·twitter:image로 지정
+  - 썸네일이 있는 글은 기존처럼 썸네일 URL을 그대로 사용
+  - Satori가 <img>만 지원해서 이 라우트에서만 no-img-element 규칙을 끔
+
+- [#272](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/272) [`b0776fa`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/b0776fa260a901c2661c8297948c679b1467b238) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(article): ⌘K 글 검색 추가
+  
+  글이 늘어 목록을 넘기며 찾기 어려워져 제목·설명·태그로 바로 찾을 수 있게 했어요.
+  
+  - 헤더 검색 버튼이나 ⌘K/Ctrl+K로 검색 서랍을 열고, 결과를 누르면 이동하면서 닫힘
+  - 서랍을 처음 열 때 기존 글 목록 API로 전체 목록을 한 번 받아 클라이언트에서 필터링
+  - LazyDrawer가 트리거를 누르지 않고 open으로 열 때도 서랍을 그리도록 수정
+  - Header는 도메인을 import하지 않도록 search 슬롯으로 검색 버튼을 받음
+
+- [#270](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/270) [`351da4d`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/351da4d541a8408c852e27e3ca92e80fb9d7a701) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(article): 글 하단에 관련 글 추가
+  
+  글을 다 읽은 뒤 이어 읽을 글이 없어 바로 이탈하는 흐름을 줄이려고 추가했어요.
+  
+  - 겹치는 태그가 많은 글부터, 같으면 최신순으로 3개를 골라 프로필 카드 위에 표시
+  - 겹치는 태그가 없으면 최신 글로 채움
+  - 캐시된 글 목록에서 고르므로 노션을 추가로 호출하지 않음
+
+- [#269](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/269) [`346236d`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/346236d186f36d94404c8e3369b3864e22dca024) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(article): RSS 피드, 구조화 데이터, 읽는 시간 추가
+  
+  구독할 방법이 없고 검색 결과에 글 정보가 드러나지 않아 함께 추가했어요.
+  
+  - /feed.xml에 RSS 2.0 피드를 만들고 홈·목록에 자동 발견 링크 추가
+  - 글 상세에 BlogPosting JSON-LD 추가
+  - 글 상세 날짜 옆에 읽는 시간 표시 (공백·코드 블록·링크 주소를 뺀 분당 500자)
+  - 절대 URL용 SITE_URL을 공용 상수로 내보내고 sitemap에도 적용
+
+### Patch Changes
+
+- [#267](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/267) [`bc118e3`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/bc118e3b1663cbb4d27ec42e7c213078f28e85d0) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(core): 기본 OG 이미지를 아바타와 사이트 팔레트로 교체
+  
+  - 1536×1024 일러스트 대신 아바타 SVG와 사이트 색으로 1200×630 표준 비율 이미지를 새로 만들고 메타데이터 크기 수정
+
+- [#273](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/273) [`4edfaab`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/4edfaab0ffe54cb188731b200ff96e7f24797d8a) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(article): 검색을 화면 가운데 검색 창으로 개편
+  
+  하단 서랍 대신 문서 사이트에서 익숙한 검색 창 형태로 바꿨어요.
+  
+  - 네이티브 dialog로 화면 위쪽에 창을 띄우고 배경을 흐리게 처리. ESC 버튼, Esc 키, 바깥 클릭으로 닫기
+  - 열 때는 살짝 큰 크기에서 줄어들며 나타나고 닫을 때는 커지며 사라지는 0.3초 전환과 배경 페이드 적용
+  - 검색어를 입력해야 결과를 보여 주고 제목·설명·태그에서 찾은 글자를 강조
+  - 위·아래 화살표로 결과를 고르고 Enter로 이동 (한글 조합 중 입력은 무시)
+  - 헤더 검색 버튼은 다른 헤더 버튼과 같은 아이콘 버튼으로 통일
+  - 검색에만 쓰던 LazyDrawer의 autoFocus와 린트 예외 제거
+
 ## 1.11.0
 
 ### Minor Changes
