@@ -7,7 +7,10 @@ test.describe('PWA', () => {
     const manifestResponse = await request.get('/manifest.webmanifest');
 
     expect(manifestResponse.ok()).toBe(true);
-    expect(await manifestResponse.json()).toMatchObject({ display: 'standalone', start_url: '/' });
+    expect(await manifestResponse.json()).toMatchObject({
+      display: 'standalone',
+      start_url: '/',
+    });
 
     const swResponse = await request.get('/sw.js');
 
@@ -31,6 +34,11 @@ test.describe('PWA', () => {
     await expect(page.locator('article .prose')).not.toBeEmpty();
 
     await page.goto('/talks');
-    await expect(page.getByRole('heading', { level: 1, name: '오프라인이에요' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: '오프라인이에요',
+      }),
+    ).toBeVisible();
   });
 });

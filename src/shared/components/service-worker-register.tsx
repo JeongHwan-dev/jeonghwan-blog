@@ -3,7 +3,10 @@
 import { useEffect } from 'react';
 
 async function registerServiceWorker() {
-  await navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+  await navigator.serviceWorker.register('/sw.js', {
+    scope: '/',
+    updateViaCache: 'none',
+  });
 
   const { active } = await navigator.serviceWorker.ready;
   const staticUrlList = performance
@@ -11,7 +14,13 @@ async function registerServiceWorker() {
     .map(({ name }) => name)
     .filter((url) => new URL(url).pathname.startsWith('/_next/static/'));
 
-  active?.postMessage({ type: 'CACHE_STATIC', urlList: staticUrlList }, []);
+  active?.postMessage(
+    {
+      type: 'CACHE_STATIC',
+      urlList: staticUrlList,
+    },
+    [],
+  );
 }
 
 function ServiceWorkerRegister() {
