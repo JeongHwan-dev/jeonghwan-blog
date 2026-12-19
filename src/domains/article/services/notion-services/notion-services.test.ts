@@ -347,4 +347,33 @@ describe('notion-services', () => {
       expect(pageToMarkdownMock).not.toHaveBeenCalled();
     });
   });
+  describe('getRelatedArticleList', () => {
+    it('겹치는 태그가 많은 글부터, 같으면 최신순으로 고르고 자기 자신은 빼요', async () => {
+      mockPublishedPageList([
+        createPage({ id: 'page-1', slug: 'current', tagList: ['React', 'Next.js'] }),
+        createPage({ id: 'page-2', slug: 'none', tagList: ['CSS'] }),
+        createPage({ id: 'page-3', slug: 'one', tagList: ['React'] }),
+        createPage({ id: 'page-4', slug: 'two', tagList: ['React', 'Next.js'] }),
+        createPage({ id: 'page-5', slug: 'old-one', tagList: ['Next.js'] }),
+      ]);
+
+      const { getRelatedArticleList } = await importServices();
+      const articleList = await getRelatedArticleList('current');
+
+      expect(articleList.map(({ slug }) => slug)).toEqual(['two', 'one', 'old-one']);
+    });
+
+    it('겹치는 태그가 없으면 최신 글로 채워요', async () => {
+      mockPublishedPageList([
+        createPage({ id: 'page-1', slug: 'current', tagList: ['React'] }),
+        createPage({ id: 'page-2', slug: 'latest' }),
+        createPage({ id: 'page-3', slug: 'older' }),
+      ]);
+
+      const { getRelatedArticleList } = await importServices();
+      const articleList = await getRelatedArticleList('current', 1);
+
+      expect(articleList.map(({ slug }) => slug)).toEqual(['latest']);
+    });
+  });
 });

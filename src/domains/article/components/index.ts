@@ -6,6 +6,7 @@ export { ArticleSearch } from './article-search';
 export { ArticleTagBadge } from './article-tag-badge';
 export { ArticleThumbnail } from './article-thumbnail';
 export { renderArticleMDX } from './custom-mdx';
+export { RelatedArticleList } from './related-article-list';
 export { FeaturedArticle } from './featured-article';
 export { FeaturedArticleSkeleton } from './featured-article-skeleton';
 export { GiscusComments } from './giscus-comments';
