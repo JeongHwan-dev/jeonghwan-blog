@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
+import { ArticleSearch } from '@/domains/article/components';
 import { Footer, Header, ServiceWorkerRegister } from '@/shared/components';
 import { metadata, viewport } from '@/shared/constants';
 import { Providers } from './providers';
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body className="font-sans antialiased">
         <Providers>
-          <Header />
+          <Header search={<ArticleSearch />} />
           <main className="container flex min-h-[calc(100vh-var(--header-height)-var(--footer-height))] flex-col py-7 md:py-8">
             {children}
           </main>
