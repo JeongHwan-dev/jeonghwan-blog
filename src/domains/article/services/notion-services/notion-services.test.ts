@@ -89,6 +89,28 @@ describe('notion-services', () => {
       });
     });
 
+    it('서식 때문에 여러 조각으로 나뉜 제목을 이어 붙여요', async () => {
+      const page = createPage({ id: 'page-1' });
+
+      page.properties.Title.title = [{ plain_text: 'React ' }, { plain_text: 'use' }];
+      mockPublishedPageList([page]);
+
+      const { getFeaturedArticle } = await importServices();
+
+      expect((await getFeaturedArticle())?.title).toBe('React use');
+    });
+
+    it('썸네일 주소가 없으면 thumbnailImageUrl이 undefined예요', async () => {
+      const page = createPage({ id: 'page-1' });
+
+      (page.properties.ThumbnailImageUrl as { url: null | string }).url = null;
+      mockPublishedPageList([page]);
+
+      const { getFeaturedArticle } = await importServices();
+
+      expect((await getFeaturedArticle())?.thumbnailImageUrl).toBeUndefined();
+    });
+
     it('슬러그가 비어 있으면 페이지 id를 슬러그로 써요', async () => {
       mockPublishedPageList([createPage({ id: 'page-1' })]);
 
