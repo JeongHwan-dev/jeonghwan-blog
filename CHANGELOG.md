@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.11.0
+
+### Minor Changes
+
+- [#265](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/265) [`e9789c3`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/e9789c3af19c670ef464591ed613eaee97767484) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(pwa): 홈 화면 설치와 오프라인 폴백 지원
+  
+  블로그를 앱처럼 홈 화면에 설치하고, 연결이 끊겨도 읽었던 글은 다시 열 수 있게 했어요.
+  
+  - manifest와 192·512·maskable 아이콘, 라이트·다크 theme-color 추가
+  - 직접 쓴 서비스 워커로 페이지는 네트워크 우선, `/_next/static`은 캐시 우선으로 저장
+  - 캐시에 없는 페이지는 오프라인 안내 페이지(/offline)로 대신 보여 줌
+  - 서비스 워커는 프로덕션에서만 등록하고 /sw.js는 캐시하지 않게 헤더 지정
+
 ## 1.10.3
 
 ### Patch Changes
