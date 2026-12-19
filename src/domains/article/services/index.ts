@@ -4,6 +4,7 @@ export {
   getArticleTagFilterList,
   getFeaturedArticle,
   getPublishedArticleList,
+  getRelatedArticleList,
 } from './notion-services/notion-services';
 export type {
   Article,

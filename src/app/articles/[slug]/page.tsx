@@ -4,10 +4,15 @@ import { notFound } from 'next/navigation';
 import {
   ArticleThumbnail,
   GiscusComments,
+  RelatedArticleList,
   renderArticleMDX,
   TableOfContents,
 } from '@/domains/article/components';
-import { getArticleBySlug, getPublishedArticleList } from '@/domains/article/services';
+import {
+  getArticleBySlug,
+  getPublishedArticleList,
+  getRelatedArticleList,
+} from '@/domains/article/services';
 import { ProfileCard } from '@/domains/author/components';
 import { AuthorAvatar } from '@/shared/components';
 import { PROFILE, SITE_URL } from '@/shared/constants';
@@ -92,7 +97,10 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
     notFound();
   }
 
-  const { content, toc } = await renderArticleMDX(markdown);
+  const [{ content, toc }, relatedArticleList] = await Promise.all([
+    renderArticleMDX(markdown),
+    getRelatedArticleList(slug),
+  ]);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -143,6 +151,8 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             {content}
           </div>
         </article>
+
+        <RelatedArticleList articleList={relatedArticleList} />
 
         <div className="my-16 border-y py-8">
           <ProfileCard />
