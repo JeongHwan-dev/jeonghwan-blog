@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
+    apple: '/apple-touch-icon.png',
     icon: '/favicon.ico',
   },
   keywords: [
