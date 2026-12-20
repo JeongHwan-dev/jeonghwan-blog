@@ -45,9 +45,9 @@ jobs:
           commit-message: 'chore(release): 버전 업데이트'
           pr-title: 'chore(package): version packages'
 
-      - name: Label Version PR
+      - name: Label and assign Version PR
         if: steps.changesets.outputs.pr-number
-        run: gh pr edit ${{ steps.changesets.outputs.pr-number }} --add-label '🚀 release'
+        run: gh pr edit ${{ steps.changesets.outputs.pr-number }} --add-label '🚀 release' --add-assignee ${{ github.repository_owner }}
         env:
           GH_TOKEN: ${{ github.token }}
 
