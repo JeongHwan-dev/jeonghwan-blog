@@ -3,7 +3,7 @@
 import { type MouseEvent, useState } from 'react';
 
 import { Check, Clipboard } from 'lucide-react';
-import { useDebounce } from 'react-simplikit';
+import { useDebouncedCallback } from 'react-simplikit';
 
 import { Button } from '@/shared/components';
 
@@ -11,7 +11,11 @@ const COPIED_DURATION = 1500;
 
 function CodeCopyButton() {
   const [isCopied, setIsCopied] = useState(false);
-  const resetIsCopied = useDebounce(() => setIsCopied(false), COPIED_DURATION);
+
+  const resetIsCopied = useDebouncedCallback({
+    callback: () => setIsCopied(false),
+    debounceMs: COPIED_DURATION,
+  });
 
   const handleClick = async ({ currentTarget }: MouseEvent<HTMLButtonElement>) => {
     const code = currentTarget.closest('figure')?.querySelector('code')?.textContent ?? '';
