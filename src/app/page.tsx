@@ -26,7 +26,9 @@ export default function HomePage() {
         <TagFilter selectedTag={ALL_TAG_NAME} />
         <Suspense fallback={<ArticleListSkeleton />}>
           <ArticleList
-            articleListPromise={getPublishedArticleList({ excludeFeatured: true })}
+            articleListPromise={getPublishedArticleList({
+              excludeFeatured: true,
+            })}
             excludeFeatured
           />
         </Suspense>

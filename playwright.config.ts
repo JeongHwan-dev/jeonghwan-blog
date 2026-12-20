@@ -10,14 +10,28 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+      },
     },
     {
       name: 'mobile',
-      use: { ...devices['Pixel 7'] },
+      use: {
+        ...devices['Pixel 7'],
+      },
     },
   ],
-  reporter: isCI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  reporter: isCI
+    ? [
+        ['github'],
+        [
+          'html',
+          {
+            open: 'never',
+          },
+        ],
+      ]
+    : 'list',
   retries: isCI ? 2 : 0,
   testDir: 'e2e',
   use: {

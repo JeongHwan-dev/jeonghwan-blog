@@ -8,7 +8,11 @@ const getFirstTag = async (page: Parameters<typeof getTagLinkList>[0]) => {
 
   const name = (await tagLink.locator('span').first().textContent()) ?? '';
 
-  return { href, name, tagLink };
+  return {
+    href,
+    name,
+    tagLink,
+  };
 };
 
 test.describe('태그', () => {
@@ -18,7 +22,13 @@ test.describe('태그', () => {
     await tagLink.click();
 
     await expect(page).toHaveURL(href);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${name} 관련 글`);
+
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+      }),
+    ).toHaveText(`${name} 관련 글`);
+
     await expect(getArticleItemList(page).first()).toBeVisible();
   });
 
@@ -47,7 +57,12 @@ test.describe('태그', () => {
     await page.goto(href);
 
     await expect(getArticleItemList(page).first()).toBeVisible();
-    await expect(page.getByText('NEW', { exact: true })).toHaveCount(0);
+
+    await expect(
+      page.getByText('NEW', {
+        exact: true,
+      }),
+    ).toHaveCount(0);
   });
 
   test('"전체"를 누르면 홈으로 돌아와요', async ({ page }) => {
@@ -92,6 +107,11 @@ test.describe('태그', () => {
     const response = await page.goto('/tags/this-tag-does-not-exist');
 
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole('heading', { name: '페이지를 찾지 못했어요' })).toBeVisible();
+
+    await expect(
+      page.getByRole('heading', {
+        name: '페이지를 찾지 못했어요',
+      }),
+    ).toBeVisible();
   });
 });

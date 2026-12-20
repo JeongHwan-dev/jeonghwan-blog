@@ -24,7 +24,11 @@ const findTagBySlug = async (slug: string) => {
 export async function generateStaticParams(): Promise<{ tag: string }[]> {
   const tagFilterList = await getArticleTagFilterList();
 
-  return tagFilterList.filter(({ id }) => id !== 'all').map(({ slug }) => ({ tag: slug }));
+  return tagFilterList
+    .filter(({ id }) => id !== 'all')
+    .map(({ slug }) => ({
+      tag: slug,
+    }));
 }
 
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
@@ -66,7 +70,12 @@ export default async function TagPage({ params }: TagPageProps) {
       <h1 className="sr-only">{`${name} 관련 글`}</h1>
       <TagFilter selectedTag={name} />
       <Suspense fallback={<ArticleListSkeleton />}>
-        <ArticleList articleListPromise={getPublishedArticleList({ tag: name })} tag={name} />
+        <ArticleList
+          articleListPromise={getPublishedArticleList({
+            tag: name,
+          })}
+          tag={name}
+        />
       </Suspense>
     </div>
   );

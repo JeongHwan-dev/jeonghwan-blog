@@ -9,7 +9,11 @@ test.describe('헤더', () => {
     const html = page.locator('html');
     const wasDark = await html.evaluate((element) => element.classList.contains('dark'));
 
-    await page.getByRole('button', { name: '테마 변경' }).click();
+    await page
+      .getByRole('button', {
+        name: '테마 변경',
+      })
+      .click();
 
     const expectedClass = wasDark ? /(^|\s)light(\s|$)/ : /(^|\s)dark(\s|$)/;
 
@@ -24,10 +28,21 @@ test.describe('헤더', () => {
     test.skip(isMobile, '데스크톱 헤더 시나리오예요.');
 
     await page.goto('/');
-    await page.getByRole('banner').getByRole('link', { name: 'Talks' }).click();
+
+    await page
+      .getByRole('banner')
+      .getByRole('link', {
+        name: 'Talks',
+      })
+      .click();
 
     await expect(page).toHaveURL('/talks');
-    await expect(page.getByRole('button', { name: '메뉴 열기' })).toBeHidden();
+
+    await expect(
+      page.getByRole('button', {
+        name: '메뉴 열기',
+      }),
+    ).toBeHidden();
   });
 
   test('모바일에서는 메뉴 서랍을 열어 이동하고, 이동하면 서랍이 닫혀요', async ({
@@ -38,7 +53,9 @@ test.describe('헤더', () => {
 
     await page.goto('/');
 
-    const trigger = page.getByRole('button', { name: '메뉴 열기' });
+    const trigger = page.getByRole('button', {
+      name: '메뉴 열기',
+    });
 
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
@@ -47,9 +64,18 @@ test.describe('헤더', () => {
     const drawer = page.getByRole('dialog');
 
     await expect(drawer).toBeVisible();
-    await expect(drawer.getByRole('link', { name: 'Posts' })).toBeVisible();
 
-    await drawer.getByRole('link', { name: 'Talks' }).click();
+    await expect(
+      drawer.getByRole('link', {
+        name: 'Posts',
+      }),
+    ).toBeVisible();
+
+    await drawer
+      .getByRole('link', {
+        name: 'Talks',
+      })
+      .click();
 
     await expect(page).toHaveURL('/talks');
     await expect(drawer).toBeHidden();
@@ -59,7 +85,12 @@ test.describe('헤더', () => {
     test.skip(!isMobile, '모바일 메뉴 서랍 시나리오예요.');
 
     await page.goto('/');
-    await page.getByRole('button', { name: '메뉴 열기' }).click();
+
+    await page
+      .getByRole('button', {
+        name: '메뉴 열기',
+      })
+      .click();
 
     const drawer = page.getByRole('dialog');
 
@@ -72,9 +103,12 @@ test.describe('헤더', () => {
 
   test('로고를 누르면 홈으로 돌아와요', async ({ page }) => {
     await page.goto('/talks');
+
     await page
       .getByRole('banner')
-      .getByRole('link', { name: /Jeonghwan's Blog/ })
+      .getByRole('link', {
+        name: /Jeonghwan's Blog/,
+      })
       .click();
 
     await expect(page).toHaveURL('/');

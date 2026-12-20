@@ -24,7 +24,9 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 
   return articleList
     .filter(({ thumbnailImageUrl }) => thumbnailImageUrl === undefined)
-    .map(({ slug }) => ({ slug }));
+    .map(({ slug }) => ({
+      slug,
+    }));
 }
 
 const assetListPromise = Promise.all([
@@ -41,10 +43,13 @@ export async function GET(_request: Request, { params }: ArticleOpenGraphImageCo
     }),
     assetListPromise,
   ]);
+
   const article = articleList.find((candidate) => candidate.slug === slug);
 
   if (article === undefined) {
-    return new Response(null, { status: 404 });
+    return new Response(null, {
+      status: 404,
+    });
   }
 
   return new ImageResponse(

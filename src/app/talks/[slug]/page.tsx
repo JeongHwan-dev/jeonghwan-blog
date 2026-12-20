@@ -18,7 +18,9 @@ interface TalkDetailPageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams(): { slug: string }[] {
-  return TALK_LIST.map(({ slug }) => ({ slug }));
+  return TALK_LIST.map(({ slug }) => ({
+    slug,
+  }));
 }
 
 function findTalk(slug: string) {

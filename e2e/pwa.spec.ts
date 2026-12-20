@@ -7,6 +7,7 @@ test.describe('PWA', () => {
     const manifestResponse = await request.get('/manifest.webmanifest');
 
     expect(manifestResponse.ok()).toBe(true);
+
     expect(await manifestResponse.json()).toMatchObject({
       display: 'standalone',
       start_url: '/',
@@ -34,6 +35,7 @@ test.describe('PWA', () => {
     await expect(page.locator('article .prose')).not.toBeEmpty();
 
     await page.goto('/talks');
+
     await expect(
       page.getByRole('heading', {
         level: 1,

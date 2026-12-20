@@ -3,16 +3,26 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, getArticleLinkList, test } from './fixtures';
 
 const openSearchDialog = async (page: Page, useShortcut = false): Promise<Locator> => {
-  const dialog = page.getByRole('dialog', { name: '글 검색' });
+  const dialog = page.getByRole('dialog', {
+    name: '글 검색',
+  });
 
   await expect(async () => {
     if (useShortcut) {
       await page.keyboard.press('ControlOrMeta+k');
     } else {
-      await page.getByRole('button', { name: '글 검색' }).click({ timeout: 1000 });
+      await page
+        .getByRole('button', {
+          name: '글 검색',
+        })
+        .click({
+          timeout: 1000,
+        });
     }
 
-    await expect(dialog).toBeVisible({ timeout: 1000 });
+    await expect(dialog).toBeVisible({
+      timeout: 1000,
+    });
   }).toPass();
 
   return dialog;
@@ -31,11 +41,20 @@ test.describe('글 검색', () => {
 
     const dialog = await openSearchDialog(page, !isMobile);
 
-    await expect(dialog.getByRole('textbox', { name: '검색어' })).toBeFocused();
+    await expect(
+      dialog.getByRole('textbox', {
+        name: '검색어',
+      }),
+    ).toBeFocused();
 
     await page.keyboard.type(title);
 
-    const firstResult = dialog.getByRole('list', { name: '검색 결과' }).getByRole('link').first();
+    const firstResult = dialog
+      .getByRole('list', {
+        name: '검색 결과',
+      })
+      .getByRole('link')
+      .first();
 
     await expect(firstResult).toHaveAttribute('href', href);
     await expect(firstResult.locator('mark').first()).toHaveText(title);
@@ -55,7 +74,11 @@ test.describe('글 검색', () => {
 
     const dialog = await openSearchDialog(page);
 
-    await dialog.getByRole('textbox', { name: '검색어' }).fill('존재하지않는검색어zzz');
+    await dialog
+      .getByRole('textbox', {
+        name: '검색어',
+      })
+      .fill('존재하지않는검색어zzz');
 
     await expect(dialog.getByText(/에 맞는 글이 없어요$/)).toBeVisible();
 
@@ -68,6 +91,7 @@ test.describe('글 검색', () => {
     await page.goto('/');
 
     const dialog = await openSearchDialog(page);
+
     const { height, width } = page.viewportSize() ?? {
       height: 0,
       width: 0,

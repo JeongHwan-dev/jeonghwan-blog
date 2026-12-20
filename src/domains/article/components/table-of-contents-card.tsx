@@ -120,6 +120,7 @@ function TableOfContents({ itemList: toc }: TableOfContentsProps) {
     }
 
     pendingHashRef.current = null;
+
     const frame = requestAnimationFrame(() => {
       window.location.hash = hash;
     });

@@ -23,7 +23,17 @@ type AuthorAvatarProps = Omit<ComponentProps<typeof AuthorAvatarSvg>, 'width' | 
   VariantProps<typeof authorAvatarVariants>;
 
 function AuthorAvatar({ className, size, ...props }: AuthorAvatarProps) {
-  return <AuthorAvatarSvg className={cn(authorAvatarVariants({ size }), className)} {...props} />;
+  return (
+    <AuthorAvatarSvg
+      className={cn(
+        authorAvatarVariants({
+          size,
+        }),
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 export { AuthorAvatar, authorAvatarVariants };

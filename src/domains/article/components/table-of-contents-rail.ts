@@ -38,10 +38,22 @@ function getTextIndent(depth: number) {
 
 function getCurve(fromX: number, toX: number, startY: number): Curve {
   return [
-    { x: fromX, y: startY },
-    { x: fromX, y: startY + ROW_GAP - RAIL_CURVE_HANDLE },
-    { x: toX, y: startY + RAIL_CURVE_HANDLE },
-    { x: toX, y: startY + ROW_GAP },
+    {
+      x: fromX,
+      y: startY,
+    },
+    {
+      x: fromX,
+      y: startY + ROW_GAP - RAIL_CURVE_HANDLE,
+    },
+    {
+      x: toX,
+      y: startY + RAIL_CURVE_HANDLE,
+    },
+    {
+      x: toX,
+      y: startY + ROW_GAP,
+    },
   ];
 }
 

@@ -13,7 +13,13 @@ test.describe('글 상세', () => {
     await articleLink.click();
 
     await expect(page).toHaveURL(/\/articles\/.+/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+      }),
+    ).toHaveText(title);
+
     await expect(page.locator('article .prose')).not.toBeEmpty();
     await expect(page).toHaveTitle(new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   });
@@ -32,9 +38,12 @@ test.describe('글 상세', () => {
     await tableOfContents.hover();
 
     const firstItem = tableOfContents
-      .getByRole('navigation', { name: '글 목차 네비게이션' })
+      .getByRole('navigation', {
+        name: '글 목차 네비게이션',
+      })
       .getByRole('link')
       .first();
+
     const headingId = decodeURIComponent((await firstItem.getAttribute('href')) ?? '').slice(1);
 
     await firstItem.click();
@@ -53,7 +62,9 @@ test.describe('글 상세', () => {
 
     await page.goto(href);
 
-    const trigger = page.getByRole('button', { name: '목차 열기' });
+    const trigger = page.getByRole('button', {
+      name: '목차 열기',
+    });
 
     test.skip((await trigger.count()) === 0, '이 글에는 목차가 없어요.');
 
@@ -94,18 +105,42 @@ test.describe('글 상세', () => {
     const figure = page.locator(CODE_FIGURE_SELECTOR).first();
     const code = await figure.locator('code').first().textContent();
 
-    await figure.getByRole('button', { name: '코드 복사하기' }).click();
+    await figure
+      .getByRole('button', {
+        name: '코드 복사하기',
+      })
+      .click();
 
-    await expect(figure.getByRole('button', { name: '복사했어요' })).toBeVisible();
+    await expect(
+      figure.getByRole('button', {
+        name: '복사했어요',
+      }),
+    ).toBeVisible();
+
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code);
-    await expect(figure.getByRole('button', { name: '코드 복사하기' })).toBeVisible();
+
+    await expect(
+      figure.getByRole('button', {
+        name: '코드 복사하기',
+      }),
+    ).toBeVisible();
   });
 
   test('없는 글 주소는 404 페이지를 보여줘요', async ({ page }) => {
     const response = await page.goto('/articles/this-article-does-not-exist');
 
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole('heading', { name: '페이지를 찾지 못했어요' })).toBeVisible();
-    await expect(page.getByRole('link', { name: '홈으로 가기' })).toHaveAttribute('href', '/');
+
+    await expect(
+      page.getByRole('heading', {
+        name: '페이지를 찾지 못했어요',
+      }),
+    ).toBeVisible();
+
+    await expect(
+      page.getByRole('link', {
+        name: '홈으로 가기',
+      }),
+    ).toHaveAttribute('href', '/');
   });
 });

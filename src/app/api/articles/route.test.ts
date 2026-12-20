@@ -18,7 +18,11 @@ const request = (query = '') => new NextRequest(`https://blog.example.com/api/ar
 describe('GET /api/articles', () => {
   beforeEach(() => {
     getPublishedArticleListMock.mockReset();
-    getPublishedArticleListMock.mockResolvedValue({ articleList: [], nextCursor: null });
+
+    getPublishedArticleListMock.mockResolvedValue({
+      articleList: [],
+      nextCursor: null,
+    });
   });
 
   it('쿼리가 없으면 기본값으로 글 목록을 조회해요', async () => {
@@ -56,13 +60,23 @@ describe('GET /api/articles', () => {
   });
 
   it('서비스 결과를 JSON으로 돌려주고 CDN 캐시 헤더를 붙여요', async () => {
-    const result = { articleList: [{ id: 'a', slug: 'a', title: 'A' }], nextCursor: '8' };
+    const result = {
+      articleList: [
+        {
+          id: 'a',
+          slug: 'a',
+          title: 'A',
+        },
+      ],
+      nextCursor: '8',
+    };
 
     getPublishedArticleListMock.mockResolvedValue(result);
 
     const response = await GET(request());
 
     expect(await response.json()).toEqual(result);
+
     expect(response.headers.get('Cache-Control')).toBe(
       'public, s-maxage=300, stale-while-revalidate=3600',
     );

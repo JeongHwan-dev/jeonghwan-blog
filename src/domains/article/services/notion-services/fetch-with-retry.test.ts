@@ -5,7 +5,12 @@ import { fetchWithRetry, NOTION_REQUEST_TIMEOUT_MS } from './fetch-with-retry';
 
 const createResponse = (status: number, retryAfter?: string) =>
   new Response(null, {
-    headers: retryAfter === undefined ? undefined : { 'retry-after': retryAfter },
+    headers:
+      retryAfter === undefined
+        ? undefined
+        : {
+            'retry-after': retryAfter,
+          },
     status,
   });
 
@@ -79,6 +84,7 @@ describe('fetchWithRetry', () => {
 
   it('동시에 재시도가 몰리지 않도록 기다리는 시간을 최대 두 배까지 무작위로 늘려요', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
+
     fetchMock
       .mockResolvedValueOnce(createResponse(429, '2'))
       .mockResolvedValueOnce(createResponse(200));
@@ -126,6 +132,7 @@ describe('fetchWithRetry', () => {
     fetchMock.mockImplementation(async () => createResponse(429, '600'));
 
     let isSettled = false;
+
     const responsePromise = fetchWithRetry('https://api.notion.com').then((response) => {
       isSettled = true;
 
@@ -139,7 +146,9 @@ describe('fetchWithRetry', () => {
   });
 
   it('요청 인자를 그대로 넘겨요', async () => {
-    const init = { method: 'POST' };
+    const init = {
+      method: 'POST',
+    };
 
     fetchMock.mockResolvedValueOnce(createResponse(200));
 

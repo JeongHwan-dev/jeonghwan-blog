@@ -6,14 +6,38 @@ import sitemap from './sitemap';
 
 vi.mock('@/domains/article/services', () => ({
   getArticleTagFilterList: vi.fn(async () => [
-    { count: 2, id: 'all', name: '전체', slug: '' },
-    { count: 1, id: 'Code Review', name: 'Code Review', slug: 'code-review' },
-    { count: 1, id: '회고', name: '회고', slug: '회고' },
+    {
+      count: 2,
+      id: 'all',
+      name: '전체',
+      slug: '',
+    },
+    {
+      count: 1,
+      id: 'Code Review',
+      name: 'Code Review',
+      slug: 'code-review',
+    },
+    {
+      count: 1,
+      id: '회고',
+      name: '회고',
+      slug: '회고',
+    },
   ]),
   getPublishedArticleList: vi.fn(async () => ({
     articleList: [
-      { date: '2025-03-01', id: 'a', slug: 'first', title: 'A' },
-      { id: 'b', slug: 'second', title: 'B' },
+      {
+        date: '2025-03-01',
+        id: 'a',
+        slug: 'first',
+        title: 'A',
+      },
+      {
+        id: 'b',
+        slug: 'second',
+        title: 'B',
+      },
     ],
     nextCursor: null,
   })),

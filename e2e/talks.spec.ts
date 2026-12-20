@@ -4,24 +4,45 @@ test.describe('발표', () => {
   test('발표 목록에서 발표를 누르면 상세로 이동해요', async ({ page }) => {
     await page.goto('/talks');
 
-    await expect(page.getByRole('heading', { level: 1, name: '발표' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: '발표',
+      }),
+    ).toBeVisible();
 
-    const talkLink = page.getByRole('link', { name: /발표 보기$/ }).first();
+    const talkLink = page
+      .getByRole('link', {
+        name: /발표 보기$/,
+      })
+      .first();
+
     const title = ((await talkLink.getAttribute('aria-label')) ?? '').replace(/ 발표 보기$/, '');
 
     await talkLink.click();
 
     await expect(page).toHaveURL(/\/talks\/.+/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+      }),
+    ).toHaveText(title);
   });
 
   test('영상은 재생 버튼을 누른 뒤에야 불러와요', async ({ page }) => {
     await page.goto('/talks');
 
     const hrefList = await page
-      .getByRole('link', { name: /발표 보기$/ })
+      .getByRole('link', {
+        name: /발표 보기$/,
+      })
       .evaluateAll((linkList) => linkList.map((link) => link.getAttribute('href') ?? ''));
-    const playButton = page.getByRole('button', { name: /영상 재생$/ });
+
+    const playButton = page.getByRole('button', {
+      name: /영상 재생$/,
+    });
+
     let hasVideo = false;
 
     for (const href of hrefList) {
@@ -43,6 +64,7 @@ test.describe('발표', () => {
       'src',
       /autoplay=1/,
     );
+
     await expect(playButton).toHaveCount(0);
   });
 
