@@ -30,7 +30,9 @@ const pushMock = vi.fn();
 const onClose = vi.fn();
 
 vi.mock('next/navigation', () => ({
-  useRouter: () => ({ push: pushMock }),
+  useRouter: () => ({
+    push: pushMock,
+  }),
 }));
 
 const renderArticleSearchPanel = () => {
@@ -41,14 +43,20 @@ const renderArticleSearchPanel = () => {
       },
     },
   });
+
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 
-  render(<ArticleSearchPanel onClose={onClose} />, { wrapper });
+  render(<ArticleSearchPanel onClose={onClose} />, {
+    wrapper,
+  });
 };
 
-const getInput = () => screen.getByRole('textbox', { name: '검색어' });
+const getInput = () =>
+  screen.getByRole('textbox', {
+    name: '검색어',
+  });
 
 const getResultHrefList = () =>
   screen.getAllByRole('link').map((link) => link.getAttribute('href'));
@@ -62,12 +70,14 @@ const getActiveHrefList = () =>
 describe('ArticleSearchPanel', () => {
   beforeEach(() => {
     fetchMock.mockReset();
+
     fetchMock.mockResolvedValue(
       Response.json({
         articleList: ARTICLE_LIST,
         nextCursor: null,
       }),
     );
+
     pushMock.mockReset();
     onClose.mockReset();
     vi.stubGlobal('fetch', fetchMock);
@@ -83,7 +93,12 @@ describe('ArticleSearchPanel', () => {
 
     await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
 
-    expect(screen.queryByRole('list', { name: '검색 결과' })).toBeNull();
+    expect(
+      screen.queryByRole('list', {
+        name: '검색 결과',
+      }),
+    ).toBeNull();
+
     expect(screen.queryByRole('link')).toBeNull();
   });
 
@@ -91,7 +106,11 @@ describe('ArticleSearchPanel', () => {
     renderArticleSearchPanel();
 
     await userEvent.type(getInput(), 'react');
-    await screen.findByRole('list', { name: '검색 결과' });
+
+    await screen.findByRole('list', {
+      name: '검색 결과',
+    });
+
     expect(getResultHrefList()).toEqual(['/articles/react-server-components']);
 
     await userEvent.clear(getInput());
@@ -107,7 +126,10 @@ describe('ArticleSearchPanel', () => {
     renderArticleSearchPanel();
 
     await userEvent.type(getInput(), 'react');
-    await screen.findByRole('list', { name: '검색 결과' });
+
+    await screen.findByRole('list', {
+      name: '검색 결과',
+    });
 
     expect([...document.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual([
       'React',
@@ -119,7 +141,11 @@ describe('ArticleSearchPanel', () => {
     renderArticleSearchPanel();
 
     await userEvent.type(getInput(), 'e');
-    await screen.findByRole('list', { name: '검색 결과' });
+
+    await screen.findByRole('list', {
+      name: '검색 결과',
+    });
+
     expect(getActiveHrefList()).toEqual(['/articles/react-server-components']);
 
     await userEvent.keyboard('{ArrowDown}');
@@ -141,7 +167,11 @@ describe('ArticleSearchPanel', () => {
   });
 
   it('목록을 불러오지 못하면 실패 문구를 보여 줘요', async () => {
-    fetchMock.mockResolvedValue(new Response(null, { status: 500 }));
+    fetchMock.mockResolvedValue(
+      new Response(null, {
+        status: 500,
+      }),
+    );
 
     renderArticleSearchPanel();
 

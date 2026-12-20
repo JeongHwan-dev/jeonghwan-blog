@@ -35,8 +35,14 @@ interface HeaderProps {
 }
 
 const PAGE_LINK_LIST = [
-  { href: '/', label: 'Posts' },
-  { href: '/talks', label: 'Talks' },
+  {
+    href: '/',
+    label: 'Posts',
+  },
+  {
+    href: '/talks',
+    label: 'Talks',
+  },
 ] as const;
 
 function Header({ search }: HeaderProps) {

@@ -45,6 +45,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(event));
+
     return;
   }
 
@@ -66,8 +67,12 @@ async function networkFirst(event) {
     return response;
   } catch {
     return (
-      (await caches.match(request, { cacheName: PAGE_CACHE })) ??
-      (await caches.match(OFFLINE_URL, { cacheName: OFFLINE_CACHE })) ??
+      (await caches.match(request, {
+        cacheName: PAGE_CACHE,
+      })) ??
+      (await caches.match(OFFLINE_URL, {
+        cacheName: OFFLINE_CACHE,
+      })) ??
       Response.error()
     );
   }
@@ -75,7 +80,10 @@ async function networkFirst(event) {
 
 async function cacheFirst(event) {
   const { request } = event;
-  const cached = await caches.match(request, { cacheName: STATIC_CACHE });
+
+  const cached = await caches.match(request, {
+    cacheName: STATIC_CACHE,
+  });
 
   if (cached) {
     return cached;

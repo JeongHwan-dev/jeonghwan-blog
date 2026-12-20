@@ -47,7 +47,10 @@ const renderLazyDrawer = (props: Partial<Parameters<typeof LazyDrawer>[0]> = {})
     </LazyDrawer>,
   );
 
-const getTrigger = () => screen.getByRole('button', { name: '메뉴 열기' });
+const getTrigger = () =>
+  screen.getByRole('button', {
+    name: '메뉴 열기',
+  });
 
 const makeTriggerVisible = () =>
   vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
@@ -84,8 +87,19 @@ describe('LazyDrawer', () => {
     await userEvent.click(getTrigger());
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: '메뉴' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Talks' })).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('heading', {
+        name: '메뉴',
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('link', {
+        name: 'Talks',
+      }),
+    ).toBeInTheDocument();
+
     expect(getTrigger()).toHaveAttribute('aria-expanded', 'true');
   });
 
@@ -93,7 +107,12 @@ describe('LazyDrawer', () => {
     renderLazyDrawer();
 
     await userEvent.click(getTrigger());
-    await userEvent.click(await screen.findByRole('button', { name: '닫기' }));
+
+    await userEvent.click(
+      await screen.findByRole('button', {
+        name: '닫기',
+      }),
+    );
 
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(getTrigger()).toHaveAttribute('aria-expanded', 'false');
@@ -106,7 +125,10 @@ describe('LazyDrawer', () => {
   it('open을 넘기면 그 값을 따르고 바꾸려 할 때 onOpenChange를 불러요', async () => {
     const onOpenChange = vi.fn();
 
-    renderLazyDrawer({ onOpenChange, open: false });
+    renderLazyDrawer({
+      onOpenChange,
+      open: false,
+    });
 
     await userEvent.click(getTrigger());
 
@@ -115,9 +137,13 @@ describe('LazyDrawer', () => {
   });
 
   it('open이 true로 바뀌면 서랍을 그려요', async () => {
-    const { rerender } = renderLazyDrawer({ onOpenChange: vi.fn(), open: false });
+    const { rerender } = renderLazyDrawer({
+      onOpenChange: vi.fn(),
+      open: false,
+    });
 
     await userEvent.click(getTrigger());
+
     rerender(
       <LazyDrawer open title="메뉴" trigger="열기" triggerLabel="메뉴 열기" onOpenChange={vi.fn()}>
         <a href="https://example.com/talks">Talks</a>
@@ -128,7 +154,10 @@ describe('LazyDrawer', () => {
   });
 
   it('트리거를 누르지 않아도 open이 true면 서랍을 그려요', async () => {
-    const { rerender } = renderLazyDrawer({ onOpenChange: vi.fn(), open: false });
+    const { rerender } = renderLazyDrawer({
+      onOpenChange: vi.fn(),
+      open: false,
+    });
 
     rerender(
       <LazyDrawer open title="메뉴" trigger="열기" triggerLabel="메뉴 열기" onOpenChange={vi.fn()}>

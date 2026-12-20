@@ -45,6 +45,7 @@ function HighlightedText({ keyword, text }: HighlightedTextProps) {
         {match[0]}
       </mark>,
     );
+
     cursor = match.index + match[0].length;
   }
 
@@ -56,6 +57,7 @@ function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
   const resultIdPrefix = useId();
   const [keyword, setKeyword] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+
   const {
     data: articleList = [],
     isError,
@@ -66,15 +68,20 @@ function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
   });
 
   const trimmedKeyword = keyword.trim();
+
   const resultList =
     trimmedKeyword === ''
       ? []
       : articleList.filter((article) => matchesKeyword(article, trimmedKeyword.toLowerCase()));
+
   const getResultId = (index: number) => `${resultIdPrefix}-${index}`;
 
   const moveActiveIndex = (nextIndex: number) => {
     setActiveIndex(nextIndex);
-    document.getElementById(getResultId(nextIndex))?.scrollIntoView({ block: 'nearest' });
+
+    document.getElementById(getResultId(nextIndex))?.scrollIntoView({
+      block: 'nearest',
+    });
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

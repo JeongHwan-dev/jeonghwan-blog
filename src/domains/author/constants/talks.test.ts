@@ -4,15 +4,20 @@ import { getTalkThumbnailUrl, TALK_LIST } from './talks';
 
 describe('getTalkThumbnailUrl', () => {
   it('직접 지정한 썸네일이 있으면 그 주소를 써요', () => {
-    expect(getTalkThumbnailUrl({ thumbnailImageUrl: 'https://img/a.png', videoId: 'abc' })).toBe(
-      'https://img/a.png',
-    );
+    expect(
+      getTalkThumbnailUrl({
+        thumbnailImageUrl: 'https://img/a.png',
+        videoId: 'abc',
+      }),
+    ).toBe('https://img/a.png');
   });
 
   it('썸네일이 없고 영상이 있으면 YouTube 썸네일을 써요', () => {
-    expect(getTalkThumbnailUrl({ videoId: 'abc' })).toBe(
-      'https://i.ytimg.com/vi/abc/maxresdefault.jpg',
-    );
+    expect(
+      getTalkThumbnailUrl({
+        videoId: 'abc',
+      }),
+    ).toBe('https://i.ytimg.com/vi/abc/maxresdefault.jpg');
   });
 
   it('둘 다 없으면 undefined를 돌려줘요', () => {

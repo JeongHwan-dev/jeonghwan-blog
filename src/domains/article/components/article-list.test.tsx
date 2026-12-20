@@ -23,7 +23,12 @@ class IntersectionObserverMock {
   intersect() {
     for (const target of this.elementSet) {
       this.callback(
-        [{ isIntersecting: true, target } as IntersectionObserverEntry],
+        [
+          {
+            isIntersecting: true,
+            target,
+          } as IntersectionObserverEntry,
+        ],
         this as unknown as IntersectionObserver,
       );
     }
@@ -39,11 +44,16 @@ class IntersectionObserverMock {
 }
 
 const createArticleList = (start: number, count: number): Article[] =>
-  Array.from({ length: count }, (_, index) => ({
-    id: `article-${start + index}`,
-    slug: `slug-${start + index}`,
-    title: `글 ${start + index}`,
-  }));
+  Array.from(
+    {
+      length: count,
+    },
+    (_, index) => ({
+      id: `article-${start + index}`,
+      slug: `slug-${start + index}`,
+      title: `글 ${start + index}`,
+    }),
+  );
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -73,8 +83,14 @@ interface RenderOptions {
 
 const renderArticleList = async ({ excludeFeatured, initialData, tag }: RenderOptions) => {
   const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false, staleTime: 60 * 1000 } },
+    defaultOptions: {
+      queries: {
+        retry: false,
+        staleTime: 60 * 1000,
+      },
+    },
   });
+
   const articleListPromise = Promise.resolve(initialData);
 
   const wrapper = ({ children }: { children: ReactNode }) => (
@@ -90,7 +106,9 @@ const renderArticleList = async ({ excludeFeatured, initialData, tag }: RenderOp
         excludeFeatured={excludeFeatured}
         tag={tag}
       />,
-      { wrapper },
+      {
+        wrapper,
+      },
     );
   });
 };
@@ -109,20 +127,29 @@ describe('ArticleList', () => {
 
   it('서버에서 받은 첫 페이지를 글 링크로 보여줘요', async () => {
     await renderArticleList({
-      initialData: { articleList: createArticleList(0, 3), nextCursor: null },
+      initialData: {
+        articleList: createArticleList(0, 3),
+        nextCursor: null,
+      },
     });
 
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
-    expect(screen.getByRole('link', { name: '글 0 글 읽기' })).toHaveAttribute(
-      'href',
-      '/articles/slug-0',
-    );
+
+    expect(
+      screen.getByRole('link', {
+        name: '글 0 글 읽기',
+      }),
+    ).toHaveAttribute('href', '/articles/slug-0');
+
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('다음 페이지가 있으면 마지막 항목만 지켜봐요', async () => {
     await renderArticleList({
-      initialData: { articleList: createArticleList(0, 8), nextCursor: '8' },
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
     });
 
     const itemList = screen.getAllByRole('listitem');
@@ -132,31 +159,53 @@ describe('ArticleList', () => {
 
   it('다음 페이지가 없으면 아무것도 지켜보지 않아요', async () => {
     await renderArticleList({
-      initialData: { articleList: createArticleList(0, 3), nextCursor: null },
+      initialData: {
+        articleList: createArticleList(0, 3),
+        nextCursor: null,
+      },
     });
 
     expect(getObservedElementList()).toEqual([]);
   });
 
   it('마지막 항목이 화면에 들어오면 다음 페이지를 불러와 이어 붙여요', async () => {
-    mockNextPage({ articleList: createArticleList(8, 2), nextCursor: null });
+    mockNextPage({
+      articleList: createArticleList(8, 2),
+      nextCursor: null,
+    });
+
     await renderArticleList({
-      initialData: { articleList: createArticleList(0, 8), nextCursor: '8' },
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
     });
 
     await scrollToLastItem();
 
-    expect(await screen.findByRole('link', { name: '글 9 글 읽기' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('link', {
+        name: '글 9 글 읽기',
+      }),
+    ).toBeInTheDocument();
+
     expect(screen.getAllByRole('listitem')).toHaveLength(10);
     expect(String(fetchMock.mock.calls[0][0])).toMatch(/^\/api\/articles\?/);
     expect(getRequestedSearchParams().get('startCursor')).toBe('8');
   });
 
   it('태그와 excludeFeatured를 다음 페이지 요청에 실어요', async () => {
-    mockNextPage({ articleList: [], nextCursor: null });
+    mockNextPage({
+      articleList: [],
+      nextCursor: null,
+    });
+
     await renderArticleList({
       excludeFeatured: true,
-      initialData: { articleList: createArticleList(0, 8), nextCursor: '8' },
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
       tag: '회고',
     });
 
@@ -169,9 +218,16 @@ describe('ArticleList', () => {
   });
 
   it('태그와 excludeFeatured가 없으면 요청에 넣지 않아요', async () => {
-    mockNextPage({ articleList: [], nextCursor: null });
+    mockNextPage({
+      articleList: [],
+      nextCursor: null,
+    });
+
     await renderArticleList({
-      initialData: { articleList: createArticleList(0, 8), nextCursor: '8' },
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
     });
 
     await scrollToLastItem();
@@ -183,28 +239,59 @@ describe('ArticleList', () => {
   });
 
   it('여러 페이지를 차례로 불러와요', async () => {
-    mockNextPage({ articleList: createArticleList(8, 8), nextCursor: '16' });
-    mockNextPage({ articleList: createArticleList(16, 1), nextCursor: null });
+    mockNextPage({
+      articleList: createArticleList(8, 8),
+      nextCursor: '16',
+    });
+
+    mockNextPage({
+      articleList: createArticleList(16, 1),
+      nextCursor: null,
+    });
+
     await renderArticleList({
-      initialData: { articleList: createArticleList(0, 8), nextCursor: '8' },
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
     });
 
     await scrollToLastItem();
-    await screen.findByRole('link', { name: '글 15 글 읽기' });
+
+    await screen.findByRole('link', {
+      name: '글 15 글 읽기',
+    });
+
     await scrollToLastItem();
 
-    expect(await screen.findByRole('link', { name: '글 16 글 읽기' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('link', {
+        name: '글 16 글 읽기',
+      }),
+    ).toBeInTheDocument();
+
     expect(getRequestedSearchParams(1).get('startCursor')).toBe('16');
   });
 
   it('마지막 페이지까지 불러오면 더 요청하지 않아요', async () => {
-    mockNextPage({ articleList: createArticleList(8, 2), nextCursor: null });
+    mockNextPage({
+      articleList: createArticleList(8, 2),
+      nextCursor: null,
+    });
+
     await renderArticleList({
-      initialData: { articleList: createArticleList(0, 8), nextCursor: '8' },
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
     });
 
     await scrollToLastItem();
-    await screen.findByRole('link', { name: '글 9 글 읽기' });
+
+    await screen.findByRole('link', {
+      name: '글 9 글 읽기',
+    });
+
     await scrollToLastItem();
 
     expect(fetchMock).toHaveBeenCalledOnce();

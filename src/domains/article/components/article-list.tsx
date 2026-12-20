@@ -64,7 +64,9 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
         void fetchNextPage();
       }
     },
-    { threshold: 0.1 },
+    {
+      threshold: 0.1,
+    },
   );
 
   const articleList = data?.pages.flatMap((page) => page.articleList) ?? [];
@@ -98,11 +100,16 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
           },
         )}
         {isFetchingNextPage &&
-          Array.from({ length: 2 }, (_, index) => (
-            <li key={index}>
-              <ArticleCardSkeleton />
-            </li>
-          ))}
+          Array.from(
+            {
+              length: 2,
+            },
+            (_, index) => (
+              <li key={index}>
+                <ArticleCardSkeleton />
+              </li>
+            ),
+          )}
       </ul>
     </div>
   );

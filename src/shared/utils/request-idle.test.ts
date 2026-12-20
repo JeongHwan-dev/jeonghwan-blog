@@ -32,6 +32,7 @@ describe('requestIdle', () => {
         'requestIdleCallback',
         vi.fn(() => 7),
       );
+
       vi.stubGlobal('cancelIdleCallback', cancelIdleCallback);
 
       requestIdle(vi.fn())();

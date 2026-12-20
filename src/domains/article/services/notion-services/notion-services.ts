@@ -19,7 +19,9 @@ const notion = new Client({
   timeoutMs: NOTION_REQUEST_TIMEOUT_MS,
 });
 
-const n2m = new NotionToMarkdown({ notionClient: notion });
+const n2m = new NotionToMarkdown({
+  notionClient: notion,
+});
 
 export const ALL_TAG_NAME = '전체';
 
@@ -49,17 +51,22 @@ const getTextContent = (items?: RichTextItemResponse[]): string =>
 
 const getArticleMetadata = ({ id, properties }: PageObjectResponse): Article => {
   const title = properties.Title.type === 'title' ? getTextContent(properties.Title.title) : '';
+
   const description =
     properties.Description.type === 'rich_text'
       ? getTextContent(properties.Description.rich_text)
       : '';
+
   const tagList =
     properties.Tags.type === 'multi_select'
       ? properties.Tags.multi_select.map(({ name }) => name)
       : [];
+
   const date = properties.Date.type === 'date' ? properties.Date.date?.start : undefined;
+
   const slug =
     properties.Slug.type === 'rich_text' ? getTextContent(properties.Slug.rich_text) || id : id;
+
   const thumbnailImageUrl =
     properties.ThumbnailImageUrl.type === 'url'
       ? properties.ThumbnailImageUrl.url || undefined
@@ -100,13 +107,16 @@ const getAllPublishedArticleList = unstable_cache(
           .filter((page): page is PageObjectResponse => 'properties' in page)
           .map(getArticleMetadata),
       );
+
       startCursor = response.next_cursor ?? undefined;
     } while (startCursor !== undefined);
 
     return articleList;
   },
   ['published-article-list', String(isProductionEnv)],
-  { revalidate: 3600 },
+  {
+    revalidate: 3600,
+  },
 );
 
 export const getFeaturedArticle = async (): Promise<Article | undefined> => {
@@ -123,10 +133,12 @@ export const getPublishedArticleList = async ({
 }: GetPublishedArticleListRequestParams = {}): Promise<GetPublishedArticleListResponse> => {
   const allArticleList = await getAllPublishedArticleList();
   const candidateArticleList = excludeFeatured ? allArticleList.slice(1) : allArticleList;
+
   const filteredArticleList =
     !tag || tag === ALL_TAG_NAME
       ? candidateArticleList
       : candidateArticleList.filter(({ tagList }) => tagList?.includes(tag));
+
   const start = Number(startCursor) || 0;
   const end = start + pageSize;
 
@@ -173,18 +185,21 @@ export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]>
     articleList.flatMap(({ tagList }) => tagList ?? []),
     (tag) => tag,
   );
+
   const allTagFilterItem: ArticleTagFilterItem = {
     count: articleList.length,
     id: 'all',
     name: ALL_TAG_NAME,
     slug: '',
   };
+
   const tagFilterList: ArticleTagFilterItem[] = Object.entries(tagCount).map(([name, count]) => ({
     count,
     id: name,
     name,
     slug: getTagSlug(name),
   }));
+
   const sortedTagFilterList = tagFilterList.toSorted((a, b) => a.name.localeCompare(b.name));
 
   return [allTagFilterItem, ...sortedTagFilterList];

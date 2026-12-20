@@ -8,17 +8,28 @@ const test = base.extend<{ blockExternalRequests: void }>({
       await page.route(BLOCKED_HOST_PATTERN, (route) => route.abort());
       await use();
     },
-    { auto: true },
+    {
+      auto: true,
+    },
   ],
 });
 
-const getArticleLinkList = (page: Page): Locator => page.getByRole('link', { name: /글 읽기$/ });
+const getArticleLinkList = (page: Page): Locator =>
+  page.getByRole('link', {
+    name: /글 읽기$/,
+  });
 
 const getArticleItemList = (page: Page): Locator =>
-  page.getByRole('listitem').filter({ has: getArticleLinkList(page) });
+  page.getByRole('listitem').filter({
+    has: getArticleLinkList(page),
+  });
 
 const getTagLinkList = (page: Page): Locator =>
-  page.getByRole('navigation', { name: '태그 목록' }).getByRole('link');
+  page
+    .getByRole('navigation', {
+      name: '태그 목록',
+    })
+    .getByRole('link');
 
 const getArticleHrefList = async (page: Page): Promise<string[]> => {
   await page.goto('/');

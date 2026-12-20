@@ -83,7 +83,9 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
     pageSize: 100,
   });
 
-  return articleList.map(({ slug }) => ({ slug }));
+  return articleList.map(({ slug }) => ({
+    slug,
+  }));
 }
 
 export const revalidate = 3600;
@@ -97,6 +99,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
   }
 
   const { content, toc } = await renderArticleMDX(markdown);
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',

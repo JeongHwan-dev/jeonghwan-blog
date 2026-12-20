@@ -10,7 +10,11 @@ import {
 } from './table-of-contents-rail';
 
 const createItemList = (depthList: number[]) =>
-  depthList.map((depth, index) => ({ depth, id: `heading-${index}`, value: `제목 ${index}` }));
+  depthList.map((depth, index) => ({
+    depth,
+    id: `heading-${index}`,
+    value: `제목 ${index}`,
+  }));
 
 describe('getRail', () => {
   it('항목 수에 비례한 높이를 돌려줘요', () => {
@@ -18,7 +22,11 @@ describe('getRail', () => {
   });
 
   it('항목이 없으면 빈 경로를 돌려줘요', () => {
-    expect(getRail([])).toMatchObject({ height: 0, offsetList: [], path: '' });
+    expect(getRail([])).toMatchObject({
+      height: 0,
+      offsetList: [],
+      path: '',
+    });
   });
 
   it('첫 항목의 위쪽에서 경로를 시작해요', () => {
@@ -66,14 +74,30 @@ describe('getDotDistance', () => {
   });
 
   it('위로 움직일 때는 범위의 첫 항목 시작점에 둬요', () => {
-    expect(getDotDistance({ first: 1, isMovingUp: true, last: 2 }, offsetList)).toBe(40);
+    expect(
+      getDotDistance(
+        {
+          first: 1,
+          isMovingUp: true,
+          last: 2,
+        },
+        offsetList,
+      ),
+    ).toBe(40);
   });
 
   it('아래로 움직일 때는 범위의 마지막 항목 끝점에 둬요', () => {
     const rowLineLength = getRailBottom(0) - getRailTop(0);
 
-    expect(getDotDistance({ first: 1, isMovingUp: false, last: 2 }, offsetList)).toBe(
-      80 + rowLineLength,
-    );
+    expect(
+      getDotDistance(
+        {
+          first: 1,
+          isMovingUp: false,
+          last: 2,
+        },
+        offsetList,
+      ),
+    ).toBe(80 + rowLineLength);
   });
 });

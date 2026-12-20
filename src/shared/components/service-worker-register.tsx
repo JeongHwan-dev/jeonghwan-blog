@@ -9,6 +9,7 @@ async function registerServiceWorker() {
   });
 
   const { active } = await navigator.serviceWorker.ready;
+
   const staticUrlList = performance
     .getEntriesByType('resource')
     .map(({ name }) => name)

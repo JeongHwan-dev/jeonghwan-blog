@@ -22,12 +22,20 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 85],
-    remotePatterns: OPTIMIZABLE_IMAGE_HOSTNAMES.map((hostname) => ({ hostname })),
+    remotePatterns: OPTIMIZABLE_IMAGE_HOSTNAMES.map((hostname) => ({
+      hostname,
+    })),
   },
   redirects: async () => [
     {
       destination: '/tags',
-      has: [{ key: 'tag', type: 'query', value: '(?<tag>.+)' }],
+      has: [
+        {
+          key: 'tag',
+          type: 'query',
+          value: '(?<tag>.+)',
+        },
+      ],
       permanent: true,
       source: '/',
     },
@@ -44,7 +52,14 @@ const nextConfig: NextConfig = {
             options: {
               svgoConfig: {
                 plugins: [
-                  { name: 'preset-default', params: { overrides: { removeViewBox: false } } },
+                  {
+                    name: 'preset-default',
+                    params: {
+                      overrides: {
+                        removeViewBox: false,
+                      },
+                    },
+                  },
                 ],
               },
             },

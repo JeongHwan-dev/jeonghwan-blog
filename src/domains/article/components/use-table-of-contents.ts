@@ -16,7 +16,15 @@ interface ActiveRange {
 
 function flattenToc(toc: Toc, depth = 0): TableOfContentsItem[] {
   return toc.flatMap(({ children = [], id, value }) => [
-    ...(id === undefined ? [] : [{ depth, id, value }]),
+    ...(id === undefined
+      ? []
+      : [
+          {
+            depth,
+            id,
+            value,
+          },
+        ]),
     ...flattenToc(children, depth + 1),
   ]);
 }
@@ -56,10 +64,18 @@ function getVisibleRange(itemList: TableOfContentsItem[]) {
   }
 
   if (first !== -1) {
-    return { first, last };
+    return {
+      first,
+      last,
+    };
   }
 
-  return lastAbove === -1 ? null : { first: lastAbove, last: lastAbove };
+  return lastAbove === -1
+    ? null
+    : {
+        first: lastAbove,
+        last: lastAbove,
+      };
 }
 
 function useTableOfContents(toc: Toc) {
@@ -76,6 +92,7 @@ function useTableOfContents(toc: Toc) {
 
       if (visibleRange === null) {
         setActiveRange(null);
+
         return;
       }
 
@@ -100,7 +117,11 @@ function useTableOfContents(toc: Toc) {
     };
 
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
     window.addEventListener('resize', handleScroll);
 
     return () => {
@@ -110,7 +131,10 @@ function useTableOfContents(toc: Toc) {
     };
   }, [itemList]);
 
-  return { activeRange, itemList };
+  return {
+    activeRange,
+    itemList,
+  };
 }
 
 export { isInRange, useTableOfContents };

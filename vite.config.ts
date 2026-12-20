@@ -129,7 +129,9 @@ export default defineConfig({
         'framework',
         'external',
         ['internal', 'subpath'],
-        { newlinesBetween: false },
+        {
+          newlinesBetween: false,
+        },
         ['parent', 'sibling', 'index', 'style', 'side_effect', 'side_effect_style', 'unknown'],
       ],
       customGroups: [
@@ -161,7 +163,9 @@ export default defineConfig({
           return [];
         }
 
-        const { error, status } = spawnSync('gitleaks', ['version'], { stdio: 'ignore' });
+        const { error, status } = spawnSync('gitleaks', ['version'], {
+          stdio: 'ignore',
+        });
 
         if (error || status !== 0) {
           console.error('\n❌ gitleaks가 설치되어 있지 않습니다. 계속하려면 설치해 주세요:\n');

@@ -39,6 +39,7 @@ function LazyDrawer({
     onChange: onOpenChange,
     value: controlledOpen,
   });
+
   const [hasOpened, setHasOpened] = useState(false);
 
   if (open && !hasOpened) {

@@ -66,7 +66,15 @@ const getImageSize = unstable_cache(
     const { height, orientation, width } = imageSize(new Uint8Array(await response.arrayBuffer()));
     const isRotated = orientation !== undefined && orientation >= 5;
 
-    return isRotated ? { height: width, width: height } : { height, width };
+    return isRotated
+      ? {
+          height: width,
+          width: height,
+        }
+      : {
+          height,
+          width,
+        };
   },
   ['image-size'],
 );
@@ -140,7 +148,10 @@ async function renderArticleMDX(source: string) {
     throw error;
   }
 
-  return { content, toc: scope.toc };
+  return {
+    content,
+    toc: scope.toc,
+  };
 }
 
 export { renderArticleMDX };

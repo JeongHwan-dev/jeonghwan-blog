@@ -12,7 +12,12 @@ test.describe('홈', () => {
 
     await expect(featuredLink).toBeVisible();
     await expect(featuredLink.getByText('NEW')).toBeVisible();
-    await expect(featuredLink.getByRole('heading', { level: 2 })).not.toBeEmpty();
+
+    await expect(
+      featuredLink.getByRole('heading', {
+        level: 2,
+      }),
+    ).not.toBeEmpty();
   });
 
   test('글 목록을 글 상세로 가는 링크로 보여줘요', async ({ page }) => {

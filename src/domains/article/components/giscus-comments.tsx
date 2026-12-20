@@ -21,6 +21,7 @@ const subscribe = () => () => {};
 
 function GiscusComments() {
   const { resolvedTheme } = useTheme();
+
   const isClient = useSyncExternalStore(
     subscribe,
     () => true,

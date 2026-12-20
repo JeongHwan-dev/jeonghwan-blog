@@ -32,12 +32,22 @@ describe('renderArticleMDX', () => {
 
     expect(toc).toMatchObject([
       {
-        children: [{ depth: 3, id: '하위-제목', value: '하위 제목' }],
+        children: [
+          {
+            depth: 3,
+            id: '하위-제목',
+            value: '하위 제목',
+          },
+        ],
         depth: 2,
         id: '첫-번째-제목',
         value: '첫 번째 제목',
       },
-      { depth: 2, id: '두-번째-제목', value: '두 번째 제목' },
+      {
+        depth: 2,
+        id: '두-번째-제목',
+        value: '두 번째 제목',
+      },
     ]);
   });
 

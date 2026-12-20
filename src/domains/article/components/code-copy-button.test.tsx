@@ -26,9 +26,12 @@ describe('CodeCopyButton', () => {
     vi.useFakeTimers();
     writeTextMock.mockReset();
     writeTextMock.mockResolvedValue();
+
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
-      value: { writeText: writeTextMock },
+      value: {
+        writeText: writeTextMock,
+      },
     });
   });
 
@@ -39,7 +42,11 @@ describe('CodeCopyButton', () => {
   it('처음에는 "코드 복사하기"로 보여요', () => {
     renderInFigure();
 
-    expect(screen.getByRole('button', { name: '코드 복사하기' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', {
+        name: '코드 복사하기',
+      }),
+    ).toBeInTheDocument();
   });
 
   it('누르면 같은 figure 안의 코드를 클립보드에 써요', async () => {
@@ -55,45 +62,69 @@ describe('CodeCopyButton', () => {
 
     await clickCopyButton();
 
-    expect(screen.getByRole('button', { name: '복사했어요' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', {
+        name: '복사했어요',
+      }),
+    ).toBeInTheDocument();
   });
 
   it('1.5초가 지나면 "코드 복사하기"로 돌아와요', async () => {
     renderInFigure();
 
     await clickCopyButton();
+
     act(() => {
       vi.advanceTimersByTime(1499);
     });
 
-    expect(screen.getByRole('button', { name: '복사했어요' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', {
+        name: '복사했어요',
+      }),
+    ).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
 
-    expect(screen.getByRole('button', { name: '코드 복사하기' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', {
+        name: '코드 복사하기',
+      }),
+    ).toBeInTheDocument();
   });
 
   it('다시 누르면 마지막으로 누른 때부터 1.5초를 다시 세요', async () => {
     renderInFigure();
 
     await clickCopyButton();
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    await clickCopyButton();
+
     act(() => {
       vi.advanceTimersByTime(1000);
     });
 
-    expect(screen.getByRole('button', { name: '복사했어요' })).toBeInTheDocument();
+    await clickCopyButton();
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+
+    expect(
+      screen.getByRole('button', {
+        name: '복사했어요',
+      }),
+    ).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(500);
     });
 
-    expect(screen.getByRole('button', { name: '코드 복사하기' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', {
+        name: '코드 복사하기',
+      }),
+    ).toBeInTheDocument();
   });
 
   it('클립보드 쓰기에 실패하면 "코드 복사하기"로 남아요', async () => {
@@ -102,6 +133,10 @@ describe('CodeCopyButton', () => {
 
     await clickCopyButton();
 
-    expect(screen.getByRole('button', { name: '코드 복사하기' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', {
+        name: '코드 복사하기',
+      }),
+    ).toBeInTheDocument();
   });
 });
