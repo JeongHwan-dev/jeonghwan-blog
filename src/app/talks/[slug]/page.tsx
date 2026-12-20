@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -10,6 +9,8 @@ import { getTalkThumbnailUrl, TALK_LIST } from '@/domains/author/constants';
 import { AuthorAvatar, Badge, Button } from '@/shared/components';
 import { PROFILE } from '@/shared/constants';
 import { formatDate } from '@/shared/utils';
+
+import type { Metadata } from 'next';
 
 interface TalkDetailPageProps {
   params: Promise<{ slug: string }>;

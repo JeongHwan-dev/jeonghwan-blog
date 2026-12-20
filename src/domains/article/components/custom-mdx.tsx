@@ -1,11 +1,10 @@
 import { unstable_cache } from 'next/cache';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ComponentProps } from 'react';
 
-import withToc, { type Toc } from '@stefanprobst/rehype-extract-toc';
+import withToc from '@stefanprobst/rehype-extract-toc';
 import { imageSize } from 'image-size';
-import { evaluate, type MDXComponents } from 'next-mdx-remote-client/rsc';
+import { evaluate } from 'next-mdx-remote-client/rsc';
 import { rehypePrettyCode } from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
@@ -14,6 +13,10 @@ import { OPTIMIZABLE_IMAGE_HOSTNAMES } from '@/shared/constants';
 import { cn, isInternalLink } from '@/shared/utils';
 import { CodeCopyButton } from './code-copy-button';
 import { YouTubePlayer } from './youtube-player';
+
+import type { ComponentProps } from 'react';
+import type { Toc } from '@stefanprobst/rehype-extract-toc';
+import type { MDXComponents } from 'next-mdx-remote-client/rsc';
 
 function CustomLink({ className, href, ...rest }: ComponentProps<'a'>) {
   if (href === null || href === undefined) {

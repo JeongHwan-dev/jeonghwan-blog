@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import type { ElementType, ReactNode } from 'react';
 
 import { Menu } from 'lucide-react';
 
@@ -10,6 +9,8 @@ import { AuthorAvatar } from './author-avatar';
 import { Button, buttonVariants } from './button';
 import { LazyDrawer } from './lazy-drawer';
 import { ThemeToggleButton } from './theme-toggle-button';
+
+import type { ElementType, ReactNode } from 'react';
 
 interface SocialLink {
   href: string;

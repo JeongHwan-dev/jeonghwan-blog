@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { type KeyboardEvent, useId, useState } from 'react';
+import { useId, useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 import { escapeRegExp } from 'es-toolkit';
 import { Search } from 'lucide-react';
 
+import type { KeyboardEvent } from 'react';
 import type { Article, GetPublishedArticleListResponse } from '@/domains/article/services';
 
 interface ArticleSearchPanelProps {

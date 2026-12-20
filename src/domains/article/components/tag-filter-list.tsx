@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { use } from 'react';
 
-import type { ArticleTagFilterItem } from '@/domains/article/services';
 import { cn } from '@/shared/utils';
 import { TAG_FILTER_RAIL_CLASS_NAME } from './tag-filter-list-skeleton';
+
+import type { ArticleTagFilterItem } from '@/domains/article/services';
 
 interface TagFilterListProps {
   selectedTag: string;

@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import {
@@ -12,6 +11,8 @@ import { ProfileCard } from '@/domains/author/components';
 import { AuthorAvatar } from '@/shared/components';
 import { PROFILE, SITE_URL } from '@/shared/constants';
 import { formatDate, getReadingMinutes } from '@/shared/utils';
+
+import type { Metadata } from 'next';
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;

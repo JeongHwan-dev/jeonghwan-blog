@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -10,6 +8,8 @@ import { Providers } from './providers';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
 import './tossface.css';
+
+import type { ReactNode } from 'react';
 
 interface RootLayoutProps {
   children: ReactNode;

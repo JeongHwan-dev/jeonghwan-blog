@@ -1,7 +1,8 @@
 import withBundleAnalyzer from '@next/bundle-analyzer';
-import type { NextConfig } from 'next';
 
 import { OPTIMIZABLE_IMAGE_HOSTNAMES } from './src/shared/constants/image';
+
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   headers: async () => [

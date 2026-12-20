@@ -1,11 +1,11 @@
 'use client';
 
-import type { PropsWithChildren } from 'react';
-
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 import { Button } from './button';
+
+import type { PropsWithChildren } from 'react';
 
 type ThemeToggleButtonProps = PropsWithChildren;
 

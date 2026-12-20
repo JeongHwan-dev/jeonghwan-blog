@@ -1,9 +1,10 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { ArrowLeft } from 'lucide-react';
 
 import { Button } from '@/shared/components';
+
+import type { Metadata } from 'next';
 
 const TITLE = '오프라인이에요';
 

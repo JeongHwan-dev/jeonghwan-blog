@@ -1,6 +1,6 @@
-import type { UserConfig } from '@commitlint/types';
-
 import { LABELS } from './.github/labels/labels.config.mjs';
+
+import type { UserConfig } from '@commitlint/types';
 
 const COMMIT_TYPES = LABELS.filter(({ isCommitType }) => isCommitType).map(({ value }) => value);
 

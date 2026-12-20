@@ -1,11 +1,12 @@
 import Link from 'next/link';
 
-import type { Article } from '@/domains/article/services';
 import { Badge } from '@/shared/components';
 import { formatDate } from '@/shared/utils';
 import { ArticleTagBadge } from './article-tag-badge';
 import { ArticleThumbnail } from './article-thumbnail';
 import { FeaturedArticleLayout } from './featured-article-layout';
+
+import type { Article } from '@/domains/article/services';
 
 interface FeaturedArticleProps {
   articlePromise: Promise<Article | undefined>;

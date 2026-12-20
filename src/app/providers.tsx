@@ -1,8 +1,8 @@
 'use client';
 
-import type { PropsWithChildren } from 'react';
-
 import { TanstackQueryProvider, ThemeProvider } from '@/shared/providers';
+
+import type { PropsWithChildren } from 'react';
 
 type ProvidersProps = PropsWithChildren;
 

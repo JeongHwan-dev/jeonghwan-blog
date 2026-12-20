@@ -1,4 +1,6 @@
-import { test as base, expect, type Locator, type Page } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
+
+import type { Locator, Page } from '@playwright/test';
 
 const BLOCKED_HOST_PATTERN = /(youtube\.com|youtube-nocookie\.com|giscus\.app|cdn\.jsdelivr\.net)/;
 

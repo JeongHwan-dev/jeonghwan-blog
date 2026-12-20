@@ -1,5 +1,7 @@
-import { type ClassValue, clsx } from 'clsx';
+import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+
+import type { ClassValue } from 'clsx';
 
 /**
  * clsx와 tailwind-merge를 사용하여 Tailwind CSS 클래스명을 결합하고 병합합니다

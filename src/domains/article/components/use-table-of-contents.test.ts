@@ -1,8 +1,9 @@
-import type { Toc } from '@stefanprobst/rehype-extract-toc';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { isInRange, useTableOfContents } from './use-table-of-contents';
+
+import type { Toc } from '@stefanprobst/rehype-extract-toc';
 
 const TOC: Toc = [
   {

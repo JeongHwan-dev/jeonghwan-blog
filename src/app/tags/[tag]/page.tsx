@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -8,6 +7,8 @@ import {
   getArticleTagList,
   getPublishedArticleList,
 } from '@/domains/article/services';
+
+import type { Metadata } from 'next';
 
 interface TagPageProps {
   params: Promise<{ tag: string }>;

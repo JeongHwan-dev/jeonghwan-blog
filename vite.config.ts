@@ -95,6 +95,14 @@ export default defineConfig({
       ],
       curly: ['error', 'all'],
       'import/newline-after-import': 'error',
+      'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
+      'typescript/consistent-type-imports': [
+        'error',
+        {
+          disallowTypeAnnotations: false,
+          fixStyle: 'separate-type-imports',
+        },
+      ],
       'eslint/no-underscore-dangle': 'off',
       'import/no-unassigned-import': 'off',
       'react/react-in-jsx-scope': 'off',
@@ -133,10 +141,33 @@ export default defineConfig({
           newlinesBetween: false,
         },
         ['parent', 'sibling', 'index', 'style', 'side_effect', 'side_effect_style', 'unknown'],
+        'type-builtin',
+        {
+          newlinesBetween: false,
+        },
+        'type-framework',
+        {
+          newlinesBetween: false,
+        },
+        'type-external',
+        {
+          newlinesBetween: false,
+        },
+        ['type-internal', 'type-subpath'],
+        {
+          newlinesBetween: false,
+        },
+        ['type-parent', 'type-sibling', 'type-index'],
       ],
       customGroups: [
         {
           groupName: 'framework',
+          modifiers: ['value'],
+          elementNamePattern: ['react', 'react-dom', 'next', 'next/*', '@next/**'],
+        },
+        {
+          groupName: 'type-framework',
+          selector: 'type',
           elementNamePattern: ['react', 'react-dom', 'next', 'next/*', '@next/**'],
         },
       ],

@@ -1,6 +1,6 @@
-import type { ComponentProps } from 'react';
-
 import { Badge } from '@/shared/components';
+
+import type { ComponentProps } from 'react';
 
 interface ArticleTagBadgeProps extends ComponentProps<'span'> {
   tag: string;

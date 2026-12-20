@@ -7,9 +7,10 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { stringify } from 'es-toolkit/query-string';
 import { useIntersectionObserver } from 'react-simplikit';
 
-import type { GetPublishedArticleListResponse } from '@/domains/article/services';
 import { ArticleCard } from './article-card';
 import { ArticleCardSkeleton } from './article-card-skeleton';
+
+import type { GetPublishedArticleListResponse } from '@/domains/article/services';
 
 interface ArticleListProps {
   articleListPromise: Promise<GetPublishedArticleListResponse>;

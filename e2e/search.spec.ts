@@ -1,6 +1,6 @@
-import type { Locator, Page } from '@playwright/test';
-
 import { expect, getArticleLinkList, test } from './fixtures';
+
+import type { Locator, Page } from '@playwright/test';
 
 const openSearchDialog = async (page: Page, useShortcut = false): Promise<Locator> => {
   const dialog = page.getByRole('dialog', {

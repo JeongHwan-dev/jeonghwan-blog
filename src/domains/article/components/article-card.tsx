@@ -1,10 +1,10 @@
-import type { ComponentProps } from 'react';
-
-import type { Article } from '@/domains/article/services';
 import { cn, formatDate } from '@/shared/utils';
 import { ArticleCardLayout } from './article-card-layout';
 import { ArticleTagBadge } from './article-tag-badge';
 import { ArticleThumbnail } from './article-thumbnail';
+
+import type { ComponentProps } from 'react';
+import type { Article } from '@/domains/article/services';
 
 interface ArticleCardProps
   extends Omit<ComponentProps<'div'>, 'title'>, Omit<Article, 'id' | 'slug'> {

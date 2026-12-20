@@ -1,6 +1,6 @@
-import type { MetadataRoute } from 'next';
-
 import { BLOG } from '@/shared/constants';
+
+import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

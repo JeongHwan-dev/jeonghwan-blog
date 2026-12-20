@@ -1,7 +1,7 @@
-import type { ComponentProps } from 'react';
-
 import { Skeleton, SkeletonText } from '@/shared/components';
 import { ArticleCardLayout } from './article-card-layout';
+
+import type { ComponentProps } from 'react';
 
 type ArticleCardSkeletonProps = ComponentProps<'div'>;
 
