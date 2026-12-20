@@ -5,13 +5,7 @@ import { TALK_LIST } from '@/domains/author/constants';
 import sitemap from './sitemap';
 
 vi.mock('@/domains/article/services', () => ({
-  getArticleTagFilterList: vi.fn(async () => [
-    {
-      count: 2,
-      id: 'all',
-      name: '전체',
-      slug: '',
-    },
+  getArticleTagList: vi.fn(async () => [
     {
       count: 1,
       id: 'Code Review',
@@ -69,7 +63,7 @@ describe('sitemap', () => {
     }
   });
 
-  it('"전체"를 뺀 태그마다 태그 페이지를 주소용 이름으로 포함해요', async () => {
+  it('태그마다 태그 페이지를 주소용 이름으로 포함해요', async () => {
     const urlList = (await sitemap()).map(({ url }) => url);
 
     expect(urlList.filter((url) => url.includes('/tags/'))).toEqual([

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { type KeyboardEvent, type ReactNode, useId, useState } from 'react';
+import { type KeyboardEvent, useId, useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 import { escapeRegExp } from 'es-toolkit';
@@ -35,21 +35,16 @@ const matchesKeyword = ({ description = '', tagList = [], title }: Article, keyw
   [title, description, ...tagList].some((text) => text.toLowerCase().includes(keyword));
 
 function HighlightedText({ keyword, text }: HighlightedTextProps) {
-  const nodeList: ReactNode[] = [];
-  let cursor = 0;
-
-  for (const match of text.matchAll(new RegExp(escapeRegExp(keyword), 'gi'))) {
-    nodeList.push(
-      text.slice(cursor, match.index),
-      <mark key={match.index} className="text-link bg-transparent underline underline-offset-2">
-        {match[0]}
-      </mark>,
-    );
-
-    cursor = match.index + match[0].length;
-  }
-
-  return [...nodeList, text.slice(cursor)];
+  return text.split(new RegExp(`(${escapeRegExp(keyword)})`, 'gi')).map((part, index) =>
+    index % 2 === 1 ? (
+      // oxlint-disable-next-line react/no-array-index-key
+      <mark key={index} className="text-link bg-transparent underline underline-offset-2">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
 }
 
 function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {

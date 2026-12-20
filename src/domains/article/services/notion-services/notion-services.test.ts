@@ -460,6 +460,38 @@ describe('notion-services', () => {
     });
   });
 
+  describe('getArticleTagList', () => {
+    it('"전체" 없이 태그만 이름순으로 돌려줘요', async () => {
+      mockPublishedPageList([
+        createPage({
+          id: 'a',
+          tagList: ['React', 'CSS'],
+        }),
+        createPage({
+          id: 'b',
+          tagList: ['React'],
+        }),
+      ]);
+
+      const { getArticleTagList } = await importServices();
+
+      expect(await getArticleTagList()).toEqual([
+        {
+          count: 1,
+          id: 'CSS',
+          name: 'CSS',
+          slug: 'css',
+        },
+        {
+          count: 2,
+          id: 'React',
+          name: 'React',
+          slug: 'react',
+        },
+      ]);
+    });
+  });
+
   describe('getArticleBySlug', () => {
     it('글이 있으면 글 정보와 마크다운을 돌려줘요', async () => {
       mockPublishedPageList([

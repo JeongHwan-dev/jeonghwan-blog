@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { getArticleTagFilterList, getPublishedArticleList } from '@/domains/article/services';
+import { getArticleTagList, getPublishedArticleList } from '@/domains/article/services';
 import { TALK_LIST } from '@/domains/author/constants';
 import { SITE_URL } from '@/shared/constants';
 
@@ -40,15 +40,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE_URL}/talks/${slug}`,
   }));
 
-  const tagFilterList = await getArticleTagFilterList();
+  const tagList = await getArticleTagList();
 
-  const tagPages = tagFilterList
-    .filter(({ id }) => id !== 'all')
-    .map(({ slug }) => ({
-      changeFrequency: 'weekly' as const,
-      priority: 0.5,
-      url: `${SITE_URL}/tags/${encodeURIComponent(slug)}`,
-    }));
+  const tagPages = tagList.map(({ slug }) => ({
+    changeFrequency: 'weekly' as const,
+    priority: 0.5,
+    url: `${SITE_URL}/tags/${encodeURIComponent(slug)}`,
+  }));
 
   return [...staticPages, ...talkPages, ...tagPages, ...blogPosts];
 }

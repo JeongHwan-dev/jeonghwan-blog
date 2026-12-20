@@ -2,7 +2,7 @@ import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 
 import { Client, type PageObjectResponse, type RichTextItemResponse } from '@notionhq/client';
-import { countBy, trim } from 'es-toolkit';
+import { countBy, identity, trim } from 'es-toolkit';
 import { NotionToMarkdown } from 'notion-to-md';
 
 import { fetchWithRetry, NOTION_REQUEST_TIMEOUT_MS } from './fetch-with-retry';
@@ -176,31 +176,34 @@ export const getArticleBySlug = cache(async (slug: string): Promise<ArticleWithM
 const getTagSlug = (name: string): string =>
   trim(name.toLowerCase().replaceAll(/[^\p{L}\p{N}]+/gu, '-'), '-');
 
+const createTagList = (articleList: Article[]): ArticleTagFilterItem[] =>
+  Object.entries(
+    countBy(
+      articleList.flatMap(({ tagList }) => tagList ?? []),
+      identity,
+    ),
+  )
+    .map(([name, count]) => ({
+      count,
+      id: name,
+      name,
+      slug: getTagSlug(name),
+    }))
+    .toSorted((a, b) => a.name.localeCompare(b.name));
+
+export const getArticleTagList = async (): Promise<ArticleTagFilterItem[]> =>
+  createTagList(await getAllPublishedArticleList());
+
 export const getArticleTagFilterList = async (): Promise<ArticleTagFilterItem[]> => {
-  const { articleList } = await getPublishedArticleList({
-    pageSize: Number.POSITIVE_INFINITY,
-  });
+  const articleList = await getAllPublishedArticleList();
 
-  const tagCount = countBy(
-    articleList.flatMap(({ tagList }) => tagList ?? []),
-    (tag) => tag,
-  );
-
-  const allTagFilterItem: ArticleTagFilterItem = {
-    count: articleList.length,
-    id: 'all',
-    name: ALL_TAG_NAME,
-    slug: '',
-  };
-
-  const tagFilterList: ArticleTagFilterItem[] = Object.entries(tagCount).map(([name, count]) => ({
-    count,
-    id: name,
-    name,
-    slug: getTagSlug(name),
-  }));
-
-  const sortedTagFilterList = tagFilterList.toSorted((a, b) => a.name.localeCompare(b.name));
-
-  return [allTagFilterItem, ...sortedTagFilterList];
+  return [
+    {
+      count: articleList.length,
+      id: 'all',
+      name: ALL_TAG_NAME,
+      slug: '',
+    },
+    ...createTagList(articleList),
+  ];
 };
