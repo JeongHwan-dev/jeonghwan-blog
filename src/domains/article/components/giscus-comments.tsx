@@ -1,9 +1,8 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
-
 import Giscus from '@giscus/react';
 import { useTheme } from 'next-themes';
+import { useIsClient } from 'react-simplikit';
 
 const GISCUS_REPOSITORY = process.env.NEXT_PUBLIC_GISCUS_REPOSITORY;
 
@@ -17,16 +16,10 @@ const isGiscusConfigInvalid =
   GISCUS_REPOSITORY_ID === undefined ||
   GISCUS_CATEGORY_ID === undefined;
 
-const subscribe = () => () => {};
-
 function GiscusComments() {
   const { resolvedTheme } = useTheme();
 
-  const isClient = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
+  const isClient = useIsClient();
 
   if (isGiscusConfigInvalid || !isClient) {
     return null;

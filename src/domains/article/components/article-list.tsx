@@ -51,16 +51,14 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
     queryKey: ['GET_ARTICLE_LIST', tag, excludeFeatured],
   });
 
-  const lastItemRef = useIntersectionObserver<HTMLLIElement>(
-    ({ isIntersecting }) => {
+  const lastItemRef = useIntersectionObserver<HTMLLIElement>({
+    onIntersect: ({ isIntersecting }) => {
       if (isIntersecting && hasNextPage && !isFetchingNextPage) {
         void fetchNextPage();
       }
     },
-    {
-      threshold: 0.1,
-    },
-  );
+    threshold: 0.1,
+  });
 
   const articleList = data?.pages.flatMap((page) => page.articleList) ?? [];
 
