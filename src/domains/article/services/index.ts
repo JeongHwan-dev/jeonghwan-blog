@@ -2,6 +2,7 @@ export {
   ALL_TAG_NAME,
   getArticleBySlug,
   getArticleTagFilterList,
+  getArticleTagList,
   getFeaturedArticle,
   getPublishedArticleList,
 } from './notion-services/notion-services';

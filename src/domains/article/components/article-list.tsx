@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { use } from 'react';
 
 import { useInfiniteQuery } from '@tanstack/react-query';
+import { stringify } from 'es-toolkit/query-string';
 import { useIntersectionObserver } from 'react-simplikit';
 
 import type { GetPublishedArticleListResponse } from '@/domains/article/services';
@@ -24,21 +25,13 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
   const initialData = use(articleListPromise);
 
   const fetchArticleList = async ({ pageParam }: FetchArticleListProps) => {
-    const params = new URLSearchParams();
-
-    if (tag !== undefined) {
-      params.set('tag', tag);
-    }
-
-    if (excludeFeatured) {
-      params.set('excludeFeatured', 'true');
-    }
-
-    if (pageParam !== undefined) {
-      params.set('startCursor', pageParam);
-    }
-
-    const response = await fetch(`/api/articles?${params.toString()}`);
+    const response = await fetch(
+      `/api/articles${stringify({
+        tag,
+        excludeFeatured: excludeFeatured || undefined,
+        startCursor: pageParam,
+      })}`,
+    );
 
     if (!response.ok) {
       throw new Error('Failed to fetch article list');

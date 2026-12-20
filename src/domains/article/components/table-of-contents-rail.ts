@@ -1,3 +1,5 @@
+import { range, sumBy, windowed } from 'es-toolkit';
+
 import type { ActiveRange, TableOfContentsItem } from './use-table-of-contents';
 
 interface Point {
@@ -57,29 +59,22 @@ function getCurve(fromX: number, toX: number, startY: number): Curve {
   ];
 }
 
-function getCurvePoint([start, startHandle, endHandle, end]: Curve, t: number): Point {
+function getCurvePoint(curve: Curve, t: number): Point {
   const u = 1 - t;
   const weightList = [u ** 3, 3 * u ** 2 * t, 3 * u * t ** 2, t ** 3];
-  const pointList = [start, startHandle, endHandle, end];
 
   return {
-    x: pointList.reduce((sum, { x }, index) => sum + x * weightList[index], 0),
-    y: pointList.reduce((sum, { y }, index) => sum + y * weightList[index], 0),
+    x: sumBy(curve, ({ x }, index) => x * weightList[index]),
+    y: sumBy(curve, ({ y }, index) => y * weightList[index]),
   };
 }
 
 function getCurveLength(curve: Curve) {
-  let length = 0;
-  let previous = curve[0];
+  const pointList = range(RAIL_CURVE_SAMPLE_COUNT + 1).map((step) =>
+    getCurvePoint(curve, step / RAIL_CURVE_SAMPLE_COUNT),
+  );
 
-  for (let step = 1; step <= RAIL_CURVE_SAMPLE_COUNT; step++) {
-    const point = getCurvePoint(curve, step / RAIL_CURVE_SAMPLE_COUNT);
-
-    length += Math.hypot(point.x - previous.x, point.y - previous.y);
-    previous = point;
-  }
-
-  return length;
+  return sumBy(windowed(pointList, 2), ([from, to]) => Math.hypot(to.x - from.x, to.y - from.y));
 }
 
 function getRail(itemList: TableOfContentsItem[]) {

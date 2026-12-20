@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 import { ArticleList, ArticleListSkeleton, TagFilter } from '@/domains/article/components';
 import {
   ALL_TAG_NAME,
-  getArticleTagFilterList,
+  getArticleTagList,
   getPublishedArticleList,
 } from '@/domains/article/services';
 
@@ -16,19 +16,17 @@ interface TagPageProps {
 export const revalidate = 3600;
 
 const findTagBySlug = async (slug: string) => {
-  const tagFilterList = await getArticleTagFilterList();
+  const tagList = await getArticleTagList();
 
-  return tagFilterList.find((tag) => tag.id !== 'all' && tag.slug === slug);
+  return tagList.find((tag) => tag.slug === slug);
 };
 
 export async function generateStaticParams(): Promise<{ tag: string }[]> {
-  const tagFilterList = await getArticleTagFilterList();
+  const tagList = await getArticleTagList();
 
-  return tagFilterList
-    .filter(({ id }) => id !== 'all')
-    .map(({ slug }) => ({
-      tag: slug,
-    }));
+  return tagList.map(({ slug }) => ({
+    tag: slug,
+  }));
 }
 
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
