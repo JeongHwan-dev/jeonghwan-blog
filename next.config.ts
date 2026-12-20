@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
       source: '/',
     },
   ],
+  reactCompiler: true,
   staticPageGenerationTimeout: 600,
   turbopack: {
     rules: {

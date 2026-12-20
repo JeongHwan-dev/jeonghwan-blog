@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import type { Toc } from '@stefanprobst/rehype-extract-toc';
 
@@ -63,7 +63,7 @@ function getVisibleRange(itemList: TableOfContentsItem[]) {
 }
 
 function useTableOfContents(toc: Toc) {
-  const itemList = useMemo(() => flattenToc(toc), [toc]);
+  const itemList = flattenToc(toc);
   const [activeRange, setActiveRange] = useState<ActiveRange | null>(null);
 
   useEffect(() => {

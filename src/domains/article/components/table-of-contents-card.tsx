@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 
 import type { Toc } from '@stefanprobst/rehype-extract-toc';
 import { TextAlignStart } from 'lucide-react';
@@ -36,7 +36,7 @@ interface TableOfContentsNavProps {
 const BAR_WIDTH_CLASS_NAME_LIST = ['w-4', 'w-3', 'w-2'];
 
 function TableOfContentsNav({ activeRange, itemList, onItemClick }: TableOfContentsNavProps) {
-  const { height, offsetList, path, width } = useMemo(() => getRail(itemList), [itemList]);
+  const { height, offsetList, path, width } = getRail(itemList);
   const activeTop = activeRange === null ? 0 : getRailTop(activeRange.first);
   const activeBottom = activeRange === null ? 0 : getRailBottom(activeRange.last);
   const dotDistance = getDotDistance(activeRange, offsetList);
