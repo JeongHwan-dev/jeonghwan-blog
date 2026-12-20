@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.1
+
+### Patch Changes
+
+- [#278](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/278) [`470a156`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/470a15682d58fff55fae88904aed563793571c9a) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(config): React Compiler 적용
+
 ## 1.12.0
 
 ### Minor Changes
