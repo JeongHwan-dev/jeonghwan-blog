@@ -2,7 +2,7 @@ import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 
 import { Client, type PageObjectResponse, type RichTextItemResponse } from '@notionhq/client';
-import { countBy, intersection, trim } from 'es-toolkit';
+import { countBy, trim } from 'es-toolkit';
 import { NotionToMarkdown } from 'notion-to-md';
 
 import { fetchWithRetry, NOTION_REQUEST_TIMEOUT_MS } from './fetch-with-retry';
@@ -160,18 +160,6 @@ export const getArticleBySlug = cache(async (slug: string): Promise<ArticleWithM
     markdown: parent,
   };
 });
-
-export const getRelatedArticleList = async (slug: string, limit = 3): Promise<Article[]> => {
-  const allArticleList = await getAllPublishedArticleList();
-  const currentTagList = allArticleList.find((article) => article.slug === slug)?.tagList ?? [];
-  const getSharedTagCount = ({ tagList = [] }: Article) =>
-    intersection(tagList, currentTagList).length;
-
-  return allArticleList
-    .filter((article) => article.slug !== slug)
-    .toSorted((a, b) => getSharedTagCount(b) - getSharedTagCount(a))
-    .slice(0, limit);
-};
 
 const getTagSlug = (name: string): string =>
   trim(name.toLowerCase().replaceAll(/[^\p{L}\p{N}]+/gu, '-'), '-');

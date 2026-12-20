@@ -101,24 +101,6 @@ test.describe('글 상세', () => {
     await expect(figure.getByRole('button', { name: '코드 복사하기' })).toBeVisible();
   });
 
-  test('글 하단의 관련 글을 누르면 그 글로 이동해요', async ({ page }) => {
-    const [href] = await getArticleHrefList(page);
-
-    await page.goto(href);
-
-    const relatedLink = page
-      .getByRole('region', { name: '함께 읽으면 좋은 글' })
-      .getByRole('link')
-      .first();
-    const relatedHref = (await relatedLink.getAttribute('href')) ?? '';
-
-    expect(relatedHref).not.toBe(href);
-
-    await relatedLink.click();
-
-    await expect(page).toHaveURL(relatedHref);
-  });
-
   test('없는 글 주소는 404 페이지를 보여줘요', async ({ page }) => {
     const response = await page.goto('/articles/this-article-does-not-exist');
 

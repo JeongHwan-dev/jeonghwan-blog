@@ -9,7 +9,6 @@ export { renderArticleMDX } from './custom-mdx';
 export { FeaturedArticle } from './featured-article';
 export { FeaturedArticleSkeleton } from './featured-article-skeleton';
 export { GiscusComments } from './giscus-comments';
-export { RelatedArticleList } from './related-article-list';
 export { TableOfContents } from './table-of-contents-card';
 export { TagFilter } from './tag-filter';
 export { YouTubePlayer } from './youtube-player';
