@@ -10,6 +10,9 @@ const TITLE = '오프라인이에요';
 const DESCRIPTION = '인터넷에 연결되면 다시 시도해 주세요';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: null,
+  },
   description: DESCRIPTION,
   robots: {
     follow: false,

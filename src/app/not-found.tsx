@@ -10,6 +10,9 @@ const TITLE = '페이지를 찾지 못했어요';
 const DESCRIPTION = '페이지 주소가 정확한지 확인해 주세요';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: null,
+  },
   description: DESCRIPTION,
   robots: {
     follow: false,
