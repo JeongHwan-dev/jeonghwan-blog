@@ -13,8 +13,8 @@ function ThemeProvider({ children, ...props }: ThemeProviderProps) {
       defaultTheme="system"
       disableTransitionOnChange
       enableSystem
-      // react-doctor-disable-next-line react-doctor/no-hydration-branch-on-browser-global
       scriptProps={
+        // react-doctor-disable-next-line react-doctor/no-hydration-branch-on-browser-global
         typeof window === 'undefined'
           ? undefined
           : {
