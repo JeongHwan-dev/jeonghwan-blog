@@ -121,6 +121,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         <article>
           <script
             type="application/ld+json"
+            // react-doctor-disable-next-line react-doctor/unsafe-json-in-html
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(jsonLd).replaceAll('<', '\\u003c'),
             }}
