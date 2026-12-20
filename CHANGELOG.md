@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.12.2
+
+### Patch Changes
+
+- [#286](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/286) [`dcbdf77`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/dcbdf7706114a9ac305bf4cd08447fceee487f94) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - build(deps): Dependabot 보안 알림 대응
+  
+  lockfile의 전이 의존성을 패치 버전으로 갱신했어요(fast-uri, js-yaml, svgo, browserslist, babel, semver, source-map-js, ws).
+  부모가 취약 버전으로 범위를 묶은 css-what과 postcss-selector-parser는 overrides로 올렸어요.
+
+- [#287](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/287) [`39be8b3`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/39be8b370c8fd1874102fe51420e349bb64985db) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - build(deps): 의존성 업데이트
+  
+  next 16.5, TanStack Query 5.108, lucide-react 1.94 등 직접 의존성을 최신 minor·patch로 올렸어요.
+  next-mdx-remote-client 3, @changesets/changelog-github 2로 메이저 업데이트했고, Vite+는 1.11.1로 맞췄어요.
+
+- [#282](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/282) [`43cba64`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/43cba645878efeaf040bb02818cff23a92fe150e) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(article): 곡선 계산·검색어 강조·태그 목록에 es-toolkit과 함수형 적용
+  
+  누적 변수를 바꿔 가던 루프를 sumBy·range·windowed, split, stringify로 바꿨어요.
+  "전체" 없는 getArticleTagList를 내보내 쓰는 쪽의 id !== 'all' 조건을 없앴어요.
+
+- [#284](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/284) [`cfdf395`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/cfdf395cbbcd5e0ca79047a81244ba190c79b04b) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - chore(deps,article): react-simplikit 1.0 업데이트와 댓글 가드에 useIsClient 적용
+  
+  useIntersectionObserver를 옵션 객체 하나로 받는 v1 시그니처에 맞췄어요.
+  v2에서 없어질 useDebounce를 useDebouncedCallback으로 바꿨어요.
+  댓글의 useSyncExternalStore 클라이언트 가드를 useIsClient로 바꿨어요.
+
 ## 1.12.1
 
 ### Patch Changes
