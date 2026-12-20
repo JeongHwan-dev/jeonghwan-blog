@@ -1,11 +1,13 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 
 import { useControlledState, useRefEffect } from 'react-simplikit';
 
 import { requestIdle } from '@/shared/utils';
+
+import type { ReactNode } from 'react';
 
 const DrawerSheet = dynamic(() => import('./drawer').then((module) => module.DrawerSheet), {
   ssr: false,

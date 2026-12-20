@@ -1,6 +1,6 @@
-import type { ComponentProps, ReactNode } from 'react';
-
 import { cn } from '@/shared/utils';
+
+import type { ComponentProps, ReactNode } from 'react';
 
 interface ArticleCardLayoutProps extends ComponentProps<'div'> {
   thumbnail?: ReactNode;

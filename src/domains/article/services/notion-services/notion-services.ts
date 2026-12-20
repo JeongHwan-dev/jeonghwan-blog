@@ -1,11 +1,13 @@
 import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 
-import { Client, type PageObjectResponse, type RichTextItemResponse } from '@notionhq/client';
+import { Client } from '@notionhq/client';
 import { countBy, identity, trim } from 'es-toolkit';
 import { NotionToMarkdown } from 'notion-to-md';
 
 import { fetchWithRetry, NOTION_REQUEST_TIMEOUT_MS } from './fetch-with-retry';
+
+import type { PageObjectResponse, RichTextItemResponse } from '@notionhq/client';
 import type {
   Article,
   ArticleTagFilterItem,

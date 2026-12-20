@@ -1,10 +1,11 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { ArticleCard } from '@/domains/article/components';
 import { getTalkThumbnailUrl, TALK_LIST } from '@/domains/author/constants';
 import { PROFILE } from '@/shared/constants';
 import { cn } from '@/shared/utils';
+
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   alternates: {

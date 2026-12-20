@@ -1,11 +1,13 @@
 'use client';
 
-import { type MouseEvent, useState } from 'react';
+import { useState } from 'react';
 
 import { Check, Clipboard } from 'lucide-react';
 import { useDebouncedCallback } from 'react-simplikit';
 
 import { Button } from '@/shared/components';
+
+import type { MouseEvent } from 'react';
 
 const COPIED_DURATION = 1500;
 

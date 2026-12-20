@@ -1,9 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import type { Toc } from '@stefanprobst/rehype-extract-toc';
 import { TextAlignStart } from 'lucide-react';
 
 import { buttonVariants, LazyDrawer } from '@/shared/components';
@@ -16,12 +15,11 @@ import {
   getTextIndent,
   ROW_HEIGHT,
 } from './table-of-contents-rail';
-import {
-  type ActiveRange,
-  isInRange,
-  type TableOfContentsItem,
-  useTableOfContents,
-} from './use-table-of-contents';
+import { isInRange, useTableOfContents } from './use-table-of-contents';
+
+import type { MouseEvent } from 'react';
+import type { Toc } from '@stefanprobst/rehype-extract-toc';
+import type { ActiveRange, TableOfContentsItem } from './use-table-of-contents';
 
 interface TableOfContentsProps {
   itemList: Toc;

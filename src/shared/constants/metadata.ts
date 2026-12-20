@@ -1,6 +1,6 @@
-import type { Metadata, Viewport } from 'next';
-
 import { PROFILE } from './profile';
+
+import type { Metadata, Viewport } from 'next';
 
 export const BLOG = {
   description:

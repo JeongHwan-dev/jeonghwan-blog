@@ -1,11 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { type ComponentProps, useState } from 'react';
+import { useState } from 'react';
 
 import { Play } from 'lucide-react';
 
 import { cn } from '@/shared/utils';
+
+import type { ComponentProps } from 'react';
 
 interface YouTubePlayerProps extends ComponentProps<'div'> {
   priority?: boolean;

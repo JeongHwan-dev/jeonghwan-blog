@@ -1,8 +1,8 @@
-import type { MetadataRoute } from 'next';
-
 import { getArticleTagList, getPublishedArticleList } from '@/domains/article/services';
 import { TALK_LIST } from '@/domains/author/constants';
 import { SITE_URL } from '@/shared/constants';
+
+import type { MetadataRoute } from 'next';
 
 export const revalidate = 3600;
 

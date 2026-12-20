@@ -3,8 +3,9 @@ import { Suspense } from 'react';
 import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vite-plus/test';
 
-import type { ArticleTagFilterItem } from '@/domains/article/services';
 import { TagFilterList } from './tag-filter-list';
+
+import type { ArticleTagFilterItem } from '@/domains/article/services';
 
 const TAG_FILTER_LIST: ArticleTagFilterItem[] = [
   {

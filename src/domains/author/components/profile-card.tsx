@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import type { ElementType } from 'react';
 
 import { Mail } from 'lucide-react';
 
@@ -7,6 +6,8 @@ import GithubIcon from '#/svgs/icon-github.svg';
 import LinkedinIcon from '#/svgs/icon-linkedin.svg';
 import { AuthorAvatar, Button } from '@/shared/components';
 import { PROFILE } from '@/shared/constants';
+
+import type { ElementType } from 'react';
 
 type SocialLinkType = 'email' | 'externalLink';
 

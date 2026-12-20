@@ -1,9 +1,10 @@
-import type { ComponentProps } from 'react';
-
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 
 import AuthorAvatarSvg from '#/svgs/img-jeonghwan-avatar.svg';
 import { cn } from '@/shared/utils';
+
+import type { ComponentProps } from 'react';
+import type { VariantProps } from 'class-variance-authority';
 
 const authorAvatarVariants = cva('', {
   defaultVariants: {
