@@ -31,13 +31,70 @@ export default defineConfig({
       'node',
       'oxc',
     ],
-    jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    jsPlugins: [
+      {
+        name: 'vite-plus',
+        specifier: 'vite-plus/oxlint-plugin',
+      },
+      {
+        name: '@stylistic',
+        specifier: '@stylistic/eslint-plugin',
+      },
+    ],
     categories: {
       correctness: 'error',
       suspicious: 'warn',
       perf: 'warn',
     },
     rules: {
+      '@stylistic/padding-line-between-statements': [
+        'error',
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: ['if', 'for', 'while', 'do', 'switch', 'try', 'throw', 'return'],
+        },
+        {
+          blankLine: 'always',
+          prev: 'block-like',
+          next: '*',
+        },
+        {
+          blankLine: 'always',
+          prev: [
+            'multiline-const',
+            'multiline-let',
+            'multiline-expression',
+            'class',
+            'interface',
+            'type',
+          ],
+          next: '*',
+        },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'multiline-const',
+            'multiline-let',
+            'multiline-expression',
+            'class',
+            'interface',
+            'type',
+            'function',
+          ],
+        },
+      ],
+      '@stylistic/object-curly-newline': [
+        'error',
+        {
+          ObjectExpression: {
+            minProperties: 1,
+          },
+        },
+      ],
+      curly: ['error', 'all'],
+      'import/newline-after-import': 'error',
       'eslint/no-underscore-dangle': 'off',
       'import/no-unassigned-import': 'off',
       'react/react-in-jsx-scope': 'off',
