@@ -7,6 +7,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { stringify } from 'es-toolkit/query-string';
 import { useIntersectionObserver } from 'react-simplikit';
 
+import { Button } from '@/shared/components';
 import { ArticleCard } from './article-card';
 import { ArticleCardSkeleton } from './article-card-skeleton';
 
@@ -41,16 +42,17 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
     return response.json();
   };
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery({
-    getNextPageParam: ({ nextCursor }) => nextCursor,
-    initialData: {
-      pageParams: [undefined],
-      pages: [initialData],
-    },
-    initialPageParam: undefined,
-    queryFn: fetchArticleList,
-    queryKey: ['GET_ARTICLE_LIST', tag, excludeFeatured],
-  });
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError } =
+    useInfiniteQuery({
+      getNextPageParam: ({ nextCursor }) => nextCursor,
+      initialData: {
+        pageParams: [undefined],
+        pages: [initialData],
+      },
+      initialPageParam: undefined,
+      queryFn: fetchArticleList,
+      queryKey: ['GET_ARTICLE_LIST', tag, excludeFeatured],
+    });
 
   const lastItemRef = useIntersectionObserver<HTMLLIElement>({
     onIntersect: ({ isIntersecting }) => {
@@ -69,7 +71,9 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
         {articleList.map(
           ({ date, description, id, slug, tagList, thumbnailImageUrl, title }, index) => {
             const isLastItem = index === articleList.length - 1;
-            const shouldObserve = isLastItem && hasNextPage && !isFetchingNextPage;
+
+            const shouldObserve =
+              isLastItem && hasNextPage && !isFetchingNextPage && !isFetchNextPageError;
 
             return (
               <li key={id} ref={shouldObserve ? lastItemRef : undefined}>
@@ -103,6 +107,16 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
             ),
           )}
       </ul>
+      {isFetchNextPageError && !isFetchingNextPage && (
+        <div className="flex flex-col items-center gap-3 py-8">
+          <p role="alert" className="text-muted-foreground text-sm">
+            다음 글을 불러오지 못했어요
+          </p>
+          <Button variant="outline" onClick={() => void fetchNextPage()}>
+            다시 시도
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
