@@ -73,4 +73,22 @@ test.describe('발표', () => {
 
     expect(response?.status()).toBe(404);
   });
+
+  test('발표 상세의 canonical은 홈이 아니라 자기 주소예요', async ({ page }) => {
+    await page.goto('/talks');
+
+    const href =
+      (await page
+        .getByRole('link', {
+          name: /발표 보기$/,
+        })
+        .first()
+        .getAttribute('href')) ?? '';
+
+    await page.goto(href);
+
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+
+    expect(new URL(canonical ?? '').pathname).toBe(href);
+  });
 });

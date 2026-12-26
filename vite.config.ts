@@ -5,12 +5,37 @@ import { defineConfig } from 'vite-plus';
 
 const isCI = process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true';
 
+const svgComponentStub = {
+  enforce: 'pre' as const,
+  load: (id: string) =>
+    id.endsWith('.svg')
+      ? `import { createElement } from 'react';
+         export default (props) => createElement('svg', props);`
+      : undefined,
+  name: 'svg-component-stub',
+};
+
 export default defineConfig({
-  plugins: [react()],
+  css: {
+    postcss: {},
+  },
+  plugins: [svgComponentStub, react()],
   resolve: {
     tsconfigPaths: true,
   },
   test: {
+    coverage: {
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.d.ts', 'src/test/**'],
+      include: ['src/**/*.{ts,tsx}'],
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      thresholds: {
+        branches: 100,
+        functions: 100,
+        lines: 100,
+        statements: 100,
+      },
+    },
     env: {
       NEXT_PUBLIC_SITE_URL: 'https://blog.example.com',
     },

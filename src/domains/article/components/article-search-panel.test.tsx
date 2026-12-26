@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
@@ -178,5 +178,93 @@ describe('ArticleSearchPanel', () => {
     await userEvent.type(getInput(), 'react');
 
     expect(await screen.findByText('글 목록을 불러오지 못했어요')).toBeInTheDocument();
+  });
+
+  it('한글을 조합하는 중에 누른 Enter로는 이동하지 않아요', async () => {
+    renderArticleSearchPanel();
+
+    await userEvent.type(getInput(), '이름');
+
+    await screen.findByRole('list', {
+      name: '검색 결과',
+    });
+
+    fireEvent.keyDown(getInput(), {
+      isComposing: true,
+      key: 'Enter',
+    });
+
+    expect(pushMock).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(getInput(), {
+      key: 'Enter',
+    });
+
+    expect(pushMock).toHaveBeenCalledWith('/articles/naming');
+  });
+
+  it('정규식 특수문자도 글자 그대로 찾아 강조해요', async () => {
+    fetchMock.mockResolvedValue(
+      Response.json({
+        articleList: [
+          {
+            id: 'article-3',
+            slug: 'cpp',
+            title: 'C++ 시작하기',
+          },
+        ],
+        nextCursor: null,
+      }),
+    );
+
+    renderArticleSearchPanel();
+
+    await userEvent.type(getInput(), 'c++');
+
+    await screen.findByRole('list', {
+      name: '검색 결과',
+    });
+
+    expect([...document.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['C++']);
+  });
+
+  it('검색어를 바꾸면 첫 결과를 다시 골라요', async () => {
+    renderArticleSearchPanel();
+
+    await userEvent.type(getInput(), 'e');
+
+    await screen.findByRole('list', {
+      name: '검색 결과',
+    });
+
+    await userEvent.keyboard('{ArrowDown}');
+    expect(getActiveHrefList()).toEqual(['/articles/naming']);
+
+    await userEvent.type(getInput(), 'a');
+    expect(getActiveHrefList()).toEqual(['/articles/react-server-components']);
+  });
+
+  it('목록을 불러오는 동안 안내 문구를 보여 줘요', async () => {
+    fetchMock.mockReturnValue(Promise.withResolvers<Response>().promise);
+
+    renderArticleSearchPanel();
+
+    await userEvent.type(getInput(), 'react');
+
+    expect(screen.getByText('글 목록을 불러오고 있어요')).toBeInTheDocument();
+  });
+
+  it('포인터를 올린 글을 골라요', async () => {
+    renderArticleSearchPanel();
+
+    await userEvent.type(getInput(), 'e');
+
+    await screen.findByRole('list', {
+      name: '검색 결과',
+    });
+
+    fireEvent.pointerMove(screen.getAllByRole('link')[1]);
+
+    expect(getActiveHrefList()).toEqual(['/articles/naming']);
   });
 });
