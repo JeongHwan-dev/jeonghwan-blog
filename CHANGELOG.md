@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.12.3
+
+### Patch Changes
+
+- [#310](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/310) [`b37d37e`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/b37d37e5d09dbed7217db0d3101c9c79706ec447) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(article): 다음 글을 불러오지 못하면 요청을 반복하지 않도록 수정
+  
+  요청이 실패하면 자동 요청을 멈추고 "다시 시도" 버튼을 보여줘요.
+  E2E에 요청 실패, 뒤로 가기, 브라우저 오류 검사를 추가했어요.
+
 ## 1.12.2
 
 ### Patch Changes
