@@ -199,7 +199,7 @@ importers:
         specifier: ^4.0.1
         version: 4.0.1
       shiki:
-        specifier: ^4.6.1
+        specifier: ^4.8.2
         version: 4.8.2
       tailwind-merge:
         specifier: ^3.7.3
