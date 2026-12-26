@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { ArticleList } from './article-list';
@@ -300,7 +300,7 @@ describe('ArticleList', () => {
     expect(getObservedElementList()).toEqual([]);
   });
 
-  it('다음 페이지를 불러오지 못해도 기존 글을 남기고, 다시 스크롤하면 이어서 불러와요', async () => {
+  it('다음 페이지를 불러오지 못하면 기존 글을 남기고 자동 요청을 멈추고, 다시 시도하면 이어서 불러와요', async () => {
     fetchMock.mockResolvedValueOnce(
       Response.json(
         {
@@ -326,17 +326,23 @@ describe('ArticleList', () => {
 
     await scrollToLastItem();
 
-    await vi.waitFor(() => expect(getObservedElementList()).toHaveLength(1));
+    const retryButton = await screen.findByRole('button', {
+      name: '다시 시도',
+    });
+
+    expect(screen.getByRole('alert')).toHaveTextContent('다음 글을 불러오지 못했어요');
+    expect(getObservedElementList()).toEqual([]);
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(screen.getAllByRole('listitem')).toHaveLength(8);
 
-    await scrollToLastItem();
+    fireEvent.click(retryButton);
 
     await screen.findByRole('link', {
       name: '글 9 글 읽기',
     });
 
     expect(getRequestedSearchParams(1).get('startCursor')).toBe('8');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('마지막 항목이 화면 밖에 있으면 요청하지 않아요', async () => {
