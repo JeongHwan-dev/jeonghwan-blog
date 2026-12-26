@@ -5,6 +5,7 @@ allowBuilds:
 
 overrides:
   css-what: ^8.1.0
+  domutils: ^4.1.0
   postcss-selector-parser: ^6.1.5
   tmp: '>=0.2.4'
   undici: '>=6.23.0'
