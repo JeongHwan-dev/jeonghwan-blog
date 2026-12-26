@@ -17,14 +17,14 @@
   },
   "packageRules": [
     {
-      "matchPackageNames": ["@types/node"],
+      "matchPackageNames": ["node", "@types/node"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
     {
-      "matchManagers": ["github-actions"],
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["engines"],
       "matchPackageNames": ["node"],
-      "matchUpdateTypes": ["major"],
       "enabled": false
     },
     {
