@@ -1,11 +1,14 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
-const { pageToMarkdownMock, queryMock, toMarkdownStringMock } = vi.hoisted(() => ({
-  pageToMarkdownMock: vi.fn(),
-  queryMock: vi.fn(),
-  toMarkdownStringMock: vi.fn(),
-}));
+const { pageToMarkdownMock, queryMock, toMarkdownStringMock, unstableCacheMock } = vi.hoisted(
+  () => ({
+    pageToMarkdownMock: vi.fn(),
+    queryMock: vi.fn(),
+    toMarkdownStringMock: vi.fn(),
+    unstableCacheMock: vi.fn((callback: unknown) => callback),
+  }),
+);
 
 vi.mock('@notionhq/client', () => ({
   Client: class {
@@ -23,7 +26,7 @@ vi.mock('notion-to-md', () => ({
 }));
 
 vi.mock('next/cache', () => ({
-  unstable_cache: <T>(callback: T) => callback,
+  unstable_cache: unstableCacheMock,
 }));
 
 interface PageOptions {
@@ -185,6 +188,57 @@ describe('notion-services', () => {
       const { getFeaturedArticle } = await importServices();
 
       expect((await getFeaturedArticle())?.slug).toBe('page-1');
+    });
+
+    it('노션 속성의 타입이 바뀌면 빈 값과 페이지 id로 채워요', async () => {
+      const { id, properties } = createPage({
+        date: '2025-03-01',
+        id: 'page-1',
+        slug: 'hello-world',
+        tagList: ['React'],
+      });
+
+      queryMock.mockResolvedValue({
+        next_cursor: null,
+        results: [
+          {
+            id,
+            properties: Object.fromEntries(
+              Object.keys(properties).map((name) => [
+                name,
+                {
+                  type: 'checkbox',
+                },
+              ]),
+            ),
+          },
+        ],
+      });
+
+      const { getFeaturedArticle } = await importServices();
+
+      expect(await getFeaturedArticle()).toEqual({
+        date: undefined,
+        description: '',
+        id: 'page-1',
+        slug: 'page-1',
+        tagList: [],
+        thumbnailImageUrl: undefined,
+        title: '',
+      });
+    });
+
+    it('제목 내용이 없으면 빈 제목으로 둬요', async () => {
+      const page = createPage({
+        id: 'page-1',
+      });
+
+      Reflect.deleteProperty(page.properties.Title, 'title');
+      mockPublishedPageList([page]);
+
+      const { getFeaturedArticle } = await importServices();
+
+      expect((await getFeaturedArticle())?.title).toBe('');
     });
 
     it('properties가 없는 결과는 건너뛰어요', async () => {
@@ -461,6 +515,31 @@ describe('notion-services', () => {
   });
 
   describe('getArticleTagList', () => {
+    it('캐시에 태그가 없는 글이 있어도 나머지 태그를 집계해요', async () => {
+      unstableCacheMock.mockReturnValueOnce(async () => [
+        {
+          id: 'a',
+          slug: 'a',
+          title: 'A',
+        },
+        {
+          id: 'b',
+          slug: 'b',
+          tagList: ['React'],
+          title: 'B',
+        },
+      ]);
+
+      const { getArticleTagList } = await importServices();
+
+      expect(await getArticleTagList()).toMatchObject([
+        {
+          count: 1,
+          name: 'React',
+        },
+      ]);
+    });
+
     it('"전체" 없이 태그만 이름순으로 돌려줘요', async () => {
       mockPublishedPageList([
         createPage({

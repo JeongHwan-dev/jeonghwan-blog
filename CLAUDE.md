@@ -12,6 +12,7 @@ pnpm exec tsc --noEmit    # 타입 검사
 pnpm knip                 # 쓰지 않는 파일·의존성
 pnpm run doctor           # react-doctor로 React 안티패턴 진단 (pnpm 내장 doctor와 구분하려고 run을 붙여요)
 pnpm test                 # vp test (test:watch로 감시 모드)
+pnpm test:coverage        # 단위 테스트 커버리지 측정 (줄·구문·분기·함수가 100%가 아니면 실패)
 pnpm test:e2e             # playwright test (빌드 후 3100 포트로 띄워 검사, Notion 환경 변수 필요. CI에서는 Build job의 결과물을 받아 써요)
 pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추가
 ```

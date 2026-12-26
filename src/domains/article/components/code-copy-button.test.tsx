@@ -139,4 +139,12 @@ describe('CodeCopyButton', () => {
       }),
     ).toBeInTheDocument();
   });
+
+  it('코드가 없으면 빈 문자열을 써요', async () => {
+    render(<CodeCopyButton />);
+
+    await clickCopyButton();
+
+    expect(writeTextMock).toHaveBeenCalledWith('');
+  });
 });

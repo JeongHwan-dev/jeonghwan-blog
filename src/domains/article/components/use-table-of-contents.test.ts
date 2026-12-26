@@ -210,4 +210,43 @@ describe('useTableOfContents', () => {
       last: 1,
     });
   });
+
+  it('스크롤해도 범위가 그대로면 같은 값을 유지해요', () => {
+    addHeading('a', 100);
+
+    const { result } = renderTableOfContents();
+    const { activeRange } = result.current;
+
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+      vi.runAllTimers();
+    });
+
+    expect(activeRange).not.toBeNull();
+    expect(result.current.activeRange).toBe(activeRange);
+  });
+
+  it('첫 제목은 그대로고 마지막 제목만 화면을 벗어나도 위로 움직인 것으로 봐요', () => {
+    addHeading('a', 100);
+    addHeading('b', 400);
+
+    const { result } = renderTableOfContents();
+
+    document.getElementById('b')!.getBoundingClientRect = () =>
+      ({
+        bottom: 930,
+        top: 900,
+      }) as DOMRect;
+
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+      vi.runAllTimers();
+    });
+
+    expect(result.current.activeRange).toEqual({
+      first: 0,
+      isMovingUp: true,
+      last: 0,
+    });
+  });
 });

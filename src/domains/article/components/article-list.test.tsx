@@ -22,12 +22,12 @@ class IntersectionObserverMock {
     this.elementSet.clear();
   }
 
-  intersect() {
+  intersect(isIntersecting = true) {
     for (const target of this.elementSet) {
       this.callback(
         [
           {
-            isIntersecting: true,
+            isIntersecting,
             target,
           } as IntersectionObserverEntry,
         ],
@@ -297,6 +297,79 @@ describe('ArticleList', () => {
     await scrollToLastItem();
 
     expect(fetchMock).toHaveBeenCalledOnce();
+    expect(getObservedElementList()).toEqual([]);
+  });
+
+  it('다음 페이지를 불러오지 못해도 기존 글을 남기고, 다시 스크롤하면 이어서 불러와요', async () => {
+    fetchMock.mockResolvedValueOnce(
+      Response.json(
+        {
+          message: 'Internal Server Error',
+        },
+        {
+          status: 500,
+        },
+      ),
+    );
+
+    mockNextPage({
+      articleList: createArticleList(8, 2),
+      nextCursor: null,
+    });
+
+    await renderArticleList({
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
+    });
+
+    await scrollToLastItem();
+
+    await vi.waitFor(() => expect(getObservedElementList()).toHaveLength(1));
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(screen.getAllByRole('listitem')).toHaveLength(8);
+
+    await scrollToLastItem();
+
+    await screen.findByRole('link', {
+      name: '글 9 글 읽기',
+    });
+
+    expect(getRequestedSearchParams(1).get('startCursor')).toBe('8');
+  });
+
+  it('마지막 항목이 화면 밖에 있으면 요청하지 않아요', async () => {
+    await renderArticleList({
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
+    });
+
+    await act(async () => {
+      for (const observer of IntersectionObserverMock.instanceList) {
+        observer.intersect(false);
+      }
+    });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('다음 페이지를 불러오는 동안 스켈레톤을 이어서 보여주고 다시 요청하지 않아요', async () => {
+    fetchMock.mockReturnValue(Promise.withResolvers<Response>().promise);
+
+    await renderArticleList({
+      initialData: {
+        articleList: createArticleList(0, 8),
+        nextCursor: '8',
+      },
+    });
+
+    await scrollToLastItem();
+
+    await vi.waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(10));
+    expect(screen.getAllByRole('link')).toHaveLength(8);
     expect(getObservedElementList()).toEqual([]);
   });
 });

@@ -1,20 +1,32 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vite-plus/test';
+import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { ThemeToggleButton } from './theme-toggle-button';
 
-const setThemeMock = vi.fn();
+const { setThemeMock, useThemeMock } = vi.hoisted(() => ({
+  setThemeMock: vi.fn(),
+  useThemeMock: vi.fn(),
+}));
 
 vi.mock('next-themes', () => ({
-  useTheme: () => ({
-    resolvedTheme: 'dark',
-    setTheme: setThemeMock,
-    theme: 'system',
-  }),
+  useTheme: useThemeMock,
 }));
 
 describe('ThemeToggleButton', () => {
-  it('시스템 테마가 다크면 한 번 눌러 라이트로 바꿔요', () => {
+  beforeEach(() => {
+    setThemeMock.mockReset();
+  });
+
+  it.each([
+    ['dark', 'light'],
+    ['light', 'dark'],
+  ])('시스템 테마가 %s면 한 번 눌러 %s로 바꿔요', (resolvedTheme, nextTheme) => {
+    useThemeMock.mockReturnValue({
+      resolvedTheme,
+      setTheme: setThemeMock,
+      theme: 'system',
+    });
+
     render(<ThemeToggleButton />);
 
     fireEvent.click(
@@ -23,6 +35,6 @@ describe('ThemeToggleButton', () => {
       }),
     );
 
-    expect(setThemeMock).toHaveBeenCalledWith('light');
+    expect(setThemeMock).toHaveBeenCalledWith(nextTheme);
   });
 });

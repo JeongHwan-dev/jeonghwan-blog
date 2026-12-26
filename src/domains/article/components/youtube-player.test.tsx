@@ -74,4 +74,12 @@ describe('YouTubePlayer', () => {
     expect(screen.queryByRole('button')).toBeNull();
     expect(getThumbnail(container)).toBeNull();
   });
+
+  it('제목이 없으면 iframe 제목에 영상 id를 써요', async () => {
+    render(<YouTubePlayer videoId="abc123" />);
+
+    await userEvent.click(screen.getByRole('button'));
+
+    expect(screen.getByTitle('YouTube video player: abc123')).toBeInTheDocument();
+  });
 });

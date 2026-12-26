@@ -61,7 +61,7 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
     threshold: 0.1,
   });
 
-  const articleList = data?.pages.flatMap((page) => page.articleList) ?? [];
+  const articleList = data.pages.flatMap((page) => page.articleList);
 
   return (
     <div>

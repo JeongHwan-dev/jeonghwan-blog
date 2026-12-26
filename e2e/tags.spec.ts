@@ -114,4 +114,12 @@ test.describe('태그', () => {
       }),
     ).toBeVisible();
   });
+
+  test('예전 주소 /?tag= 의 태그가 없으면 홈으로 보내요', async ({ page }) => {
+    await page.goto('/?tag=this-tag-does-not-exist');
+
+    const { pathname, search } = new URL(page.url());
+
+    expect(pathname + search).toBe('/');
+  });
 });

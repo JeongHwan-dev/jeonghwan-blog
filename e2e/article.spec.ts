@@ -143,4 +143,26 @@ test.describe('글 상세', () => {
       }),
     ).toHaveAttribute('href', '/');
   });
+
+  test('글 상세의 canonical은 홈이 아니라 자기 주소예요', async ({ page }) => {
+    const [href] = await getArticleHrefList(page);
+
+    await page.goto(href);
+
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+
+    expect(new URL(canonical ?? '').pathname).toBe(href);
+  });
+
+  test('글의 공유 이미지를 PNG로 내려주고, 없는 글이면 404예요', async ({ page, request }) => {
+    const [href] = await getArticleHrefList(page);
+    const response = await request.get(`${href}/og`);
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/png');
+
+    const missingResponse = await request.get('/articles/this-article-does-not-exist/og');
+
+    expect(missingResponse.status()).toBe(404);
+  });
 });
