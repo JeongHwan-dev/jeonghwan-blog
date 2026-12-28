@@ -61,7 +61,7 @@
     "@commitlint/types": "^21.3.0",
     "@next/bundle-analyzer": "^16.5.3",
     "@playwright/test": "^1.66.1",
-    "@stylistic/eslint-plugin": "^6.1.0",
+    "@stylistic/eslint-plugin": "^6.1.1",
     "@svgr/webpack": "^8.1.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
