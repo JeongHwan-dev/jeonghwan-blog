@@ -16,9 +16,6 @@ const svgComponentStub = {
 };
 
 export default defineConfig({
-  css: {
-    postcss: {},
-  },
   plugins: [svgComponentStub, react()],
   resolve: {
     tsconfigPaths: true,
