@@ -23,5 +23,5 @@ it('안내와 홈으로 가는 링크를 보여주고 검색 엔진에 색인되
     index: false,
   });
 
-  expect(metadata.alternates?.canonical).toBeNull();
+  expect(metadata.alternates).toBeUndefined();
 });

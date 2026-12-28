@@ -14,12 +14,27 @@ if (!URL.canParse(SITE_URL)) {
   throw new Error(`NEXT_PUBLIC_SITE_URL이 올바른 URL이 아니에요: "${SITE_URL}"`);
 }
 
+const FEED_ALTERNATE_TYPES = {
+  'application/rss+xml': '/feed.xml',
+} as const;
+
+const DEFAULT_OPEN_GRAPH = {
+  description: BLOG.description,
+  images: [
+    {
+      alt: BLOG.title,
+      height: 630,
+      url: '/images/img-default-og.png',
+      width: 1200,
+    },
+  ],
+  title: BLOG.title,
+  type: 'website',
+} satisfies Metadata['openGraph'];
+
 export const metadata: Metadata = {
   alternates: {
-    canonical: '/',
-    types: {
-      'application/rss+xml': '/feed.xml',
-    },
+    types: FEED_ALTERNATE_TYPES,
   },
   appleWebApp: {
     capable: true,
@@ -54,26 +69,40 @@ export const metadata: Metadata = {
     'Web Development',
   ],
   metadataBase: new URL(SITE_URL),
-  openGraph: {
-    description: BLOG.description,
-    images: [
-      {
-        alt: BLOG.title,
-        height: 630,
-        url: '/images/img-default-og.png',
-        width: 1200,
-      },
-    ],
-    title: BLOG.title,
-    type: 'website',
-    url: '/',
-  },
+  openGraph: DEFAULT_OPEN_GRAPH,
   publisher: PROFILE.koreanName,
   title: {
     default: BLOG.title,
     template: `%s | ${BLOG.title}`,
   },
 };
+
+interface CreatePageMetadataParams {
+  description?: string;
+  path: string;
+  title?: string;
+}
+
+export const createPageMetadata = ({
+  description = BLOG.description,
+  path,
+  title,
+}: CreatePageMetadataParams): Metadata => ({
+  alternates: {
+    canonical: path,
+    types: FEED_ALTERNATE_TYPES,
+  },
+  description,
+  openGraph: {
+    ...DEFAULT_OPEN_GRAPH,
+    description,
+    title: title ?? BLOG.title,
+    url: path,
+  },
+  ...(title !== undefined && {
+    title,
+  }),
+});
 
 export const viewport: Viewport = {
   themeColor: [

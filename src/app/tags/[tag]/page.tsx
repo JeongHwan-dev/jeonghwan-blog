@@ -7,6 +7,7 @@ import {
   getArticleTagList,
   getPublishedArticleList,
 } from '@/domains/article/services';
+import { createPageMetadata } from '@/shared/constants';
 
 import type { Metadata } from 'next';
 
@@ -40,13 +41,11 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
     };
   }
 
-  return {
-    alternates: {
-      canonical: `/tags/${encodeURIComponent(tag.slug)}`,
-    },
+  return createPageMetadata({
     description: `${tag.name} 태그가 달린 글을 모았어요.`,
+    path: `/tags/${encodeURIComponent(tag.slug)}`,
     title: `${tag.name} 관련 글`,
-  };
+  });
 }
 
 export default async function TagPage({ params }: TagPageProps) {

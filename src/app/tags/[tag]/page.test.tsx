@@ -50,10 +50,16 @@ describe('TagPage', () => {
     ]);
   });
 
-  it('자기 주소를 canonical로 쓰고 제목에 태그 이름을 담아요', async () => {
+  it('자기 주소를 canonical과 og:url로 쓰고 제목에 태그 이름을 담아요', async () => {
+    const path = `/tags/${encodeURIComponent('코드-리뷰')}`;
+
     expect(await generateMetadata(createProps('코드-리뷰'))).toMatchObject({
       alternates: {
-        canonical: `/tags/${encodeURIComponent('코드-리뷰')}`,
+        canonical: path,
+      },
+      openGraph: {
+        title: '코드 리뷰 관련 글',
+        url: path,
       },
       title: '코드 리뷰 관련 글',
     });

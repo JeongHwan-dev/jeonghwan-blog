@@ -2,18 +2,14 @@ import Link from 'next/link';
 
 import { ArticleCard } from '@/domains/article/components';
 import { getTalkThumbnailUrl, TALK_LIST } from '@/domains/author/constants';
-import { PROFILE } from '@/shared/constants';
+import { createPageMetadata, PROFILE } from '@/shared/constants';
 import { cn } from '@/shared/utils';
 
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/talks',
-  },
+export const metadata = createPageMetadata({
   description: `${PROFILE.koreanName}의 컨퍼런스 발표 영상을 모았어요.`,
+  path: '/talks',
   title: 'Talks',
-};
+});
 
 const TALK_CARD_LIST = TALK_LIST.map((talk) => ({
   date: talk.date,
