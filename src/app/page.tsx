@@ -12,6 +12,11 @@ import {
   getFeaturedArticle,
   getPublishedArticleList,
 } from '@/domains/article/services';
+import { createPageMetadata } from '@/shared/constants';
+
+export const metadata = createPageMetadata({
+  path: '/',
+});
 
 export const revalidate = 3600;
 

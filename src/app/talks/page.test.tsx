@@ -12,4 +12,5 @@ it('모든 발표를 상세 페이지 링크로 보여줘요', () => {
   );
 
   expect(metadata.alternates?.canonical).toBe('/talks');
+  expect(metadata.openGraph?.url).toBe('/talks');
 });
