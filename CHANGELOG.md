@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.12.4
+
+### Patch Changes
+
+- [#314](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/314) [`60a8f55`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/60a8f55a96200b4bcd61bd84e51cb12f661de859) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(core): 이미지 최적화 캐시 TTL을 31일로 확대
+  
+  Next 16 기본값인 4시간마다 Vercel이 원본을 다시 받아 재변환해서, 그 시점의 방문자는 느린 이미지를 받았어요.
+  글 이미지는 Blob의 고정 경로에 올라가 바뀌지 않으므로 31일 동안 캐시해요.
+
+- [#317](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/317) [`64ff7fa`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/64ff7fa01340e8adf8315a9643df95b15f6d2e31) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(core): 태그·발표 목록의 og:url이 홈을 가리키던 문제 수정
+  
+  루트 메타데이터에 홈 전용 값(canonical, og:url)이 있어서 openGraph를 따로 정의하지 않은 페이지가 홈 주소를 물려받았어요.
+  루트에서 두 값을 빼고, 경로 하나로 canonical과 og:url을 같이 만드는 createPageMetadata를 홈·태그·발표 목록에 적용해요.
+
 ## 1.12.3
 
 ### Patch Changes
