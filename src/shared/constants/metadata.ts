@@ -16,7 +16,7 @@ if (!URL.canParse(SITE_URL)) {
 
 const FEED_ALTERNATE_TYPES = {
   'application/rss+xml': '/feed.xml',
-};
+} as const;
 
 const DEFAULT_OPEN_GRAPH = {
   description: BLOG.description,
