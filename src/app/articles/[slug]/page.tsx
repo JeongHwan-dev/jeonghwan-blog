@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { preconnect } from 'react-dom';
 
 import {
   ArticleThumbnail,
@@ -98,6 +99,10 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
   if (article === null) {
     notFound();
   }
+
+  preconnect('https://cdn.jsdelivr.net', {
+    crossOrigin: 'anonymous',
+  });
 
   const { content, toc } = await renderArticleMDX(markdown);
 

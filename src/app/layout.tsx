@@ -20,9 +20,6 @@ export { metadata, viewport };
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="ko" suppressHydrationWarning>
-      <head>
-        <link href="https://cdn.jsdelivr.net" rel="preconnect" crossOrigin="anonymous" />
-      </head>
       <body className="font-sans antialiased">
         <Providers>
           <Header search={<ArticleSearch />} />
