@@ -46,6 +46,9 @@ const nextConfig: NextConfig = {
   staticPageGenerationTimeout: 600,
   turbopack: {
     rules: {
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+      },
       '*.svg': {
         as: '*.js',
         loaders: [

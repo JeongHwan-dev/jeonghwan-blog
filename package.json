@@ -63,7 +63,7 @@
     "@playwright/test": "^1.66.1",
     "@stylistic/eslint-plugin": "^6.1.1",
     "@svgr/webpack": "^8.1.0",
-    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/turbopack": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@tanstack/react-query-devtools": "^5.108.9",
     "@testing-library/dom": "^10.4.2",
