@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   ],
   images: {
     formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2678400,
     qualities: [75, 85],
     remotePatterns: OPTIMIZABLE_IMAGE_HOSTNAMES.map((hostname) => ({
       hostname,
