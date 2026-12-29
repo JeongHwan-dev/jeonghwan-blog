@@ -8,6 +8,8 @@ import { useQuery } from '@tanstack/react-query';
 import { escapeRegExp } from 'es-toolkit';
 import { Search } from 'lucide-react';
 
+import { Button } from '@/shared/components';
+
 import type { KeyboardEvent } from 'react';
 import type { Article, GetPublishedArticleListResponse } from '@/domains/article/services';
 
@@ -58,6 +60,7 @@ function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
     data: articleList = [],
     isError,
     isPending,
+    refetch,
   } = useQuery({
     queryFn: fetchArticleSearchList,
     queryKey: ['GET_ARTICLE_SEARCH_LIST'],
@@ -110,7 +113,16 @@ function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
     }
 
     if (isError) {
-      return <p className="text-muted-foreground py-6 text-center">글 목록을 불러오지 못했어요</p>;
+      return (
+        <div className="flex flex-col items-center gap-3 py-6">
+          <p role="alert" className="text-muted-foreground">
+            글 목록을 불러오지 못했어요
+          </p>
+          <Button size="sm" variant="outline" onClick={() => void refetch()}>
+            다시 시도
+          </Button>
+        </div>
+      );
     }
 
     if (resultList.length === 0) {

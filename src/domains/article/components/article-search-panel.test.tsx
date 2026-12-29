@@ -180,6 +180,31 @@ describe('ArticleSearchPanel', () => {
     expect(await screen.findByText('글 목록을 불러오지 못했어요')).toBeInTheDocument();
   });
 
+  it('목록을 불러오지 못했을 때 다시 시도를 누르면 결과를 보여 줘요', async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(null, {
+        status: 500,
+      }),
+    );
+
+    renderArticleSearchPanel();
+
+    await userEvent.type(getInput(), 'react');
+
+    await userEvent.click(
+      await screen.findByRole('button', {
+        name: '다시 시도',
+      }),
+    );
+
+    await screen.findByRole('list', {
+      name: '검색 결과',
+    });
+
+    expect(getResultHrefList()).toEqual(['/articles/react-server-components']);
+    expect(screen.queryByText('글 목록을 불러오지 못했어요')).toBeNull();
+  });
+
   it('한글을 조합하는 중에 누른 Enter로는 이동하지 않아요', async () => {
     renderArticleSearchPanel();
 
