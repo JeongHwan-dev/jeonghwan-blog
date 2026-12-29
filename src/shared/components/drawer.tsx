@@ -1,8 +1,7 @@
 'use client';
 
+import { cn } from 'cn';
 import { Drawer as DrawerPrimitive } from 'vaul';
-
-import { cn } from '@/shared/utils';
 
 import type * as React from 'react';
 

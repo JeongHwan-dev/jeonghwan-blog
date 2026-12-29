@@ -3,9 +3,8 @@
 import Image from 'next/image';
 import { useState } from 'react';
 
+import { cn } from 'cn';
 import { Play } from 'lucide-react';
-
-import { cn } from '@/shared/utils';
 
 import type { ComponentProps } from 'react';
 

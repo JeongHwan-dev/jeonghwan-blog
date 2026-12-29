@@ -1,4 +1,6 @@
-import { cn, formatDate } from '@/shared/utils';
+import { cn } from 'cn';
+
+import { formatDate } from '@/shared/utils';
 import { ArticleCardLayout } from './article-card-layout';
 import { ArticleTagBadge } from './article-tag-badge';
 import { ArticleThumbnail } from './article-thumbnail';

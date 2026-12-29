@@ -1,8 +1,7 @@
 'use client';
 
 import * as SeparatorPrimitive from '@radix-ui/react-separator';
-
-import { cn } from '@/shared/utils';
+import { cn } from 'cn';
 
 import type * as React from 'react';
 
