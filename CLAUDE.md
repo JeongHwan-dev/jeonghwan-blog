@@ -14,7 +14,7 @@ pnpm run doctor           # react-doctor로 React 안티패턴 진단 (pnpm 내�
 pnpm test                 # vp test (test:watch로 감시 모드)
 pnpm test:coverage        # 단위 테스트 커버리지 측정 (줄·구문·분기·함수가 100%가 아니면 실패)
 pnpm test:e2e             # playwright test (빌드 후 3100 포트로 띄워 검사, Notion 환경 변수 필요. CI에서는 Build job의 결과물을 받아 써요)
-pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추가
+pnpm changeset            # 릴리스에 남길 변경의 changeset 추가
 ```
 
 ## 완료 기준
@@ -41,7 +41,7 @@ pnpm changeset            # 배포에 영향을 주는 변경의 changeset 추�
 - 파일 이름은 kebab-case예요. `src/app`의 라우트 파일만 default export를 쓰고, 나머지는 named export예요.
 - 서버 컴포넌트가 기본이에요. `'use client'`는 상태·이벤트·브라우저 API가 필요한 컴포넌트에만 붙여요.
 - 유틸은 직접 만들기 전에 es-toolkit에 있는지 먼저 확인해요.
-- `src/`, `public/`, `package.json`, lockfile, Next·TS 설정을 바꾸면 CI가 changeset을 요구해요. `.changeset/*.md`를 같은 PR에 넣어요. 배포 결과물이 바뀌지 않는 변경(devDependency, 도구 설정)이면 버전을 올리지 않는 빈 changeset(`pnpm changeset --empty`)을 써요.
+- changeset은 릴리스에 남길 변경에만 넣어요. 기능 추가는 minor, 버그 수정과 번들 크기·성능 최적화는 patch예요. 동작이 바뀌지 않는 변경에는 만들지 않아요. CI는 `feat/`, `fix/`, `perf/` 브랜치가 `src/`, `public/`, `package.json`, lockfile, Next·TS 설정을 바꿀 때만 changeset을 요구해요.
 - 커밋은 `type(scope): 한글 설명` 형식이고 scope는 필수예요. 브랜치는 `type/short-topic`, PR은 `main` 대상이에요.
 
 경로별 세부 규칙은 `.claude/rules/`에 있어요.

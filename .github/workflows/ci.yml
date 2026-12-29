@@ -115,7 +115,7 @@ jobs:
 
   changeset:
     name: Changeset
-    if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main' && !startsWith(github.head_ref, 'renovate/')
+    if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feat/') || startsWith(github.head_ref, 'fix/') || startsWith(github.head_ref, 'perf/'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
