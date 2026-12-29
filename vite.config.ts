@@ -5,6 +5,28 @@ import { defineConfig } from 'vite-plus';
 
 const isCI = process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true';
 
+const DOMAINS = ['article', 'author'];
+
+interface RestrictedImportPattern {
+  group: string[];
+  message: string;
+}
+
+const restrictImports = (
+  ...layerPatterns: RestrictedImportPattern[]
+): ['error', { patterns: RestrictedImportPattern[] }] => [
+  'error',
+  {
+    patterns: [
+      {
+        group: ['@/shared/*/*', '@/domains/*/*/*'],
+        message: '폴더 밖에서는 index.ts를 통해 가져와요.',
+      },
+      ...layerPatterns,
+    ],
+  },
+];
+
 const svgComponentStub = {
   enforce: 'pre' as const,
   load: (id: string) =>
@@ -116,6 +138,7 @@ export default defineConfig({
         },
       ],
       curly: ['error', 'all'],
+      'eslint/no-restricted-imports': restrictImports(),
       'import/newline-after-import': 'error',
       'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
       'typescript/consistent-type-imports': [
@@ -134,6 +157,38 @@ export default defineConfig({
       'vite-plus/prefer-vite-plus-imports': 'error',
     },
     overrides: [
+      {
+        files: ['src/**'],
+        rules: {
+          'import/no-relative-parent-imports': 'error',
+        },
+      },
+      {
+        files: ['src/shared/**'],
+        rules: {
+          'eslint/no-restricted-imports': restrictImports({
+            group: ['@/domains/**', '@/app/**'],
+            message: 'shared는 domains와 app을 import하지 않아요.',
+          }),
+        },
+      },
+      ...DOMAINS.map((domain) => ({
+        files: [`src/domains/${domain}/**`],
+        rules: {
+          'eslint/no-restricted-imports': restrictImports(
+            {
+              group: ['@/app/**'],
+              message: 'domains는 app을 import하지 않아요.',
+            },
+            {
+              group: DOMAINS.filter((other) => other !== domain).map(
+                (other) => `@/domains/${other}/**`,
+              ),
+              message: '도메인은 다른 도메인을 import하지 않아요.',
+            },
+          ),
+        },
+      })),
       {
         files: ['e2e/**/*.ts'],
         rules: {

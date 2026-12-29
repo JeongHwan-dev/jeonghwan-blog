@@ -36,7 +36,7 @@ pnpm changeset            # 릴리스에 남길 변경의 changeset 추가
 ## Conventions
 
 - Next.js 16은 학습 데이터와 다른 부분이 있어요. Next.js API를 쓰기 전에 `node_modules/next/dist/docs/`의 해당 가이드를 읽어요.
-- 의존 방향은 `app → domains → shared`예요. `shared`는 `domains`를, 도메인은 다른 도메인을 import하지 않아요.
+- 의존 방향은 `app → domains → shared`예요. `shared`는 `domains`를, 도메인은 다른 도메인을 import하지 않아요. `pnpm check`의 린트가 강제해요.
 - `src`는 `@/`, `public`은 `#/` 별칭으로 import해요. 폴더 밖에서는 `index.ts`를 통해 가져와요.
 - 파일 이름은 kebab-case예요. `src/app`의 라우트 파일만 default export를 쓰고, 나머지는 named export예요.
 - 서버 컴포넌트가 기본이에요. `'use client'`는 상태·이벤트·브라우저 API가 필요한 컴포넌트에만 붙여요.
