@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
+import { cn } from 'cn';
 import { TextAlignStart } from 'lucide-react';
 
 import { buttonVariants, LazyDrawer } from '@/shared/components';
-import { cn } from '@/shared/utils';
 import {
   getDotDistance,
   getRail,

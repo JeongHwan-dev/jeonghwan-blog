@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import withToc from '@stefanprobst/rehype-extract-toc';
+import { cn } from 'cn';
 import { imageSize } from 'image-size';
 import { evaluate } from 'next-mdx-remote-client/rsc';
 import { rehypePrettyCode } from 'rehype-pretty-code';
@@ -10,7 +11,7 @@ import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
 import { OPTIMIZABLE_IMAGE_HOSTNAMES } from '@/shared/constants';
-import { cn, isInternalLink } from '@/shared/utils';
+import { isInternalLink } from '@/shared/utils';
 import { CodeCopyButton } from './code-copy-button';
 import { YouTubePlayer } from './youtube-player';
 

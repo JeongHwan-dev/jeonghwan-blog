@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import { cn } from '@/shared/utils';
+import { cn } from 'cn';
 
 interface ArticleThumbnailProps {
   alt?: string;

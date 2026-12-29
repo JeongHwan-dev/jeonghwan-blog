@@ -1,5 +1,6 @@
+import { cn } from 'cn';
+
 import { Skeleton } from '@/shared/components';
-import { cn } from '@/shared/utils';
 
 const CHIP_WIDTH_LIST = [
   'w-18',

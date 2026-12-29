@@ -1,8 +1,8 @@
 import { Slot } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
+import { cn } from 'cn';
 
 import { Separator } from '@/shared/components/separator';
-import { cn } from '@/shared/utils';
 
 import type { VariantProps } from 'class-variance-authority';
 

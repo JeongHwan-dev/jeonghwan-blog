@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { cn } from 'cn';
 import { Search } from 'lucide-react';
 
 import { Button } from '@/shared/components';
-import { cn } from '@/shared/utils';
 import { ArticleSearchPanel } from './article-search-panel';
 
 type DialogState = 'closed' | 'closing' | 'open';

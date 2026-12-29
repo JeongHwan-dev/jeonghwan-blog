@@ -1,9 +1,10 @@
 import Link from 'next/link';
 
+import { cn } from 'cn';
+
 import { ArticleCard } from '@/domains/article/components';
 import { getTalkThumbnailUrl, TALK_LIST } from '@/domains/author/constants';
 import { createPageMetadata, PROFILE } from '@/shared/constants';
-import { cn } from '@/shared/utils';
 
 export const metadata = createPageMetadata({
   description: `${PROFILE.koreanName}의 컨퍼런스 발표 영상을 모았어요.`,
