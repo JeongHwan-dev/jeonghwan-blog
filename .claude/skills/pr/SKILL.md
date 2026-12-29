@@ -44,7 +44,7 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
 | 📦 범위 | 이 PR에 담은 것과 일부러 뺀 것, 후속 PR로 미룬 것 |
 | ⚖️ 트레이드오프 | 리뷰어가 물어볼 만한, 고르지 않은 대안과 그 이유만. 커밋과 diff에서 의도가 드러나지 않으면 추측하지 말고 사용자에게 물어봐요 |
 | 💥 영향 범위 | diff 밖에서 깨질 수 있는 곳(호출부·화면·API·설정)과 안전하다고 본 근거. 바꾼 export는 `grep`으로 호출부를 확인해요 |
-| 🧪 검증 | `항목 · 명령·방법 · 결과` 표. 실제로 돌린 것만(`pnpm check`, `pnpm exec tsc --noEmit`, `pnpm knip`, `pnpm build`) 적고, 실패·생략한 항목도 그대로 써요 |
+| 🧪 검증 | `항목 · 명령·방법 · 결과` 표. 실제로 돌린 것만(`pnpm check`, `pnpm knip`, `pnpm build`) 적고, 실패·생략한 항목도 그대로 써요 |
 
 ## 실행 단계
 

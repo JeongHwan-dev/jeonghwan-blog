@@ -7,8 +7,7 @@ Notion을 CMS로 쓰는 개인 테크 블로그예요. Next.js App Router로 만
 ```bash
 pnpm dev                  # next dev
 pnpm build                # next build (Notion 환경 변수 필요)
-pnpm check                # vp check: oxfmt + oxlint (check:fix로 수정)
-pnpm exec tsc --noEmit    # 타입 검사
+pnpm check                # vp check: oxfmt + oxlint + 타입 검사 (check:fix로 수정)
 pnpm knip                 # 쓰지 않는 파일·의존성
 pnpm run doctor           # react-doctor로 React 안티패턴 진단 (pnpm 내장 doctor와 구분하려고 run을 붙여요)
 pnpm test                 # vp test (test:watch로 감시 모드)
@@ -19,7 +18,7 @@ pnpm changeset            # 릴리스에 남길 변경의 changeset 추가
 
 ## 완료 기준
 
-변경을 마치면 `pnpm check`, `pnpm exec tsc --noEmit`, `pnpm knip`, `pnpm test`를 통과시켜요.
+변경을 마치면 `pnpm check`, `pnpm knip`, `pnpm test`를 통과시켜요.
 
 테스트는 Vitest와 Testing Library로 쓰고, 대상 파일 옆에 `<name>.test.ts(x)`로 둬요. 서버 전용 코드는 파일 맨 위에 `// @vitest-environment node`를 붙여요. 로직이나 컴포넌트 동작을 바꾸면 테스트도 같이 고쳐요.
 
