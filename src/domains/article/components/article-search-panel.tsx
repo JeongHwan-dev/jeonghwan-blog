@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 import { escapeRegExp } from 'es-toolkit';
@@ -53,6 +53,7 @@ function HighlightedText({ keyword, text }: HighlightedTextProps) {
 function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
   const router = useRouter();
   const resultIdPrefix = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [keyword, setKeyword] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -118,7 +119,14 @@ function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
           <p role="alert" className="text-muted-foreground">
             글 목록을 불러오지 못했어요
           </p>
-          <Button size="sm" variant="outline" onClick={() => void refetch()}>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              inputRef.current?.focus();
+              void refetch();
+            }}
+          >
             다시 시도
           </Button>
         </div>
@@ -168,6 +176,7 @@ function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
       <div className="flex items-center gap-2 p-3">
         <Search aria-hidden="true" className="text-muted-foreground size-5 shrink-0" />
         <input
+          ref={inputRef}
           type="text"
           value={keyword}
           aria-label="검색어"

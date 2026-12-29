@@ -203,6 +203,7 @@ describe('ArticleSearchPanel', () => {
 
     expect(getResultHrefList()).toEqual(['/articles/react-server-components']);
     expect(screen.queryByText('글 목록을 불러오지 못했어요')).toBeNull();
+    expect(getInput()).toHaveFocus();
   });
 
   it('한글을 조합하는 중에 누른 Enter로는 이동하지 않아요', async () => {
