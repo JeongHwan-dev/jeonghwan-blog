@@ -85,6 +85,10 @@ export default defineConfig({
         specifier: '@stylistic/eslint-plugin',
       },
     ],
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
     categories: {
       correctness: 'error',
       suspicious: 'warn',
@@ -149,6 +153,7 @@ export default defineConfig({
         },
       ],
       'eslint/no-underscore-dangle': 'off',
+      'typescript/consistent-return': 'off',
       'import/no-unassigned-import': 'off',
       'react/react-in-jsx-scope': 'off',
       'react-perf/jsx-no-jsx-as-prop': 'off',
@@ -157,6 +162,18 @@ export default defineConfig({
       'vite-plus/prefer-vite-plus-imports': 'error',
     },
     overrides: [
+      {
+        files: ['src/**/*.test.{ts,tsx}'],
+        rules: {
+          'typescript/no-unsafe-type-assertion': 'off',
+        },
+      },
+      {
+        files: ['commitlint.config.ts'],
+        rules: {
+          'typescript/no-unsafe-enum-assignment': 'off',
+        },
+      },
       {
         files: ['src/**'],
         rules: {

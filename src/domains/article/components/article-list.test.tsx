@@ -57,7 +57,7 @@ const createArticleList = (start: number, count: number): Article[] =>
     }),
   );
 
-const fetchMock = vi.fn<typeof fetch>();
+const fetchMock = vi.fn<(input: string) => Promise<Response>>();
 
 const mockNextPage = (response: GetPublishedArticleListResponse) => {
   fetchMock.mockResolvedValueOnce(Response.json(response));
@@ -75,7 +75,7 @@ const getObservedElementList = () =>
   IntersectionObserverMock.instanceList.flatMap(({ elementSet }) => [...elementSet]);
 
 const getRequestedSearchParams = (callIndex = 0) =>
-  new URL(String(fetchMock.mock.calls[callIndex][0]), 'https://blog.example.com').searchParams;
+  new URL(fetchMock.mock.calls[callIndex][0], 'https://blog.example.com').searchParams;
 
 interface RenderOptions {
   excludeFeatured?: boolean;
@@ -192,7 +192,7 @@ describe('ArticleList', () => {
     ).toBeInTheDocument();
 
     expect(screen.getAllByRole('listitem')).toHaveLength(10);
-    expect(String(fetchMock.mock.calls[0][0])).toMatch(/^\/api\/articles\?/);
+    expect(fetchMock.mock.calls[0][0]).toMatch(/^\/api\/articles\?/);
     expect(getRequestedSearchParams().get('startCursor')).toBe('8');
   });
 

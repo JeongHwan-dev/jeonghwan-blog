@@ -12,7 +12,7 @@ const GISCUS_CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
 
 const isGiscusConfigInvalid =
   GISCUS_REPOSITORY === undefined ||
-  GISCUS_REPOSITORY.includes('/') === false ||
+  !GISCUS_REPOSITORY.includes('/') ||
   GISCUS_REPOSITORY_ID === undefined ||
   GISCUS_CATEGORY_ID === undefined;
 

@@ -34,8 +34,6 @@ jobs:
         include:
           - name: Check
             command: pnpm check
-          - name: Type Check
-            command: pnpm exec tsc --noEmit
           - name: Knip
             command: pnpm knip
           - name: Test
