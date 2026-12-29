@@ -16,7 +16,7 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
 | 미커밋 변경 | `git status --porcelain` | 먼저 커밋할지 물어봄 (`commit` 스킬) |
 | PR에 담길 커밋 | `git log main..HEAD --oneline` | 비어 있으면 중단 |
 | gh 인증 | `gh auth status` | 미인증이면 `gh auth login` 안내 |
-| changeset | `git diff main...HEAD --name-only` | 기능 추가(minor), 버그 수정이나 번들 크기·성능 최적화(patch)인데 `.changeset/*.md`가 없으면 `pnpm changeset`으로 추가할지 물어봄. 동작이 바뀌지 않는 변경에는 만들지 않아요 |
+| changeset | `git diff main...HEAD --name-only` | 기능 추가(minor), 버그 수정이나 번들 크기·성능 최적화(patch)인데 `.changeset/*.md`가 없으면 `pnpm changeset`으로 추가할지 물어봄. 동작이 바뀌지 않는 변경에는 만들지 않아요. `feat/`, `fix/`, `perf/` 브랜치에서 빠뜨리면 CI의 Changeset 검사가 실패해요 |
 | 기존 PR | `gh pr view --json url` | 이미 있으면 push만 하고 URL을 알려 줌 |
 
 ## 제목
