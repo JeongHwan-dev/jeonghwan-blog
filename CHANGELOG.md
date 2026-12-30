@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.12.5
+
+### Patch Changes
+
+- [#321](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/321) [`624ff5b`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/624ff5bebe857ae4a89d1e11d3b5383057a68307) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - build(deps): clsx·tailwind-merge를 cn 패키지로 교체
+  
+  shadcn이 배포하는 cn 패키지가 두 라이브러리의 역할을 의존성 없이 대신해요. shadcn 레지스트리 컴포넌트처럼 cn을 패키지에서 직접 가져오도록 바꾸고 공용 유틸의 래퍼를 제거했어요. clsx는 class-variance-authority의 의존성으로만 남아요.
+
+- [#319](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/319) [`f5358eb`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/f5358ebf359fee28529afde6ef4377ac9dec3a62) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(article): 글 검색 실패 시 다시 시도 버튼 추가
+  
+  글 목록을 불러오지 못하면 검색창을 닫았다가 다시 열어야 했어요.
+  실패 문구 아래 버튼으로 바로 다시 불러올 수 있게 했어요.
+
 ## 1.12.4
 
 ### Patch Changes
