@@ -40,7 +40,7 @@ const matchesKeyword = ({ description = '', tagList = [], title }: Article, keyw
 function HighlightedText({ keyword, text }: HighlightedTextProps) {
   return text.split(new RegExp(`(${escapeRegExp(keyword)})`, 'gi')).map((part, index) =>
     index % 2 === 1 ? (
-      // oxlint-disable-next-line react/no-array-index-key
+      // oxlint-disable-next-line react/no-array-index-key -- split 결과라 순서가 바뀌지 않아요.
       <mark key={index} className="text-link bg-transparent underline underline-offset-2">
         {part}
       </mark>
