@@ -5,15 +5,14 @@ import { RotateCcw } from 'lucide-react';
 import { Button } from '@/shared/components';
 
 interface ErrorPageProps {
-  error: Error & { digest?: string };
-  reset: VoidFunction;
+  retry: VoidFunction;
 }
 
 const TITLE = '오류가 발생했어요';
 
 const DESCRIPTION = '잠시 후 다시 시도해 주세요';
 
-export default function ErrorPage({ reset }: ErrorPageProps) {
+export default function ErrorPage({ retry }: ErrorPageProps) {
   return (
     <div className="h-main-full flex flex-col items-center justify-center">
       <div className="flex w-full max-w-md flex-col items-center gap-6">
@@ -24,7 +23,7 @@ export default function ErrorPage({ reset }: ErrorPageProps) {
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{TITLE}</h1>
           <p className="text-muted-foreground md:text-lg">{DESCRIPTION}</p>
         </div>
-        <Button aria-label="페이지 다시 로드하기" onClick={reset}>
+        <Button aria-label="페이지 다시 로드하기" onClick={retry}>
           <RotateCcw />
           다시 시도하기
         </Button>
