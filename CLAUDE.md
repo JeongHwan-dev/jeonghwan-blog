@@ -10,7 +10,7 @@ pnpm build                # next build (Notion 환경 변수 필요)
 pnpm check                # vp check: oxfmt + oxlint + 타입 검사 (check:fix로 수정)
 pnpm knip                 # 쓰지 않는 파일·의존성
 pnpm run doctor           # react-doctor로 React 안티패턴 진단 (pnpm 내장 doctor와 구분하려고 run을 붙여요)
-pnpm test                 # vp test (test:watch로 감시 모드)
+pnpm test                 # vp test (test:watch로 감시 모드, --project unit|browser로 나눠 실행. browser는 Chromium 필요)
 pnpm test:coverage        # 단위 테스트 커버리지 측정 (줄·구문·분기·함수가 100%가 아니면 실패)
 pnpm test:e2e             # playwright test (빌드 후 3100 포트로 띄워 검사, Notion 환경 변수 필요. CI에서는 Build job의 결과물을 받아 써요)
 pnpm changeset            # 릴리스에 남길 변경의 changeset 추가
@@ -20,9 +20,11 @@ pnpm changeset            # 릴리스에 남길 변경의 changeset 추가
 
 변경을 마치면 `pnpm check`, `pnpm knip`, `pnpm test`를 통과시켜요.
 
-테스트는 Vitest와 Testing Library로 쓰고, 대상 파일 옆에 `<name>.test.ts(x)`로 둬요. 서버 전용 코드는 파일 맨 위에 `// @vitest-environment node`를 붙여요. 로직이나 컴포넌트 동작을 바꾸면 테스트도 같이 고쳐요.
+수정하는 동안에는 `pnpm check:fix`와 `pnpm exec vp test run --since-last-run`으로 바뀐 부분만 빠르게 확인해요. `--last-failed`는 이미 아는 실패를 다시 볼 때만 써요. 선택된 테스트가 없거나 범위가 불확실하면, 그리고 마치기 전에는 항상 `pnpm test`로 전체를 돌려요.
 
-화면 흐름(라우팅, 서랍, 무한스크롤, 리다이렉트)을 바꾸면 `pnpm test:e2e`도 돌려요. E2E는 `e2e/*.spec.ts`에 두고 실제 노션 글로 검사하므로, 글 제목이나 개수에 기대지 않고 화면에서 찾은 첫 항목을 따라가도록 써요. 처음 한 번은 `pnpm exec playwright install chromium`이 필요해요.
+테스트는 Vitest와 Testing Library로 쓰고, 대상 파일 옆에 `<name>.test.ts(x)`로 둬요. 서버 전용 코드와 DOM이 필요 없는 순수 로직은 파일 맨 위에 `// @vitest-environment node`를 붙여요. 실제 레이아웃이나 스크롤 계산이 필요한 테스트만 `<name>.browser.test.ts(x)`로 두고 Chromium에서 돌려요. 로직이나 컴포넌트 동작을 바꾸면 테스트도 같이 고쳐요.
+
+화면 흐름(라우팅, 서랍, 무한스크롤, 리다이렉트)을 바꾸면 `pnpm test:e2e`도 돌려요. E2E는 `e2e/*.spec.ts`에 두고 실제 노션 글로 검사하므로, 글 제목이나 개수에 기대지 않고 화면에서 찾은 첫 항목을 따라가도록 써요. 처음 한 번은 `pnpm exec playwright install chromium`이 필요하고, 브라우저 테스트도 이 Chromium을 써요.
 
 ## Architecture
 

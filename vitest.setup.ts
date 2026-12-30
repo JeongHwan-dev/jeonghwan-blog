@@ -1,8 +1,11 @@
-import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vite-plus/test';
 
-import '@testing-library/jest-dom/vitest';
+if (typeof document !== 'undefined') {
+  await import('@testing-library/jest-dom/vitest');
 
-afterEach(() => {
-  cleanup();
-});
+  const { cleanup } = await import('@testing-library/react');
+
+  afterEach(() => {
+    cleanup();
+  });
+}
