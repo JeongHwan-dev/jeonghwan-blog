@@ -91,7 +91,6 @@ const getAllPublishedArticleList = unstable_cache(
     let startCursor: string | undefined;
 
     do {
-      // oxlint-disable-next-line eslint/no-await-in-loop -- 다음 페이지 커서는 이전 응답에서 나와요.
       const response = await notion.databases.query({
         // oxlint-disable-next-line typescript/no-non-null-assertion -- 빌드에 필수인 환경 변수예요.
         database_id: process.env.NOTION_DATABASE_ID!,

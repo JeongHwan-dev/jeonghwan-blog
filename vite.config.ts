@@ -215,6 +215,7 @@ export default defineConfig({
         },
       ],
       'eslint/no-underscore-dangle': 'off',
+      'eslint/no-await-in-loop': 'off',
       'typescript/consistent-return': 'off',
       'import/no-unassigned-import': 'off',
       'react/react-in-jsx-scope': 'off',
@@ -280,12 +281,6 @@ export default defineConfig({
           ),
         },
       })),
-      {
-        files: ['e2e/**/*.ts'],
-        rules: {
-          'eslint/no-await-in-loop': 'off',
-        },
-      },
       {
         files: ['src/app/**/og/route.tsx'],
         rules: {
