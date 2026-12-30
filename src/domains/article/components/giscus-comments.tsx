@@ -35,6 +35,7 @@ function GiscusComments() {
       lang="ko"
       mapping="pathname"
       reactionsEnabled="1"
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- isGiscusConfigInvalid에서 '/' 포함을 확인했어요.
       repo={GISCUS_REPOSITORY as `${string}/${string}`}
       repoId={GISCUS_REPOSITORY_ID}
       strict="0"

@@ -105,6 +105,7 @@ export default defineConfig({
       'promise',
       'node',
       'oxc',
+      'vitest',
     ],
     jsPlugins: [
       {
@@ -122,8 +123,8 @@ export default defineConfig({
     },
     categories: {
       correctness: 'error',
-      suspicious: 'warn',
-      perf: 'warn',
+      suspicious: 'error',
+      perf: 'error',
     },
     rules: {
       '@stylistic/padding-line-between-statements': [
@@ -173,6 +174,36 @@ export default defineConfig({
         },
       ],
       curly: ['error', 'all'],
+      'eslint/eqeqeq': 'error',
+      'unicorn/filename-case': [
+        'error',
+        {
+          case: 'kebabCase',
+        },
+      ],
+      'import/no-default-export': 'error',
+      'import/no-cycle': 'error',
+      'typescript/no-explicit-any': 'error',
+      'typescript/switch-exhaustiveness-check': 'error',
+      'typescript/no-deprecated': 'error',
+      'typescript/no-non-null-assertion': 'error',
+      'typescript/no-misused-promises': [
+        'error',
+        {
+          checksVoidReturn: {
+            attributes: false,
+          },
+        },
+      ],
+      'typescript/prefer-nullish-coalescing': [
+        'error',
+        {
+          ignorePrimitives: {
+            string: true,
+          },
+        },
+      ],
+      'vitest/require-mock-type-parameters': 'off',
       'eslint/no-restricted-imports': restrictImports(),
       'import/newline-after-import': 'error',
       'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
@@ -197,6 +228,7 @@ export default defineConfig({
         files: ['src/**/*.test.{ts,tsx}'],
         rules: {
           'typescript/no-unsafe-type-assertion': 'off',
+          'typescript/no-non-null-assertion': 'off',
         },
       },
       {
@@ -209,6 +241,17 @@ export default defineConfig({
         files: ['src/**'],
         rules: {
           'import/no-relative-parent-imports': 'error',
+          'eslint/no-console': 'error',
+        },
+      },
+      {
+        files: [
+          'src/app/**/{page,layout,loading,error,not-found,robots,sitemap,manifest}.{ts,tsx}',
+          '*.config.ts',
+          'knip.ts',
+        ],
+        rules: {
+          'import/no-default-export': 'off',
         },
       },
       {
@@ -329,7 +372,7 @@ export default defineConfig({
           console.error('  Linux: https://github.com/gitleaks/gitleaks#installation 참조');
           console.error('  Windows: choco install gitleaks\n');
 
-          throw error || new Error('gitleaks가 설치되어 있지 않습니다.');
+          throw error ?? new Error('gitleaks가 설치되어 있지 않습니다.');
         }
 
         return 'gitleaks protect --staged --redact';

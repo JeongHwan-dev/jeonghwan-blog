@@ -149,7 +149,7 @@ describe('renderArticleMDX', () => {
   });
 
   it('MDX 문법이 잘못되면 오류를 던져요', async () => {
-    await expect(renderArticleMDX('<div>닫지 않은 태그')).rejects.toThrow();
+    await expect(renderArticleMDX('<div>닫지 않은 태그')).rejects.toThrow('Expected a closing tag');
   });
 
   describe('이미지', () => {
