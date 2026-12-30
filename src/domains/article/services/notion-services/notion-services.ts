@@ -92,6 +92,7 @@ const getAllPublishedArticleList = unstable_cache(
 
     do {
       const response = await notion.databases.query({
+        // oxlint-disable-next-line typescript/no-non-null-assertion -- 빌드에 필수인 환경 변수예요.
         database_id: process.env.NOTION_DATABASE_ID!,
         filter: getArticleStatusFilter(),
         page_size: 100,
