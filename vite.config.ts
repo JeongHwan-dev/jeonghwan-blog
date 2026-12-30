@@ -2,8 +2,12 @@ import { spawnSync } from 'node:child_process';
 
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
+import { playwright } from 'vite-plus/test/browser-playwright';
+import { configDefaults } from 'vite-plus/test/config';
 
 const isCI = process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true';
+
+const BROWSER_TEST_GLOB = 'src/**/*.browser.test.{ts,tsx}';
 
 const DOMAINS = ['article', 'author'];
 
@@ -58,9 +62,36 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_SITE_URL: 'https://blog.example.com',
     },
-    environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
-    setupFiles: ['./vitest.setup.ts'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          environment: 'jsdom',
+          exclude: [...configDefaults.exclude, BROWSER_TEST_GLOB],
+          include: ['src/**/*.test.{ts,tsx}'],
+          name: 'unit',
+          pool: 'threads',
+          setupFiles: ['./vitest.setup.ts'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          browser: {
+            enabled: true,
+            headless: true,
+            instances: [
+              {
+                browser: 'chromium',
+              },
+            ],
+            provider: playwright(),
+          },
+          include: [BROWSER_TEST_GLOB],
+          name: 'browser',
+        },
+      },
+    ],
   },
   lint: {
     plugins: [
