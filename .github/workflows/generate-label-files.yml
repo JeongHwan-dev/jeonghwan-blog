@@ -8,6 +8,7 @@ on:
 jobs:
   sync-labels:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
@@ -43,9 +44,11 @@ jobs:
 
       - name: Commit changes
         if: steps.verify-changed-files.outputs.changed == 'true'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add .github/labels/labels.json
           git commit -m "chore(label): labels.config.mjs 업데이트에 따라 관련 파일 자동 동기화"
-          git push origin HEAD:${{ github.head_ref }}
+          git push origin "HEAD:$HEAD_REF"
