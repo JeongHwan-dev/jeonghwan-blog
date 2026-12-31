@@ -6,6 +6,8 @@ import { useState } from 'react';
 import { cn } from 'cn';
 import { Play } from 'lucide-react';
 
+import { getYouTubeThumbnailUrl } from '@/shared/utils';
+
 import type { ComponentProps } from 'react';
 
 interface YouTubePlayerProps extends ComponentProps<'div'> {
@@ -48,7 +50,7 @@ function YouTubePlayer({
           onClick={() => setIsPlaying(true)}
         >
           <Image
-            src={thumbnailUrl ?? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+            src={thumbnailUrl ?? getYouTubeThumbnailUrl(videoId)}
             alt=""
             fill
             fetchPriority={priority ? 'high' : undefined}
