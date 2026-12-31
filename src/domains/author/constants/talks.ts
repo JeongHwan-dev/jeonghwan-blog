@@ -66,8 +66,12 @@ export function getTalkThumbnailUrl({
   thumbnailImageUrl,
   videoId,
 }: Pick<Talk, 'thumbnailImageUrl' | 'videoId'>) {
-  if (thumbnailImageUrl !== undefined || videoId === undefined) {
+  if (thumbnailImageUrl !== undefined) {
     return thumbnailImageUrl;
+  }
+
+  if (videoId === undefined) {
+    return undefined;
   }
 
   return getYouTubeThumbnailUrl(videoId, 'maxresdefault');
