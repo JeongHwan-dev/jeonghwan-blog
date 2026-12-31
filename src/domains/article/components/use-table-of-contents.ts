@@ -33,6 +33,12 @@ function flattenToc(toc: Toc, depth = 0): TableOfContentsItem[] {
   ]);
 }
 
+/**
+ * 항목 인덱스가 활성 범위에 속하는지 확인합니다
+ * @param index 확인할 항목의 인덱스
+ * @param range 활성 범위, 없으면 null
+ * @returns first와 last를 포함한 범위 안이면 true, range가 null이면 false
+ */
 function isInRange(index: number, range: ActiveRange | null) {
   return range !== null && index >= range.first && index <= range.last;
 }
@@ -82,6 +88,11 @@ function getVisibleRange(itemList: TableOfContentsItem[]) {
       };
 }
 
+/**
+ * 목차를 평탄화하고 스크롤·리사이즈에 따라 화면에 보이는 목차 범위를 추적합니다
+ * @param toc rehype-extract-toc가 만든 중첩 목차
+ * @returns itemList는 깊이가 붙은 평탄화 목차(id 없는 항목 제외), activeRange는 보이는 항목의 인덱스 범위(보이는 제목이 없고 지나간 제목도 없으면 null)
+ */
 function useTableOfContents(toc: Toc) {
   const itemList = flattenToc(toc);
   const [activeRange, setActiveRange] = useState<ActiveRange | null>(null);

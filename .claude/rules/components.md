@@ -13,4 +13,4 @@ paths:
 - 스타일은 Tailwind 클래스로 쓰고, 조건부 클래스는 `cn` 패키지의 `cn`으로 합쳐요. 모바일 기준으로 쓰고 `md:` 같은 접두사로 넓혀요.
 - 기본 UI는 `src/shared/components`의 shadcn/ui 컴포넌트를 먼저 써요. 새 shadcn 컴포넌트도 그 폴더에 추가해요(`components.json`).
 - 이미지는 `next/image`를 쓰고, 대화형 요소에는 접근 가능한 이름을 줘요.
-- 내보내는 유틸 함수에는 한 줄 요약과 `@param`, `@returns`를 담은 JSDoc을 달아요(`src/shared/utils/format-date.ts` 참고).
+- `.ts` 파일에서 내보내는 함수와 훅에는 한 줄 요약과 `@param`, `@returns`를 담은 JSDoc을 달아요(`src/shared/utils/format-date.ts` 참고). `pnpm check`의 린트가 강제해요.

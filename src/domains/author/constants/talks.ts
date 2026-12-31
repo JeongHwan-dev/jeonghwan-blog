@@ -62,6 +62,13 @@ export const TALK_LIST: Talk[] = [
   },
 ].toSorted((a, b) => b.date.localeCompare(a.date));
 
+/**
+ * 발표의 썸네일 주소를 정합니다
+ * @param talk 썸네일 정보를 가진 발표
+ * @param talk.thumbnailImageUrl 직접 지정한 썸네일 주소, 있으면 우선 사용
+ * @param talk.videoId YouTube 영상 ID, 썸네일 주소가 없을 때 maxresdefault 썸네일로 대체
+ * @returns 썸네일 주소, 둘 다 없으면 undefined
+ */
 export function getTalkThumbnailUrl({
   thumbnailImageUrl,
   videoId,

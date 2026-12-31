@@ -26,14 +26,29 @@ function getRailX(depth: number) {
   return RAIL_BASE_X + Math.min(depth, MAX_RAIL_DEPTH) * RAIL_DEPTH_INDENT;
 }
 
+/**
+ * 항목 행에서 레일 선이 시작하는 세로 위치를 계산합니다
+ * @param index 항목의 0부터 시작하는 순서
+ * @returns 레일 상단 기준 세로 위치 (px), 행 위 여백을 더한 값
+ */
 function getRailTop(index: number) {
   return index * ROW_HEIGHT + ROW_PADDING;
 }
 
+/**
+ * 항목 행에서 레일 선이 끝나는 세로 위치를 계산합니다
+ * @param index 항목의 0부터 시작하는 순서
+ * @returns 레일 상단 기준 세로 위치 (px), 행 아래 여백을 뺀 값
+ */
 function getRailBottom(index: number) {
   return (index + 1) * ROW_HEIGHT - ROW_PADDING;
 }
 
+/**
+ * 목차 항목 텍스트의 왼쪽 들여쓰기를 계산합니다
+ * @param depth 항목의 중첩 깊이 (최대 2까지만 반영)
+ * @returns 들여쓰기 (px)
+ */
 function getTextIndent(depth: number) {
   return TEXT_BASE_INDENT + Math.min(depth, MAX_RAIL_DEPTH) * TEXT_DEPTH_INDENT;
 }
@@ -81,6 +96,11 @@ function getCurveCommand([, startHandle, endHandle, end]: Curve) {
   return `C${startHandle.x} ${startHandle.y} ${endHandle.x} ${endHandle.y} ${end.x} ${end.y}`;
 }
 
+/**
+ * 목차 항목의 깊이에 맞춰 레일의 SVG 경로와 크기를 계산합니다
+ * @param itemList 평탄화된 목차 항목 목록
+ * @returns 레일 정보. height는 전체 높이(px), offsetList는 항목별 경로 시작 거리(px), path는 SVG path의 d 값, width는 레일 너비(px)
+ */
 function getRail(itemList: TableOfContentsItem[]) {
   const xList = itemList.map(({ depth }) => getRailX(depth));
 
@@ -111,6 +131,12 @@ function getRail(itemList: TableOfContentsItem[]) {
   };
 }
 
+/**
+ * 활성 점이 레일 경로를 따라 놓일 거리를 계산합니다
+ * @param activeRange 현재 화면에 보이는 목차 범위, 없으면 null
+ * @param offsetList getRail이 계산한 항목별 경로 시작 거리 목록 (px)
+ * @returns 경로 시작점부터의 거리 (px). 위로 스크롤 중이면 첫 항목의 시작, 아니면 마지막 항목의 끝이며, activeRange가 null이면 0
+ */
 function getDotDistance(activeRange: ActiveRange | null, offsetList: number[]) {
   if (activeRange === null) {
     return 0;
