@@ -1,15 +1,14 @@
-import { unstable_cache } from 'next/cache';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import withToc from '@stefanprobst/rehype-extract-toc';
 import { cn } from 'cn';
-import { imageSize } from 'image-size';
 import { evaluate } from 'next-mdx-remote-client/rsc';
 import { rehypePrettyCode } from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
+import { getImageSize } from '@/domains/article/services';
 import { OPTIMIZABLE_IMAGE_HOSTNAMES } from '@/shared/constants';
 import { isInternalLink } from '@/shared/utils';
 import { CodeCopyButton } from './code-copy-button';
@@ -58,30 +57,6 @@ function CustomFigure({ children, className, ...rest }: ComponentProps<'figure'>
 
 const isOptimizableImageUrl = (src: string) =>
   src.startsWith('/') || OPTIMIZABLE_IMAGE_HOSTNAMES.includes(URL.parse(src)?.hostname ?? '');
-
-const getImageSize = unstable_cache(
-  async (src: string) => {
-    const response = await fetch(src);
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch image: ${response.status} ${src}`);
-    }
-
-    const { height, orientation, width } = imageSize(new Uint8Array(await response.arrayBuffer()));
-    const isRotated = orientation !== undefined && orientation >= 5;
-
-    return isRotated
-      ? {
-          height: width,
-          width: height,
-        }
-      : {
-          height,
-          width,
-        };
-  },
-  ['image-size'],
-);
 
 async function CustomImage({ alt = '', className, src, title }: ComponentProps<'img'>) {
   if (typeof src !== 'string') {
