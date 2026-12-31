@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/labels/labels.config.mjs'
+      - '.github/scripts/generate-labels.mjs'
 
 jobs:
   sync-labels:
