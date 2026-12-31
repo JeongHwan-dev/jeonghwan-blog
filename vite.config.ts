@@ -247,7 +247,7 @@ export default defineConfig({
       },
       {
         files: [
-          'src/app/**/{page,layout,loading,error,not-found,robots,sitemap,manifest}.{ts,tsx}',
+          'src/app/**/{page,layout,loading,error,global-error,not-found,robots,sitemap,manifest}.{ts,tsx}',
           '*.config.ts',
           'knip.ts',
         ],

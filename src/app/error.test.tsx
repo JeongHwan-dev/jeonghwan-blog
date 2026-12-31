@@ -4,10 +4,10 @@ import { expect, it, vi } from 'vite-plus/test';
 
 import ErrorPage from './error';
 
-it('오류 화면에서 다시 시도를 누르면 reset을 불러요', async () => {
-  const reset = vi.fn();
+it('오류 화면에서 다시 시도를 누르면 retry를 불러요', async () => {
+  const retry = vi.fn();
 
-  render(<ErrorPage error={new Error('실패')} reset={reset} />);
+  render(<ErrorPage retry={retry} />);
 
   expect(
     screen.getByRole('heading', {
@@ -21,5 +21,5 @@ it('오류 화면에서 다시 시도를 누르면 reset을 불러요', async ()
     }),
   );
 
-  expect(reset).toHaveBeenCalledOnce();
+  expect(retry).toHaveBeenCalledOnce();
 });
