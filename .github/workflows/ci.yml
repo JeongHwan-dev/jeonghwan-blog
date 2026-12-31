@@ -177,8 +177,8 @@ jobs:
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run browser tests
-        run: pnpm test --project browser
+      - name: Run tests with coverage
+        run: pnpm test:coverage
 
       - name: Run Playwright
         run: pnpm test:e2e
