@@ -1,6 +1,7 @@
 import { cn } from 'cn';
 
 import { Skeleton } from '@/shared/components';
+import { TAG_FILTER_RAIL_CLASS_NAME } from './tag-filter-rail';
 
 const CHIP_WIDTH_LIST = [
   'w-18',
@@ -15,9 +16,6 @@ const CHIP_WIDTH_LIST = [
   'w-18',
 ];
 
-const TAG_FILTER_RAIL_CLASS_NAME =
-  'flex gap-2 pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-1.5rem),transparent)]';
-
 function TagFilterListSkeleton() {
   return (
     <ul className={cn(TAG_FILTER_RAIL_CLASS_NAME, 'overflow-hidden')}>
@@ -31,4 +29,4 @@ function TagFilterListSkeleton() {
   );
 }
 
-export { TAG_FILTER_RAIL_CLASS_NAME, TagFilterListSkeleton };
+export { TagFilterListSkeleton };

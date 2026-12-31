@@ -5,7 +5,7 @@ import { use } from 'react';
 
 import { cn } from 'cn';
 
-import { TAG_FILTER_RAIL_CLASS_NAME } from './tag-filter-list-skeleton';
+import { TAG_FILTER_RAIL_CLASS_NAME } from './tag-filter-rail';
 
 import type { ArticleTagFilterItem } from '@/domains/article/services';
 
