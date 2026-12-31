@@ -1,6 +1,6 @@
 # Jeonghwan's Blog
 
-웹 개발 지식과 실무 경험을 나누는 테크 블로그예요. Notion을 CMS로 쓰고, Next.js App Router로 만들어 Vercel에 배포해요.
+웹 개발 지식과 실무 경험을 나누는 [테크 블로그](https://jeonghwan.blog)예요. Notion을 CMS로 쓰고, Next.js App Router로 만들어 Vercel에 배포해요.
 
 ## 시작하기
 
@@ -50,3 +50,49 @@ pnpm changeset            # changeset 추가
 
 의존 방향은 `app → domains → shared`예요. `shared`는 `domains`를, 도메인은 다른 도메인을 import하지 않아요.
 
+## CI
+
+PR에서는 아래 검사가 돌아요.
+
+| 검사                | 내용                                                                        |
+| ------------------- | --------------------------------------------------------------------------- |
+| Check · Knip · Test | 포맷·린트·타입 검사, 미사용 코드 검사, 단위 테스트                          |
+| Build               | 프로덕션 빌드. 결과물을 E2E job에 넘겨요                                    |
+| E2E                 | 브라우저 테스트와 Playwright E2E                                            |
+| Changeset           | `feat/`, `fix/`, `perf/` 브랜치가 배포 결과물을 바꾸면 changeset을 요구해요 |
+| Compressed Size     | 번들 크기 변화를 PR 코멘트로 남겨요                                         |
+| React Doctor        | React 안티패턴 진단                                                         |
+| Lint PR Title       | PR 제목이 커밋 규칙을 따르는지 검사해요                                     |
+
+## 배포
+
+`main`에 병합해도 바로 운영에 나가지 않아요. 릴리스 태그가 생길 때만 운영에 반영해요.
+
+```mermaid
+flowchart LR
+  A[PR + changeset] -->|병합| B[main]
+  B --> C[Version PR 갱신]
+  C --> D[dev 도메인에서 확인]
+  D -->|Version PR 병합| E[태그 · 릴리스 노트]
+  E --> F[운영 도메인으로 promote]
+```
+
+1. 릴리스에 남길 변경은 PR에 changeset을 넣어요. 기능 추가는 minor, 버그 수정과 성능 최적화는 patch예요.
+2. `main`에 병합되면 Release 워크플로가 Version PR(`changeset-release/main`)을 만들거나 갱신해요. Vercel은 운영 빌드를 만들어 두기만 하고 도메인에는 연결하지 않아요.
+3. Version PR 브랜치의 Preview 배포가 `dev.jeonghwan.blog`에 연결돼 있어서, 운영에 나가기 전에 여기서 확인해요.
+4. Version PR을 병합하면 `package.json` 버전과 `CHANGELOG.md`가 갱신되고 `vX.Y.Z` 태그와 GitHub 릴리스가 생겨요.
+5. Release 워크플로가 그 커밋의 운영 빌드를 찾아 `vercel promote`로 `jeonghwan.blog`에 연결해요.
+
+Release 워크플로를 수동으로 실행하면 가장 최근 태그의 빌드를 다시 promote해요.
+
+### 구성
+
+배포용 브랜치를 따로 두지 않고, Vercel Git 연동과 GitHub Actions를 나눠 써요. 빌드는 Vercel이 하고, 언제 운영에 연결할지는 Release 워크플로가 정해요.
+
+| 구성 요소                       | 역할                                                                                                                 |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Vercel Git 연동                 | 푸시마다 빌드해요. `main`은 운영 빌드, 나머지 브랜치는 Preview예요                                                   |
+| Vercel 프로젝트 설정            | 운영 도메인 자동 연결을 꺼서 `main` 빌드가 곧바로 운영에 나가지 않게 해요. dev 도메인은 Version PR 브랜치에 연결해요 |
+| `vercel.json`                   | `src`, `public`, 의존성, Next·TS 설정이 바뀌지 않은 커밋은 빌드를 건너뛰어요                                         |
+| `.changeset/config.json`        | 비공개 패키지에도 버전과 태그를 만들고, 변경 기록을 GitHub PR 링크와 함께 남겨요                                     |
+| `.github/workflows/release.yml` | `changesets/action`으로 Version PR과 태그를 만들고, 태그가 생기면 Vercel CLI로 promote해요                           |
