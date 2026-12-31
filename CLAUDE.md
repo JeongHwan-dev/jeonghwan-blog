@@ -50,6 +50,7 @@ pnpm changeset            # 릴리스에 남길 변경의 changeset 추가
 ## Agents & Skills
 
 - `.claude/skills/commit`, `branch`, `pr`: 이 저장소의 git 워크플로예요. 실행 전에 초안을 보여 주고 승인을 기다려요.
+- `.claude/skills/verify-blog`: 프로덕션 빌드를 3100 포트에 띄우고 브라우저로 직접 조작해 스크린샷 증거를 남겨요. 화면이나 흐름을 바꾼 뒤 동작을 확인할 때 써요.
 - `.claude/agents/code-reviewer`: 현재 브랜치를 위 규칙에 비춰 리뷰해요. 파일은 고치지 않아요.
 - `.claude/agents/doc-writer`: 코드는 건드리지 않고 JSDoc만 쓰고 고쳐요.
 - `.claude/skills/vercel-react-best-practices`, `web-design-guidelines`: React·Next.js 성능과 UI 점검용이에요.
