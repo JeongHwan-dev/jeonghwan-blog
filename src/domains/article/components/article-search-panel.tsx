@@ -34,8 +34,11 @@ const fetchArticleSearchList = async (): Promise<Article[]> => {
   return articleList;
 };
 
-const matchesKeyword = ({ description = '', tagList = [], title }: Article, keyword: string) =>
-  [title, description, ...tagList].some((text) => text.toLowerCase().includes(keyword));
+const matchesKeyword = ({ description = '', tagList = [], title }: Article, keyword: string) => {
+  const lowerKeyword = keyword.toLowerCase();
+
+  return [title, description, ...tagList].some((text) => text.toLowerCase().includes(lowerKeyword));
+};
 
 function HighlightedText({ keyword, text }: HighlightedTextProps) {
   return text.split(new RegExp(`(${escapeRegExp(keyword)})`, 'gi')).map((part, index) =>
@@ -72,7 +75,7 @@ function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
   const resultList =
     trimmedKeyword === ''
       ? []
-      : articleList.filter((article) => matchesKeyword(article, trimmedKeyword.toLowerCase()));
+      : articleList.filter((article) => matchesKeyword(article, trimmedKeyword));
 
   const getResultId = (index: number) => `${resultIdPrefix}-${index}`;
 
