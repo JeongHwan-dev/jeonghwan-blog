@@ -1,3 +1,4 @@
+export { getImageSize } from './get-image-size';
 export {
   ALL_TAG_NAME,
   getArticleBySlug,
