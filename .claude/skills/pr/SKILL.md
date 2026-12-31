@@ -1,7 +1,7 @@
 ---
 name: pr
 description: 현재 브랜치의 커밋을 분석해 PR 제목과 본문 초안을 만들고, 승인을 받은 뒤 PR을 생성해요. PR을 올릴 때 사용해요.
-allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
+allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion, Skill
 ---
 
 # Pull Request
@@ -40,7 +40,7 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
 | 섹션 | 내용 |
 | --- | --- |
 | 🎯 배경 | 첫 문장은 이 PR의 목표. 이어서 왜 필요한지 2~3줄 |
-| 📝 변경 사항 | `git log main..HEAD --oneline`과 `git diff main...HEAD --stat`을 근거로 한 불릿. 파일 이름을 나열하지 말고 무엇이 바뀌었는지 써요. 화면이 바뀌면 사용자가 채울 Before/After 스크린샷 표를 불릿 아래에 둬요 |
+| 📝 변경 사항 | `git log main..HEAD --oneline`과 `git diff main...HEAD --stat`을 근거로 한 불릿. 파일 이름을 나열하지 말고 무엇이 바뀌었는지 써요. 화면이 바뀌면 불릿 아래에 `<!-- before-and-after:start -->`와 `<!-- before-and-after:end -->` 마커 쌍만 둬요. 표는 PR 생성 뒤에 채워요 |
 | 📦 범위 | 이 PR에 담은 것과 일부러 뺀 것, 후속 PR로 미룬 것 |
 | ⚖️ 트레이드오프 | 리뷰어가 물어볼 만한, 고르지 않은 대안과 그 이유만. 커밋과 diff에서 의도가 드러나지 않으면 추측하지 말고 사용자에게 물어봐요 |
 | 💥 영향 범위 | diff 밖에서 깨질 수 있는 곳(호출부·화면·API·설정)과 안전하다고 본 근거. 바꾼 export는 `grep`으로 호출부를 확인해요 |
@@ -60,6 +60,18 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
    ```
 
 6. PR URL을 알려 줘요.
+7. 화면이 바뀐 PR이면 `before-and-after` 스킬로 스크린샷을 찍어 마커 자리에 붙여요 (아래).
+
+## 스크린샷
+
+- Before는 운영 사이트, After는 로컬 dev 서버(`http://localhost:3000`)에서 찍어요. 같은 경로와 뷰포트로 데스크톱·모바일 한 쌍씩이에요.
+- 운영이 `main`보다 뒤처져 다른 변경이 섞이면 Before를 `main`의 로컬 빌드에서 찍어요.
+- 글 목록은 실제 노션 글이라 달라질 수 있으니, 바뀐 영역만 찍을 수 있으면 그 영역만 찍어요.
+- 파일은 `captures/<viewport>-<before|after>.png`로 저장해요. `captures/`는 git이 무시해요.
+- 포매터는 `node ~/.claude/skills/before-and-after/scripts/format.mjs`로 실행해요. 그 스킬 문서의 `skill/scripts/format.mjs`는 upstream 저장소 기준 경로예요.
+- 붙인 뒤 PR 본문에 `./captures/` 경로가 남지 않았는지 확인해요.
+- `agent-browser`가 없거나 `gh`가 2.99 미만이면 본문에서 마커를 지우고, 건너뛰었다고 알려요.
+- 이미 승인받은 PR의 마커 블록만 바꾸므로 다시 승인을 받지 않아요.
 
 ## 최종 확인
 
