@@ -10,6 +10,5 @@ export {
 export type {
   Article,
   ArticleTagFilterItem,
-  GetPublishedArticleListRequestParams,
   GetPublishedArticleListResponse,
 } from './notion-services/notion-services.types';
