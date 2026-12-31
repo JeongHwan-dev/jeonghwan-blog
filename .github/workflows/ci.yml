@@ -8,6 +8,10 @@ on:
       - '**/*.md'
       - '.claude/**'
       - '.vscode/**'
+      - '.gitignore'
+      - '.vite-hooks/**'
+      - '.github/renovate.json'
+      - 'vercel.json'
   pull_request:
     branches:
       - main
@@ -15,6 +19,10 @@ on:
       - '**/*.md'
       - '.claude/**'
       - '.vscode/**'
+      - '.gitignore'
+      - '.vite-hooks/**'
+      - '.github/renovate.json'
+      - 'vercel.json'
 
 permissions:
   contents: read
