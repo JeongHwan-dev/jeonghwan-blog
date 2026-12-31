@@ -1,3 +1,5 @@
+import { getYouTubeThumbnailUrl } from '@/shared/utils';
+
 interface Talk {
   date: string;
   description: string;
@@ -68,5 +70,5 @@ export function getTalkThumbnailUrl({
     return thumbnailImageUrl;
   }
 
-  return `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+  return getYouTubeThumbnailUrl(videoId, 'maxresdefault');
 }
