@@ -37,4 +37,4 @@ function AuthorAvatar({ className, size, ...props }: AuthorAvatarProps) {
   );
 }
 
-export { AuthorAvatar, authorAvatarVariants };
+export { AuthorAvatar };
