@@ -10,7 +10,8 @@ const { pageToMarkdownMock, queryMock, toMarkdownStringMock, unstableCacheMock }
   }),
 );
 
-vi.mock('@notionhq/client', () => ({
+vi.mock('@notionhq/client', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@notionhq/client')>()),
   Client: class {
     databases = {
       query: queryMock,

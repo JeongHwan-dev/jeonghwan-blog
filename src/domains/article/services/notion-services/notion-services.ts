@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 
-import { Client } from '@notionhq/client';
+import { Client, collectPaginatedAPI } from '@notionhq/client';
 import { countBy, identity, trim } from 'es-toolkit';
 import { NotionToMarkdown } from 'notion-to-md';
 
@@ -87,34 +87,22 @@ const getArticleMetadata = ({ id, properties }: PageObjectResponse): Article => 
 
 const getAllPublishedArticleList = unstable_cache(
   async (): Promise<Article[]> => {
-    const articleList: Article[] = [];
-    let startCursor: string | undefined;
+    const pageList = await collectPaginatedAPI(notion.databases.query, {
+      // oxlint-disable-next-line typescript/no-non-null-assertion -- 빌드에 필수인 환경 변수예요.
+      database_id: process.env.NOTION_DATABASE_ID!,
+      filter: getArticleStatusFilter(),
+      page_size: 100,
+      sorts: [
+        {
+          direction: 'descending',
+          property: 'Date',
+        },
+      ],
+    });
 
-    do {
-      const response = await notion.databases.query({
-        // oxlint-disable-next-line typescript/no-non-null-assertion -- 빌드에 필수인 환경 변수예요.
-        database_id: process.env.NOTION_DATABASE_ID!,
-        filter: getArticleStatusFilter(),
-        page_size: 100,
-        sorts: [
-          {
-            direction: 'descending',
-            property: 'Date',
-          },
-        ],
-        start_cursor: startCursor,
-      });
-
-      articleList.push(
-        ...response.results
-          .filter((page): page is PageObjectResponse => 'properties' in page)
-          .map(getArticleMetadata),
-      );
-
-      startCursor = response.next_cursor ?? undefined;
-    } while (startCursor !== undefined);
-
-    return articleList;
+    return pageList
+      .filter((page): page is PageObjectResponse => 'properties' in page)
+      .map(getArticleMetadata);
   },
   ['published-article-list', String(isProductionEnv)],
   {
