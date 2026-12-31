@@ -1,4 +1,4 @@
-import { range, sumBy, windowed } from 'es-toolkit';
+import { range, sum, sumBy, windowed } from 'es-toolkit';
 
 import type { ActiveRange, TableOfContentsItem } from './use-table-of-contents';
 
@@ -77,29 +77,31 @@ function getCurveLength(curve: Curve) {
   return sumBy(windowed(pointList, 2), ([from, to]) => Math.hypot(to.x - from.x, to.y - from.y));
 }
 
+function getCurveCommand([, startHandle, endHandle, end]: Curve) {
+  return `C${startHandle.x} ${startHandle.y} ${endHandle.x} ${endHandle.y} ${end.x} ${end.y}`;
+}
+
 function getRail(itemList: TableOfContentsItem[]) {
-  const offsetList: number[] = [];
-  let path = '';
-  let length = 0;
+  const xList = itemList.map(({ depth }) => getRailX(depth));
 
-  for (const [index, { depth }] of itemList.entries()) {
-    const x = getRailX(depth);
-    const top = getRailTop(index);
+  const curveList = windowed(xList, 2).map(([fromX, toX], index) =>
+    getCurve(fromX, toX, getRailBottom(index)),
+  );
 
-    if (index === 0) {
-      path += `M${x} ${top}`;
-    } else {
-      const curve = getCurve(getRailX(itemList[index - 1].depth), x, top - ROW_GAP);
-      const [, startHandle, endHandle, end] = curve;
+  const curveLengthList = curveList.map(getCurveLength);
 
-      path += `C${startHandle.x} ${startHandle.y} ${endHandle.x} ${endHandle.y} ${end.x} ${end.y}`;
-      length += getCurveLength(curve);
-    }
+  const path = xList
+    .map((x, index) => {
+      const start =
+        index === 0 ? `M${x} ${getRailTop(index)}` : getCurveCommand(curveList[index - 1]);
 
-    path += `L${x} ${getRailBottom(index)}`;
-    offsetList.push(length);
-    length += ROW_LINE_LENGTH;
-  }
+      return `${start}L${x} ${getRailBottom(index)}`;
+    })
+    .join('');
+
+  const offsetList = xList.map(
+    (_, index) => index * ROW_LINE_LENGTH + sum(curveLengthList.slice(0, index)),
+  );
 
   return {
     height: itemList.length * ROW_HEIGHT,
