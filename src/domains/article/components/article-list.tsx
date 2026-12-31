@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { use } from 'react';
 
 import { useInfiniteQuery } from '@tanstack/react-query';
+import { range } from 'es-toolkit';
 import { stringify } from 'es-toolkit/query-string';
 import { useIntersectionObserver } from 'react-simplikit';
 
@@ -96,16 +97,11 @@ function ArticleList({ articleListPromise, excludeFeatured = false, tag }: Artic
           },
         )}
         {isFetchingNextPage &&
-          Array.from(
-            {
-              length: 2,
-            },
-            (_, index) => (
-              <li key={index}>
-                <ArticleCardSkeleton />
-              </li>
-            ),
-          )}
+          range(2).map((index) => (
+            <li key={index}>
+              <ArticleCardSkeleton />
+            </li>
+          ))}
       </ul>
       {isFetchNextPageError && !isFetchingNextPage && (
         <div className="flex flex-col items-center gap-3 py-8">

@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import withToc from '@stefanprobst/rehype-extract-toc';
 import { cn } from 'cn';
+import { isNil } from 'es-toolkit';
 import { evaluate } from 'next-mdx-remote-client/rsc';
 import { rehypePrettyCode } from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
@@ -19,7 +20,7 @@ import type { Toc } from '@stefanprobst/rehype-extract-toc';
 import type { MDXComponents } from 'next-mdx-remote-client/rsc';
 
 function CustomLink({ className, href, ...rest }: ComponentProps<'a'>) {
-  if (href === null || href === undefined) {
+  if (isNil(href)) {
     return <span className={cn('text-muted-foreground', className)} {...rest} />;
   }
 
