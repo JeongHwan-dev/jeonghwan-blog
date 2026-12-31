@@ -1,10 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
 
 import { cn } from 'cn';
 import { Play } from 'lucide-react';
+import { useBooleanState } from 'react-simplikit';
 
 import { getYouTubeThumbnailUrl } from '@/shared/utils';
 
@@ -26,7 +26,7 @@ function YouTubePlayer({
   videoId,
   ...props
 }: YouTubePlayerProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, { setTrue: play }] = useBooleanState(false);
 
   return (
     <div
@@ -47,7 +47,7 @@ function YouTubePlayer({
           type="button"
           aria-label={`${title ?? 'YouTube'} 영상 재생`}
           className="group bg-muted absolute inset-0 size-full cursor-pointer"
-          onClick={() => setIsPlaying(true)}
+          onClick={play}
         >
           <Image
             src={thumbnailUrl ?? getYouTubeThumbnailUrl(videoId)}
