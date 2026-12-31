@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   release:
-    name: Release
+    name: Version or Promote Release
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

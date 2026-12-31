@@ -44,7 +44,7 @@ concurrency:
 
 jobs:
   react-doctor:
-    name: React Doctor
+    name: Diagnose React Code
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
