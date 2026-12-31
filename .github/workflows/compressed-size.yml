@@ -4,13 +4,18 @@ on:
   pull_request:
     branches:
       - main
-    paths-ignore:
-      - '**/*.md'
-      - '.claude/**'
-      - '.vscode/**'
-      - 'e2e/**'
-      - '**/*.test.ts'
-      - '**/*.test.tsx'
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'next.config.ts'
+      - 'tsconfig.json'
+      - 'components.json'
+      - '.github/workflows/compressed-size.yml'
+      - '!**/*.test.ts'
+      - '!**/*.test.tsx'
 
 permissions:
   contents: read

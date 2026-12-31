@@ -3,22 +3,34 @@ name: React Doctor
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths-ignore:
-      - '**/*.md'
-      - '.claude/**'
-      - '.vscode/**'
-      - 'e2e/**'
-      - '**/*.test.ts'
-      - '**/*.test.tsx'
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'next.config.ts'
+      - 'tsconfig.json'
+      - 'components.json'
+      - 'doctor.config.json'
+      - '.github/workflows/react-doctor.yml'
+      - '!**/*.test.ts'
+      - '!**/*.test.tsx'
   push:
     branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - '.claude/**'
-      - '.vscode/**'
-      - 'e2e/**'
-      - '**/*.test.ts'
-      - '**/*.test.tsx'
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'next.config.ts'
+      - 'tsconfig.json'
+      - 'components.json'
+      - 'doctor.config.json'
+      - '.github/workflows/react-doctor.yml'
+      - '!**/*.test.ts'
+      - '!**/*.test.tsx'
 
 permissions:
   contents: read
