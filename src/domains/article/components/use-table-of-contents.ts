@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { takeWhile } from 'es-toolkit';
+
 import type { Toc } from '@stefanprobst/rehype-extract-toc';
 
 interface TableOfContentsItem {
@@ -13,6 +15,8 @@ interface ActiveRange {
   isMovingUp: boolean;
   last: number;
 }
+
+type HeadingPosition = 'above' | 'below' | 'missing' | 'visible';
 
 function flattenToc(toc: Toc, depth = 0): TableOfContentsItem[] {
   return toc.flatMap(({ children = [], id, value }) => [
@@ -33,42 +37,42 @@ function isInRange(index: number, range: ActiveRange | null) {
   return range !== null && index >= range.first && index <= range.last;
 }
 
-function getVisibleRange(itemList: TableOfContentsItem[]) {
-  let lastAbove = -1;
-  let first = -1;
-  let last = -1;
+function getHeadingPosition(id: string): HeadingPosition {
+  const heading = document.getElementById(id);
 
-  for (const [index, { id }] of itemList.entries()) {
-    const heading = document.getElementById(id);
-
-    if (heading === null) {
-      continue;
-    }
-
-    const rect = heading.getBoundingClientRect();
-
-    if (rect.bottom > window.innerHeight) {
-      break;
-    }
-
-    if (rect.top < Number.parseFloat(getComputedStyle(heading).scrollMarginTop)) {
-      lastAbove = index;
-      continue;
-    }
-
-    if (first === -1) {
-      first = index;
-    }
-
-    last = index;
+  if (heading === null) {
+    return 'missing';
   }
+
+  const rect = heading.getBoundingClientRect();
+
+  if (rect.bottom > window.innerHeight) {
+    return 'below';
+  }
+
+  if (rect.top < Number.parseFloat(getComputedStyle(heading).scrollMarginTop)) {
+    return 'above';
+  }
+
+  return 'visible';
+}
+
+function getVisibleRange(itemList: TableOfContentsItem[]) {
+  const positionList = takeWhile(
+    itemList.map(({ id }) => getHeadingPosition(id)),
+    (position) => position !== 'below',
+  );
+
+  const first = positionList.indexOf('visible');
 
   if (first !== -1) {
     return {
       first,
-      last,
+      last: positionList.lastIndexOf('visible'),
     };
   }
+
+  const lastAbove = positionList.lastIndexOf('above');
 
   return lastAbove === -1
     ? null
