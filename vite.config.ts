@@ -106,6 +106,7 @@ export default defineConfig({
       'node',
       'oxc',
       'vitest',
+      'jsdoc',
     ],
     jsPlugins: [
       {
@@ -115,6 +116,10 @@ export default defineConfig({
       {
         name: '@stylistic',
         specifier: '@stylistic/eslint-plugin',
+      },
+      {
+        name: 'jsdoc-js',
+        specifier: 'eslint-plugin-jsdoc',
       },
     ],
     options: {
@@ -223,6 +228,15 @@ export default defineConfig({
       'react-perf/jsx-no-new-object-as-prop': 'off',
       'react-perf/jsx-no-new-function-as-prop': 'off',
       'vite-plus/prefer-vite-plus-imports': 'error',
+      'jsdoc/require-param': 'error',
+      'jsdoc/require-returns': 'error',
+      'eslint/no-warning-comments': [
+        'error',
+        {
+          terms: ['ponytail'],
+          location: 'start',
+        },
+      ],
     },
     overrides: [
       {
@@ -253,6 +267,22 @@ export default defineConfig({
         ],
         rules: {
           'import/no-default-export': 'off',
+        },
+      },
+      {
+        files: ['src/domains/**/*.ts', 'src/shared/**/*.ts'],
+        rules: {
+          'jsdoc-js/require-jsdoc': [
+            'error',
+            {
+              publicOnly: true,
+              require: {
+                ArrowFunctionExpression: true,
+                FunctionDeclaration: true,
+                FunctionExpression: true,
+              },
+            },
+          ],
         },
       },
       {

@@ -83,6 +83,14 @@ interface CreatePageMetadataParams {
   title?: string;
 }
 
+/**
+ * 페이지별 메타데이터를 만듭니다
+ * @param params 페이지 정보
+ * @param params.description 페이지 설명 (기본값 블로그 설명)
+ * @param params.path 페이지 경로, canonical과 Open Graph url로 사용
+ * @param params.title 페이지 제목, 없으면 metadata의 title은 넣지 않고 Open Graph 제목만 블로그 제목으로 대체
+ * @returns canonical, 피드 링크, Open Graph를 담은 Next.js Metadata
+ */
 export const createPageMetadata = ({
   description = BLOG.description,
   path,
