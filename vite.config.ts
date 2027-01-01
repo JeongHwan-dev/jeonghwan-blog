@@ -121,6 +121,10 @@ export default defineConfig({
         name: 'jsdoc-js',
         specifier: 'eslint-plugin-jsdoc',
       },
+      {
+        name: 'shadcn',
+        specifier: '@shadcn/lint',
+      },
     ],
     options: {
       typeAware: true,
@@ -230,6 +234,8 @@ export default defineConfig({
       'vite-plus/prefer-vite-plus-imports': 'error',
       'jsdoc/require-param': 'error',
       'jsdoc/require-returns': 'error',
+      'shadcn/no-raw-colors': 'error',
+      'shadcn/no-unknown-classes': 'error',
       'eslint/no-warning-comments': [
         'error',
         {
