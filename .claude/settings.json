@@ -5,6 +5,7 @@
       "Bash(pnpm check:fix)",
       "Bash(pnpm knip)",
       "Bash(pnpm test)",
+      "Bash(pnpm test:coverage)",
       "Bash(pnpm build)",
       "Bash(pnpm exec tsc --noEmit)"
     ]
