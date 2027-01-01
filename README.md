@@ -1,6 +1,30 @@
+[![Jeonghwan's Blog](.github/assets/banner.png)](https://jeonghwan.blog)
+
 # Jeonghwan's Blog
 
+[![Release](https://img.shields.io/github/v/release/JeongHwan-dev/jeonghwan-blog?logo=github&label=Release)](https://github.com/JeongHwan-dev/jeonghwan-blog/releases) [![Node.js](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJeongHwan-dev%2Fjeonghwan-blog%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js&logo=nodedotjs&logoColor=white)](https://nodejs.org) [![CI](https://img.shields.io/github/actions/workflow/status/JeongHwan-dev/jeonghwan-blog/ci.yml?branch=main&logo=githubactions&logoColor=white&label=CI)](https://github.com/JeongHwan-dev/jeonghwan-blog/actions/workflows/ci.yml)
+
+[**블로그**](https://jeonghwan.blog) · [발표](https://jeonghwan.blog/talks) · [RSS](https://jeonghwan.blog/feed.xml) · [변경 기록](CHANGELOG.md) · [릴리스](https://github.com/JeongHwan-dev/jeonghwan-blog/releases)
+
 웹 개발 지식과 실무 경험을 나누는 [테크 블로그](https://jeonghwan.blog)예요. Notion을 CMS로 쓰고, Next.js App Router로 만들어 Vercel에 배포해요.
+
+## 주요 기능
+
+- **Notion CMS** - Notion 데이터베이스에 쓴 글을 가져와 MDX로 렌더링해요
+- **코드 블록** - Shiki로 하이라이팅하고 복사 버튼을 달아요
+- **글 탐색** - 태그 필터, 검색(`⌘K`), 무한스크롤, 글 안의 목차
+- **발표** - 컨퍼런스 발표 영상을 `/talks`에 모아요
+- **다크 모드와 댓글** - 시스템 설정을 따르는 테마와 giscus 댓글
+- **공유와 구독** - 글마다 만드는 OG 이미지, RSS 피드, sitemap
+- **오프라인** - 서비스 워커가 읽은 글을 캐시해서 연결이 끊겨도 볼 수 있어요
+
+## 기술 스택
+
+- **프레임워크** - Next.js 16(App Router), React 19, TypeScript
+- **스타일** - Tailwind CSS 4, shadcn/ui(Radix)
+- **데이터** - Notion API, TanStack Query
+- **유틸** - es-toolkit, react-simplikit
+- **테스트·도구** - Vitest, Testing Library, Playwright, Vite+(oxfmt, oxlint), knip, changesets
 
 ## 시작하기
 
@@ -21,6 +45,7 @@ pnpm check                # oxfmt + oxlint + 타입 검사 (check:fix로 수정)
 pnpm knip                 # 쓰지 않는 파일·의존성·export 검사
 pnpm run doctor           # react-doctor로 React 안티패턴 진단
 pnpm test                 # 단위·브라우저 테스트 (test:watch로 감시 모드, 처음엔 pnpm exec playwright install chromium)
+pnpm test:coverage        # 전체 테스트 + 커버리지 100% 검사
 pnpm test:e2e             # Playwright E2E (처음엔 pnpm exec playwright install chromium)
 pnpm changeset            # changeset 추가
 ```
@@ -96,3 +121,7 @@ Release 워크플로를 수동으로 실행하면 가장 최근 태그의 빌드
 | `vercel.json`                   | `src`, `public`, 의존성, Next·TS 설정이 바뀌지 않은 커밋은 빌드를 건너뛰어요                                         |
 | `.changeset/config.json`        | 비공개 패키지에도 버전과 태그를 만들고, 변경 기록을 GitHub PR 링크와 함께 남겨요                                     |
 | `.github/workflows/release.yml` | `changesets/action`으로 Version PR과 태그를 만들고, 태그가 생기면 Vercel CLI로 promote해요                           |
+
+## 보안
+
+보안 취약점은 공개 이슈 대신 [보안 정책](SECURITY.md)에 적힌 방법으로 알려 주세요.
