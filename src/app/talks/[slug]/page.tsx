@@ -96,7 +96,7 @@ export default async function TalkDetailPage({ params }: TalkDetailPageProps) {
         </h1>
         <p className="text-muted-foreground text-lg leading-relaxed break-keep">{description}</p>
         <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
-          <AuthorAvatar size="sm" aria-hidden="true" className="bg-muted rounded-full" />
+          <AuthorAvatar size="sm" variant="circle" aria-hidden="true" />
           <span className="text-foreground font-medium">{PROFILE.koreanName}</span>
           <time dateTime={date}>{formatDate(date)}</time>
         </div>

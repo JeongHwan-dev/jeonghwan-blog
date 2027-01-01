@@ -43,7 +43,7 @@ function ProfileCard() {
   return (
     <div className="flex flex-wrap items-center gap-4">
       <div className="bg-muted size-16 shrink-0 rounded-full p-1">
-        <AuthorAvatar size="full" className="rounded-full" aria-hidden="true" />
+        <AuthorAvatar size="full" variant="circle" aria-hidden="true" />
       </div>
 
       <div className="min-w-0 flex-1">
@@ -65,7 +65,7 @@ function ProfileCard() {
                 };
 
           return (
-            <Button key={label} asChild size="icon" variant="ghost" className="bg-muted">
+            <Button key={label} asChild size="icon" variant="secondary">
               <Link aria-label={label} {...linkProps}>
                 <Icon aria-hidden="true" className="size-4" />
               </Link>
