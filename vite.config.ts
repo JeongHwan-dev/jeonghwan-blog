@@ -121,6 +121,10 @@ export default defineConfig({
         name: 'jsdoc-js',
         specifier: 'eslint-plugin-jsdoc',
       },
+      {
+        name: 'shadcn',
+        specifier: '@shadcn/lint',
+      },
     ],
     options: {
       typeAware: true,
@@ -230,6 +234,22 @@ export default defineConfig({
       'vite-plus/prefer-vite-plus-imports': 'error',
       'jsdoc/require-param': 'error',
       'jsdoc/require-returns': 'error',
+      'shadcn/no-raw-colors': 'error',
+      'shadcn/no-unknown-classes': 'error',
+      'shadcn/no-arbitrary-values': [
+        'error',
+        {
+          allow: [
+            'layout',
+            'ease-[ease]',
+            'space-y-[1.25em]',
+            'transition-[background-color,scale]',
+            'transition-[clip-path]',
+            'transition-[opacity,offset-distance]',
+          ],
+        },
+      ],
+      'shadcn/no-inline-styles': 'error',
       'eslint/no-warning-comments': [
         'error',
         {
@@ -286,6 +306,12 @@ export default defineConfig({
         },
       },
       {
+        files: ['src/shared/components/**'],
+        rules: {
+          'shadcn/no-arbitrary-values': 'off',
+        },
+      },
+      {
         files: ['src/shared/**'],
         rules: {
           'eslint/no-restricted-imports': restrictImports({
@@ -315,6 +341,13 @@ export default defineConfig({
         files: ['src/app/**/og/route.tsx'],
         rules: {
           'nextjs/no-img-element': 'off',
+          'shadcn/no-inline-styles': 'off',
+        },
+      },
+      {
+        files: ['src/domains/article/components/table-of-contents-card.tsx'],
+        rules: {
+          'shadcn/no-inline-styles': 'off',
         },
       },
     ],

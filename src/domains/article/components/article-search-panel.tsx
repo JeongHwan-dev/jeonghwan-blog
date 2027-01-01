@@ -198,7 +198,7 @@ function ArticleSearchPanel({ onClose }: ArticleSearchPanelProps) {
         <button
           type="button"
           aria-label="검색 닫기"
-          className="text-muted-foreground hover:bg-accent focus-visible:ring-ring/50 cursor-pointer rounded-md border px-1.5 py-1 font-mono text-xs outline-none focus-visible:ring-[3px]"
+          className="text-muted-foreground hover:bg-accent focus-visible:ring-ring/50 cursor-pointer rounded-md border px-1.5 py-1 font-mono text-xs outline-none focus-visible:ring-3"
           onClick={onClose}
         >
           ESC
