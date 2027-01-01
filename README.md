@@ -18,7 +18,7 @@ pnpm dev                  # 개발 서버
 pnpm build                # 프로덕션 빌드
 pnpm build:analyze        # 번들 분석과 함께 빌드
 pnpm check                # oxfmt + oxlint + 타입 검사 (check:fix로 수정)
-pnpm knip                 # 쓰지 않는 파일·의존성 검사
+pnpm knip                 # 쓰지 않는 파일·의존성·export 검사
 pnpm run doctor           # react-doctor로 React 안티패턴 진단
 pnpm test                 # 단위·브라우저 테스트 (test:watch로 감시 모드, 처음엔 pnpm exec playwright install chromium)
 pnpm test:e2e             # Playwright E2E (처음엔 pnpm exec playwright install chromium)
