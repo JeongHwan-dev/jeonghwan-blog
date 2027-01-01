@@ -9,6 +9,7 @@ import type { VariantProps } from 'class-variance-authority';
 const authorAvatarVariants = cva('', {
   defaultVariants: {
     size: 'md',
+    variant: 'plain',
   },
   variants: {
     size: {
@@ -17,18 +18,23 @@ const authorAvatarVariants = cva('', {
       md: 'size-16',
       sm: 'size-11',
     },
+    variant: {
+      circle: 'bg-muted rounded-full',
+      plain: '',
+    },
   },
 });
 
 type AuthorAvatarProps = Omit<ComponentProps<typeof AuthorAvatarSvg>, 'width' | 'height'> &
   VariantProps<typeof authorAvatarVariants>;
 
-function AuthorAvatar({ className, size, ...props }: AuthorAvatarProps) {
+function AuthorAvatar({ className, size, variant, ...props }: AuthorAvatarProps) {
   return (
     <AuthorAvatarSvg
       className={cn(
         authorAvatarVariants({
           size,
+          variant,
         }),
         className,
       )}

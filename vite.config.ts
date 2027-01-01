@@ -250,6 +250,30 @@ export default defineConfig({
         },
       ],
       'shadcn/no-inline-styles': 'error',
+      'shadcn/no-restyle': [
+        'error',
+        {
+          allow: ['layout'],
+          contracts: [
+            {
+              pattern: '^Button$',
+              allow: ['layout', 'text-muted-foreground', 'backdrop-blur-lg'],
+            },
+            {
+              pattern: '^Skeleton$',
+              allow: ['layout', 'shape'],
+            },
+            {
+              pattern: '^SkeletonText$',
+              allow: ['layout', 'typography'],
+            },
+            {
+              pattern: '^LazyDrawer$',
+              allow: ['layout', 'color', 'typography', 'spacing'],
+            },
+          ],
+        },
+      ],
       'eslint/no-warning-comments': [
         'error',
         {
@@ -309,6 +333,7 @@ export default defineConfig({
         files: ['src/shared/components/**'],
         rules: {
           'shadcn/no-arbitrary-values': 'off',
+          'shadcn/no-restyle': 'off',
         },
       },
       {

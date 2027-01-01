@@ -141,7 +141,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               {article.title}
             </h1>
             <div className="text-muted-foreground flex items-center gap-2 text-sm">
-              <AuthorAvatar size="sm" aria-hidden="true" className="bg-muted rounded-full" />
+              <AuthorAvatar size="sm" variant="circle" aria-hidden="true" />
               <span className="text-foreground font-medium">{PROFILE.koreanName}</span>
               <time dateTime={article.date}>{formatDate(article.date)}</time>
               <span aria-hidden="true">·</span>
