@@ -28,7 +28,7 @@
 
 ## 시작하기
 
-Node.js 24 이상과 pnpm이 필요해요.
+Node.js 26과 pnpm이 필요해요.
 
 ```bash
 pnpm install
