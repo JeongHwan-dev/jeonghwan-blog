@@ -2,14 +2,19 @@ name: Auto PR Assignee
 
 on:
   pull_request:
-    types: [opened, reopened]
+    types: [opened, reopened, synchronize]
 
 permissions:
   pull-requests: write
 
 jobs:
-  assign-author:
+  assign-owner:
+    name: Assign Repository Owner
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.assignees[0]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: toshimaru/auto-author-assign@415448809ea5ba0e171b251632720b009df3d8d6 # v3.1.1
+      - name: Assign PR to repository owner
+        run: gh pr edit ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --add-assignee ${{ github.repository_owner }}
+        env:
+          GH_TOKEN: ${{ github.token }}
