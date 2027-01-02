@@ -12,7 +12,7 @@ pnpm knip                 # 쓰지 않는 파일·의존성·export
 pnpm run doctor           # react-doctor로 React 안티패턴 진단 (pnpm 내장 doctor와 구분하려고 run을 붙여요)
 pnpm test                 # vp test (test:watch로 감시 모드, --project unit|browser로 나눠 실행. browser는 Chromium 필요)
 pnpm test:coverage        # 단위·브라우저 테스트를 모두 돌리고 커버리지 측정 (줄·구문·분기·함수가 100%가 아니면 실패. Chromium 필요)
-pnpm test:e2e             # playwright test (빌드 후 3100 포트로 띄워 검사, Notion 환경 변수 필요. CI에서는 Build job의 결과물을 받아 써요)
+pnpm test:e2e             # playwright test (빌드 후 3100 포트로 띄워 검사, Notion 환경 변수 필요. CI에서는 앞 단계에서 만든 빌드를 그대로 써요)
 pnpm changeset            # 릴리스에 남길 변경의 changeset 추가
 ```
 
@@ -43,7 +43,7 @@ pnpm changeset            # 릴리스에 남길 변경의 changeset 추가
 - 파일 이름은 kebab-case예요. `src/app`의 라우트 파일만 default export를 쓰고, 나머지는 named export예요.
 - 서버 컴포넌트가 기본이에요. `'use client'`는 상태·이벤트·브라우저 API가 필요한 컴포넌트에만 붙여요.
 - 직접 만들기 전에 유틸은 es-toolkit, 훅은 react-simplikit에 있는지 먼저 확인해요.
-- changeset은 릴리스에 남길 변경에만 넣어요. 기능 추가는 minor, 버그 수정과 번들 크기·성능 최적화는 patch예요. 동작도 번들도 바뀌지 않는 변경에는 만들지 않아요. CI는 `feat/`, `fix/`, `perf/` 브랜치가 배포 결과물에 들어가는 파일을 바꿀 때만 changeset을 요구해요(목록은 `.github/workflows/ci.yml`의 Changeset job).
+- changeset은 릴리스에 남길 변경에만 넣어요. 기능 추가는 minor, 버그 수정과 번들 크기·성능 최적화는 patch예요. 동작도 번들도 바뀌지 않는 변경에는 만들지 않아요. CI는 `feat/`, `fix/`, `perf/` 브랜치가 배포 결과물에 들어가는 파일을 바꿀 때만 changeset을 요구해요(목록은 `.github/workflows/ci.yml`의 Changeset 단계).
 - 커밋과 PR 제목은 `type(scope): 한글 설명` 형식이고 scope는 필수예요. 둘 다 commitlint가 검사해요. 브랜치는 `type/short-topic`, PR은 `main` 대상이에요.
 
 경로별 세부 규칙은 `.claude/rules/`에 있어요.

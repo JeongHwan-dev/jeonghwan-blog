@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!.claude/**'
+      - '!.vscode/**'
+      - '!.gitignore'
+      - '!.vite-hooks/**'
+      - '!.github/renovate.json'
+      - '.changeset/**'
   workflow_dispatch:
 
 concurrency:

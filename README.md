@@ -79,15 +79,15 @@ pnpm changeset            # changeset 추가
 
 PR에서는 아래 검사가 돌아요.
 
-| 검사                   | 내용                                                                        |
-| ---------------------- | --------------------------------------------------------------------------- |
-| Check · Knip · Test    | 포맷·린트·타입 검사, 미사용 코드 검사, 단위 테스트                          |
-| Build                  | 프로덕션 빌드. 결과물을 E2E job에 넘겨요                                    |
-| E2E                    | 단위·브라우저 테스트 커버리지 검사와 Playwright E2E                         |
-| Changeset              | `feat/`, `fix/`, `perf/` 브랜치가 배포 결과물을 바꾸면 changeset을 요구해요 |
-| Report Compressed Size | 번들 크기 변화를 PR 코멘트로 남겨요                                         |
-| Diagnose React Code    | React 안티패턴 진단                                                         |
-| Lint PR Title          | PR 제목이 커밋 규칙을 따르는지 검사해요                                     |
+| 검사 | 내용 |
+| --- | --- |
+| Detect Changes | 문서와 에디터·에이전트 설정만 바뀐 PR이면 Check와 Build & E2E를 건너뛰어요 |
+| Check | 포맷·린트·타입 검사, 미사용 코드 검사, 단위·브라우저 테스트와 커버리지 검사. `feat/`, `fix/`, `perf/` 브랜치가 배포 결과물을 바꾸면 changeset도 요구해요 |
+| Build & E2E | 프로덕션 빌드와 그 결과물로 돌리는 Playwright E2E |
+| Done | 위 검사가 하나라도 실패하거나 취소되면 실패해요 |
+| Report Compressed Size | 번들 크기 변화를 PR 코멘트로 남겨요 |
+| Diagnose React Code | React 안티패턴 진단 |
+| Lint PR Title | PR 제목이 커밋 규칙을 따르는지 검사해요 |
 
 ## 배포
 
