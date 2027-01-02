@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.13.0
+
+### Minor Changes
+
+- [#356](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/356) [`6cece8a`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/6cece8a70ecc0d24aa9280c00ef48f76d7607ecb) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(core): 기본 OG 이미지를 README 배너와 같은 디자인으로 교체
+  
+  흰 배경에 두 줄 제목과 설명을 두던 이미지를, 파란 그라데이션에 아바타와 한 줄 제목을 둔 이미지로 바꿨어요.
+  글마다 만드는 OG 카드는 그대로예요.
+
+### Patch Changes
+
+- [#349](https://github.com/JeongHwan-dev/jeonghwan-blog/pull/349) [`db3e2c0`](https://github.com/JeongHwan-dev/jeonghwan-blog/commit/db3e2c0d2bb209fa187ee0d18eb5ce472b624f86) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(core): knip export 검사 적용과 미사용 코드 제거
+  
+  knip이 미사용 export를 검사하지 않아, 자기 테스트에서만 쓰이는 ButtonGroup과 Separator가 남아 있었어요.
+  제외 설정을 지우고, 검사에 걸린 컴포넌트·의존성·배럴 export를 정리했어요.
+
 ## 1.12.6
 
 ### Patch Changes
